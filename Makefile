@@ -33,7 +33,7 @@ clean:
 
 fclean: down
 	@echo "$(BLUE)🧼 Removing Docker images for $(NAME)...$(RESET)"
-	@docker rmi ft_transcendence_frontend ft_transcendence_backend ft_transcendence_nginx ft_cadvisor ft_grafana ft_node_exporter 2>/dev/null || true
+	@docker rmi ft_transcendence_frontend ft_transcendence_backend ft_transcendence_nginx ft_cadvisor ft_grafana ft_node_exporter ft_kibana ft_logstash ft_elasticsearch 2>/dev/null || true
 	@echo "$(GREEN)✅ Images removed.$(RESET)"
 
 ps:
