@@ -62,7 +62,7 @@ Examples:
 # 3. user-service
 
 ## 3.1 Purpose
-The **user-service** manages players used in tournaments and game sessions.
+The `user-service` manages players used in tournaments and game sessions.
 Mandatory version includes only:
 	- creating a player alias
 	- listing players
@@ -122,15 +122,14 @@ Response - 200 OK
 # 4. game-service
 
 ## 4.1 Purpose
-The game-service handles everything related to Pong game sessions:
-	- creating a game between two registered players,
-	- tracking game state (waiting/running/finished),
-	- tracking the score,
-	sending/receiving real-tine update via WebSocket.
+The `game-service` handles everything related to Pong game sessions:
+- creating a game between two registered players,
+- tracking game state (waiting/running/finished),
+- tracking the score, sending/receiving real-tine update via WebSocket.
 
 Tournaments (ordered sequences of matches) can be handled:
-	- on the front-end (simplest for mandatory) OR
-	- later through a dedicated tournament-service.
+- on the front-end (simplest for mandatory) OR
+- later through a dedicated tournament-service.
 
 ## 4.2 Game Data Model (simplied for now)
 ```json
@@ -213,7 +212,7 @@ Response - 200 OK
 400 Not Found if no such game exists.
 
 ## 4.4 WebSocket - Real-Time Gameplay
-To actually play Pong, the front-end opens a WebSocket connection to the game-service.
+To actually play Pong, the front-end opens a WebSocket connection to the `game-service`.
 
 Example WebSocket URL through the gateway:
 ```
@@ -264,26 +263,26 @@ When the game ends:
 
 # 5. Optional Gateway (RECOMMENDED)
 To simplify front-end calls, a reserve proxy may expose unified routes:
-	- /api/users/... -> user-service
-	- /api/games/... -> game-service
-	- /ws/game -> WebSocket to game-service
+- /api/users/... -> `user-service`
+- /api/games/... -> `game-service`
+- /ws/game -> WebSocket to `game-service`
 
 Front-end URLs become clean:
-	- POST /api/users/players
-	- GET /api/users/players
-	- POST /api/games/games
-	- GET /api/games/games/:id
-	- wss://<gateway>/ws/game?gameId=...
+- POST /api/users/players
+- GET /api/users/players
+- POST /api/games/games
+- GET /api/games/games/:id
+- wss://<gateway>/ws/game?gameId=...
 This hides internal microservice complexity behind a unified API surface
 
 # 6. Future Extensions After Mandatory
 This minimal 2-service architecture can evolve into:
-	- full authentification (password or OAuth),
-	- friend lists, stats, profiles,
-	- real matchmaking system,
-	- tournament-service,
-	- chat-service,
-	- ai-service,
-	- etc.
+- full authentification (password or OAuth),
+- friend lists, stats, profiles,
+- real matchmaking system,
+- tournament-service,
+- chat-service,
+- ai-service,
+- etc.
 
 The goal with doing for the mandatory is to provide a clean, scalable foundation while remaining simple to implement.
