@@ -112,4 +112,4 @@ docker compose up --build
 
 ## 🧑‍💻 Authors <a id="authors"></a>
 
-Created by @tboulogn, @Sung_Jinw00 and @kgiannou.
+Created by [@tboulogn](https://github.com/tboulogn), [@Sung_Jinw00](https://github.com/Sung-Jinw00), [@kgiannou](https://github.com/k-giannou), [@Dangomushi](https://github.com/reiyada) & [@PowHard](https://github.com/PowHard).
