@@ -1,11 +1,11 @@
 # ft_transcendence (base)
 
 ## Microservices base for ft_transcendence with:
-Frontend: React (Vite)
-Backend services: NestJS
-user-service (Prisma + PostgreSQL)
-game-service (Prisma + PostgreSQL)
-Database: PostgreSQL (single database, separated by schemas: user and game)
+- Frontend: React (Vite)
+- Backend services: NestJS
+- user-service (Prisma + PostgreSQL)
+- game-service (Prisma + PostgreSQL)
+- Database: PostgreSQL (single database, separated by schemas: user and game)
 
 ---
 
