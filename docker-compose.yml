@@ -1,36 +1,54 @@
 services:
-  nginx:
-    build: ./nginx
+  frontend:
+    build: ./frontend
+    command: npm run dev -- --host 0.0.0.0 --port 5173
     ports:
-      - "${NGINX_PORT:-8443}:443"
+      - "5173:5173"
+    working_dir: /app
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
-    depends_on:
-     - game-service
-     - user-service
-    networks: 
-      - app_net
+      - ./frontend:/app
+      - /app/node_modules
 
   user-service:
-    build: ./user-service
-    container_name: user-service
+    build: ./services/user-service
+    command: sh -lc "yarn prisma:generate && yarn start:dev"
+    ports:
+      - "3001:3000"
+    working_dir: /app
+    env_file:
+      - .env
     environment:
-      - PORT=3001
-    expose:
-      - "3001"
-    networks:
-      - app_net
+      DATABASE_URL: ${USER_DATABASE_URL}
+    depends_on:
+      - postgres
+    volumes:
+      - ./services/user-service:/app
+      - /app/node_modules
 
   game-service:
-    build: ./game-service
-    container_name: game-service
+    build: ./services/game-service
+    command: sh -lc "yarn prisma:generate && yarn start:dev"
+    ports:
+      - "3002:3000"
+    working_dir: /app
+    env_file:
+      - .env
     environment:
-      - PORT=3002
-    expose:
-      - "3002"
-    networks:
-      - app_net
+      DATABASE_URL: ${GAME_DATABASE_URL}
+    depends_on:
+      - postgres
+    volumes:
+      - ./services/game-service:/app
+      - /app/node_modules
 
-networks:
-  app_net:
-    driver: bridge
+  postgres:
+    image: postgres:16
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
