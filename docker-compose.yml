@@ -9,6 +9,21 @@ services:
       - ./frontend:/app
       - /app/node_modules
 
+  api-gateway:
+    build: ./services/api-gateway
+    command: sh -lc "yarn install && yarn start:dev"
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    env_file:
+      - .env
+    depends_on:
+      - user-service
+      - game-service
+    volumes:
+      - ./services/api-gateway:/app
+      - /app/node_modules
+
   user-service:
     build: ./services/user-service
     command: sh -lc "yarn prisma:generate && yarn start:dev"
