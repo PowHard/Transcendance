@@ -1,0 +1,13 @@
+.app-container {
+  padding: 2rem;
+}
+
+.app-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.api-button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
