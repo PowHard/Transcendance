@@ -1,0 +1,87 @@
+<mxfile host="65bd71144e">
+    <diagram name="Architecture Overview" id="architecture-overview">
+        <mxGraphModel dx="1008" dy="624" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="docker-network" value="Docker Network: ft_transcendence_default" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#9CA3AF;strokeWidth=2;dashed=1;dashPattern=8 8;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontSize=11;fontColor=#6B7280;fontStyle=2" parent="1" vertex="1">
+                    <mxGeometry x="50" y="120" width="1340" height="770" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-browser" value="&lt;b&gt;User Browser&lt;/b&gt;&lt;br&gt;Port: N/A&lt;br&gt;(Hors réseau Docker)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#9CA3AF;strokeWidth=2;shadow=1;fontSize=11;align=center;verticalAlign=middle;spacingTop=5;" parent="1" vertex="1">
+                    <mxGeometry x="575" y="20" width="250" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend" value="&lt;b&gt;FRONTEND&lt;/b&gt;&lt;br&gt;React 18.3 + TypeScript + Vite&lt;br&gt;Port: 5173&lt;br&gt;Container: frontend&lt;br&gt;État: ✅ ACTIVE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#61DAFB;strokeColor=#1E88E5;strokeWidth=2;shadow=1;fontSize=11;fontColor=#1F2937;align=center;verticalAlign=middle;spacingTop=8;" parent="1" vertex="1">
+                    <mxGeometry x="550" y="160" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-gateway" value="&lt;b&gt;API GATEWAY&lt;/b&gt;&lt;br&gt;NestJS 10 + TypeScript&lt;br&gt;Port: 3000&lt;br&gt;Container: api-gateway&lt;br&gt;Rôle: Orchestrateur central&lt;br&gt;État: ✅ ACTIVE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#D97706;strokeWidth=2;shadow=1;fontSize=11;fontColor=#1F2937;align=center;verticalAlign=middle;spacingTop=8;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="340" width="360" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-service" value="&lt;b&gt;USER SERVICE&lt;/b&gt;&lt;br&gt;NestJS 10 + Prisma&lt;br&gt;Port: 3001&lt;br&gt;Container: user-service&lt;br&gt;État: ✅ ACTIVE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=#059669;strokeWidth=2;shadow=1;fontSize=11;fontColor=#1F2937;align=center;verticalAlign=middle;spacingTop=8;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="540" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="game-service" value="&lt;b&gt;GAME SERVICE&lt;/b&gt;&lt;br&gt;NestJS 10 + Prisma&lt;br&gt;Port: 3002&lt;br&gt;Container: game-service&lt;br&gt;État: ⏸️ STANDBY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8B5CF6;strokeColor=#7C3AED;strokeWidth=2;shadow=1;fontSize=11;fontColor=#1F2937;align=center;verticalAlign=middle;spacingTop=8;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="540" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="postgresql" value="&lt;b&gt;POSTGRESQL 16&lt;/b&gt;&lt;br&gt;Port: 5432&lt;br&gt;Container: postgres&lt;br&gt;Database: transcendence&lt;br&gt;État: ✅ ACTIVE&lt;br&gt;&lt;br&gt;&lt;table border=&quot;0&quot; cellpadding=&quot;4&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Schema: user&lt;/b&gt;&lt;br/&gt;Table: User&lt;/td&gt;&lt;td&gt;&lt;b&gt;Schema: game&lt;/b&gt;&lt;br/&gt;Table: Match&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#336791;strokeColor=#1E3A5F;strokeWidth=2;shadow=1;fontSize=11;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacingTop=8;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="710" width="560" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-1" value="① GET /test (HTTP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EF4444;strokeWidth=4;endArrow=classic;endFill=1;fontSize=11;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="frontend" target="api-gateway" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-4" value="④ Response JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EF4444;strokeWidth=3;endArrow=classic;endFill=1;dashed=1;dashPattern=8 8;fontSize=11;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;movable=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="833" y="340"/>
+                            <mxPoint x="833" y="320"/>
+                            <mxPoint x="830" y="320"/>
+                            <mxPoint x="830" y="260"/>
+                        </Array>
+                        <mxPoint x="830" y="340" as="sourcePoint"/>
+                        <mxPoint x="830" y="260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow-2" value="② GET /health&lt;br&gt;(Docker network)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=4;endArrow=classic;endFill=1;fontSize=10;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="api-gateway" target="user-service" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-3" value="③ Response JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=3;endArrow=classic;endFill=1;dashed=1;dashPattern=8 8;fontSize=10;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" parent="1" source="user-service" target="api-gateway" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="376" y="530"/>
+                            <mxPoint x="628" y="530"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow-5" value="⑤ SQL Queries [FUTURE]&lt;br&gt;schema=user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9CA3AF;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;fontSize=10;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" source="user-service" target="postgresql" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-6" value="⑥ SQL Queries [FUTURE]&lt;br&gt;schema=game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9CA3AF;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;fontSize=10;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="game-service" target="postgresql" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-7" value="⑦ [DISABLED - Code commenté]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D1D5DB;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;dashPattern=2 2;fontSize=10;fontColor=#9CA3AF;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="api-gateway" target="game-service" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="browser-frontend" value="User clicks button" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B7280;strokeWidth=2;endArrow=classic;endFill=1;fontSize=10;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="user-browser" target="frontend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-1" value="📌 &lt;b&gt;PHASE LOG PRACTICE&lt;/b&gt;&lt;br&gt;Validation communication inter-services&lt;br&gt;AVANT logique métier complète" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=10;fontColor=#1F2937;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="160" width="300" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-2" value="💾 &lt;b&gt;Volume Docker persistant:&lt;/b&gt; pgdata&lt;br&gt;Multi-schema: user + game&lt;br&gt;(isolation données)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontSize=10;fontColor=#1F2937;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="710" width="210" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-3" value="⚠️ &lt;b&gt;Service démarré mais&lt;br&gt;code commenté&lt;/b&gt;&lt;br&gt;Pour activer: modifier&lt;br&gt;proxy.module.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;fontColor=#1F2937;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;" parent="1" vertex="1">
+                    <mxGeometry x="1240" y="560" width="140" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-container" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#9CA3AF;strokeWidth=2;fontSize=9;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="710" width="310" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" value="&lt;b style=&quot;font-size: 11px;&quot;&gt;LÉGENDE&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#1F2937;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="715" width="280" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-content" value="&lt;b&gt;TYPES DE FLÈCHES:&lt;/b&gt;&lt;br/&gt;━━━━► Communication HTTP active&lt;br/&gt;┈┈┈┈► Réponse HTTP&lt;br/&gt;━ ━► Communication future&lt;br/&gt;─ ─► Communication désactivée&lt;br/&gt;&lt;br/&gt;&lt;b&gt;ÉTATS:&lt;/b&gt;&lt;br/&gt;✅ ACTIVE  ⏸️ STANDBY  📝 FUTURE&lt;br/&gt;&lt;br/&gt;&lt;b&gt;TECH:&lt;/b&gt; ⚛️ React  🔶 NestJS  🗄️ PostgreSQL  🐳 Docker" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#1F2937;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="735" width="280" height="80" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
