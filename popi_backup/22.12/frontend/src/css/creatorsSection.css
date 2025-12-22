@@ -1,0 +1,61 @@
+.creators-section {
+  text-align: center;
+  margin: 100px 20px 60px 20px; /* πάνω κάτω κενό */
+}
+
+.creators-section h2 {
+  font-family: 'BBH Hegarty', sans-serif;
+  font-size: 32px;
+  color: #4c6ef5;
+  margin-bottom: 30px;
+  margin-top: 200px;
+}
+
+.creators-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.creator-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px;
+}
+
+.creator-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4c6ef5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: float 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.creator-avatar:hover {
+  transform: scale(1.1);
+}
+
+.creator-name {
+  margin-top: 10px;
+  font-family: 'BBH Hegarty', sans-serif;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Floating animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

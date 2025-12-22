@@ -1,0 +1,133 @@
+/* code for signup - login  */
+import React, { useState } from "react";
+import "../css/SignupModal.css";
+import { validateEmail, validatePassword } from "../components/auth/emailPassAuth"
+
+interface AuthModalProps {
+  mode: "signup" | "login";
+  onClose: () => void;
+}
+
+const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeatPassword, setRepeatPassword] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!validateEmail(email)) {
+    alert("Please enter a valid email.");
+    return;
+  }
+
+  if (!validatePassword(password)) {
+    alert("Password must be at least 6 characters and include a number.");
+    return;
+  }
+
+  if (mode === "signup" && password !== repeatPassword) {
+    alert("Passwords do not match.");
+    return;
+  }
+
+    if (mode === "signup" && !acceptedTerms) {
+      alert("Please accept Privacy Policy & Terms of Service");
+      return;
+    }
+
+    console.log({ email, password, repeatPassword, mode });
+    alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
+
+    onClose(); //close the modal
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/users/${mode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+    console.log("Response from gateway:", data);
+    alert(`${mode === "signup" ? "Sign Up" : "Login"} submitted!`);
+    onClose();
+  } catch (err) {
+    console.error("Error sending request:", err);
+    alert("Something went wrong. Please try again.");
+  }
+
+
+/*
+    //test api gatewat
+  try {
+    const res = await fetch("http://localhost:3000/api/users/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+    console.log("Response from gateway:", data); // Εκτύπωση για να δεις τι λαμβάνεις
+    alert("Request sent to API Gateway! Check console for response.");
+
+    onClose(); // Κλείνει το modal
+  } catch (err) {
+    console.error("Error sending request:", err);
+    alert("Something went wrong. Please try again.");
+  }*/
+};
+
+  return (
+    <div className="fullscreen-modal">
+      <div className="modal-content">
+        <button className="close-button" onClick={onClose}>×</button>
+        <h2>{mode === "signup" ? "Sign Up" : "Login"}</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          {mode === "signup" && (
+            <>
+              <input
+                type="password"
+                placeholder="Repeat Password"
+                value={repeatPassword}
+                onChange={(e) => setRepeatPassword(e.target.value)}
+                required
+              />
+              <label className="terms-label">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={() => setAcceptedTerms(!acceptedTerms)}
+                />
+                I accept the <a href="/privacy-policy" target="_blank">Privacy Policy</a> &{" "}
+                <a href="/terms-of-service" target="_blank">Terms of Service</a>
+              </label>
+            </>
+          )}
+
+          <button type="submit" className="submit-button">
+            {mode === "signup" ? "Sign Up" : "Login"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default AuthModal;
