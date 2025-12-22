@@ -80,7 +80,7 @@ drawio -x -f svg -o overview.svg overview.drawio
 
 If you have exported the SVG, you can view it below:
 
-![Architecture Overview](../overview.svg)
+![Architecture Overview](./overview.svg)
 
 *Click on the image to zoom, or open the SVG file directly in your browser for full vector quality.*
 
@@ -89,54 +89,6 @@ If you have exported the SVG, you can view it below:
 To interact with the diagram:
 1. Clone the repository
 2. Open `overview.drawio` in VSCode (with extension) or Draw.io
-
-### Diagram Components
-
-| Component | Technology | Port | Status |
-|-----------|------------|------|--------|
-| **Frontend** | React 19 + TypeScript + Vite | 5173 | Active |
-| **API Gateway** | NestJS 11 + TypeScript | 3000 | Active |
-| **User Service** | NestJS 11 + Prisma | 3001 | Active |
-| **Game Service** | NestJS 11 + Prisma | 3002 | Standby |
-| **PostgreSQL** | PostgreSQL 16 | 5432 | Active |
-
-### Communication Flow
-
-```
-User Browser
-     │
-     ▼ (clicks button)
-┌─────────────┐
-│  FRONTEND   │ ◄─────────────────────────┐
-│  Port 5173  │                           │
-└──────┬──────┘                           │
-       │ ① GET /test (HTTP)               │ ④ JSON Response
-       ▼                                  │
-┌─────────────────────┐                   │
-│    API GATEWAY      │───────────────────┘
-│      Port 3000      │
-└───┬─────────────┬───┘
-    │             │
-    │ ②           │ ⑦
-    ▼             ▼
-┌────────┐   ┌────────┐
-│  USER  │   │  GAME  │
-│SERVICE │   │SERVICE │
-│  3001  │   │  3002  │
-└───┬────┘   └───┬────┘
-    │ ⑤          │ ⑥
-    ▼            ▼
-┌─────────────────────┐
-│    POSTGRESQL 16    │
-│      Port 5432      │
-│  ┌──────┬──────┐    │
-│  │ user │ game │    │
-│  │schema│schema│    │
-│  └──────┴──────┘    │
-└─────────────────────┘
-```
-
----
 
 ## File Structure
 
