@@ -126,9 +126,9 @@ export default function PrivacyPolicy() {
         <section>
           <h2>9. Children's Privacy</h2>
           <p>
-            Our service is not intended for users under the age of 13. We do not knowingly
-            collect personal information from children under 13. If we discover that we have
-            collected personal information from a child under 13, we will delete it immediately.
+            Our service is not intended for users under the age of 15. We do not knowingly
+            collect personal information from children under 15. If we discover that we have
+            collected personal information from a child under 15, we will delete it immediately.
           </p>
         </section>
 

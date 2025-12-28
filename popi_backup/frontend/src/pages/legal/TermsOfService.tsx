@@ -25,11 +25,11 @@ export default function TermsOfService() {
             ft_transcendence is a web-based gaming platform that provides:
           </p>
           <ul>
-            <li>Online multiplayer games</li>
-            <li>User profiles and customization</li>
-            <li>Real-time chat and messaging between users</li>
+            <li>Online multiplayer games</li> {/*TEMP*/}
+            <li>User profiles and customization</li> 
+            <li>Real-time chat and messaging between users</li> {/*TEMP*/}
             <li>Game statistics, leaderboards, and match history</li>
-            <li>Social features including friend lists and user interactions</li>
+            <li>Social features including friend lists and user interactions</li> {/*TEMP*/}
           </ul>
         </section>
 
@@ -48,7 +48,7 @@ export default function TermsOfService() {
 
           <h3>3.2 Account Requirements</h3>
           <ul>
-            <li>You must be at least 13 years old to create an account</li>
+            <li>You must be at least 15 years old to create an account</li>
             <li>You may only create one account per person</li>
             <li>Your username must not be offensive, misleading, or impersonate others</li>
           </ul>
