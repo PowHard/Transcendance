@@ -1,8 +1,20 @@
+/**
+ * @brief Terms of Service page component for ft_transcendence
+ * @description Displays the complete terms of service outlining user obligations,
+ *              prohibited conduct, intellectual property, and legal disclaimers.
+ */
+
 import "../../css/legal/Legal.css";
 
+/**
+ * @brief React functional component that renders the Terms of Service page
+ * @returns JSX.Element - The complete terms of service page layout
+ */
 export default function TermsOfService() {
   return (
+    /** @brief Main container with dark gradient background */
     <div className="legal-container">
+      {/** @brief Content card with glassmorphism effect */}
       <div className="legal-content">
         <h1>Terms of Service</h1>
         <p className="last-updated">Last updated: December 2025</p>
@@ -26,7 +38,7 @@ export default function TermsOfService() {
           </p>
           <ul>
             <li>Online multiplayer games</li> {/*TEMP*/}
-            <li>User profiles and customization</li> 
+            <li>User profiles and customization</li>
             <li>Real-time chat and messaging between users</li> {/*TEMP*/}
             <li>Game statistics, leaderboards, and match history</li>
             <li>Social features including friend lists and user interactions</li> {/*TEMP*/}
@@ -132,11 +144,19 @@ export default function TermsOfService() {
           </p>
         </section>
 
+        {/** @brief Section 7: Reference to privacy policy and GDPR rights */}
         <section>
-          <h2>7. Privacy</h2>
+          <h2>7. Privacy and Data Protection</h2>
           <p>
             Your use of the Service is also governed by our Privacy Policy. Please review
             our <a href="/privacy-policy">Privacy Policy</a> to understand our data practices.
+          </p>
+          <p>
+            Under the General Data Protection Regulation (GDPR), you have specific rights
+            regarding your personal data, including the right to access, rectify, delete,
+            and port your data. You also have the right to lodge a complaint with the CNIL
+            (Commission Nationale de l'Informatique et des Libertés) if you believe your
+            rights have been violated.
           </p>
         </section>
 
@@ -221,7 +241,19 @@ export default function TermsOfService() {
         </section>
 
         <section>
-          <h2>15. Contact Us</h2>
+          <h2>15. Service Provider</h2>
+          <p>
+            The Service is operated by:
+          </p>
+          <p className="contact-info">
+            <strong>ft_transcendence Team</strong><br />
+            42 School Project<br />
+            Email: contact@ft-transcendence.42.fr
+          </p>
+        </section>
+
+        <section>
+          <h2>16. Contact Us</h2>
           <p>
             If you have any questions about these Terms of Service, please contact us at:
           </p>
@@ -231,6 +263,7 @@ export default function TermsOfService() {
           </p>
         </section>
 
+        {/** @brief Navigation link to return to homepage */}
         <div className="back-link">
           <a href="/">Back to Home</a>
         </div>

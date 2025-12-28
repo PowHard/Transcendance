@@ -1,3 +1,12 @@
+/**
+ * Stylesheet for legal pages (Privacy Policy, Terms of Service)
+ * @description Provides dark theme styling with glassmorphism effects,
+ *              gradient text, and responsive design for legal documents.
+ */
+
+/**
+ * Main page container with full viewport height and gradient background
+ */
 .legal-container {
   min-height: 100vh;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
@@ -5,6 +14,9 @@
   color: #e0e0e0;
 }
 
+/**
+ * Content card with glassmorphism effect (blur, transparency, subtle border)
+ */
 .legal-content {
   max-width: 900px;
   margin: 0 auto;
@@ -16,6 +28,9 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/**
+ * Main title with gradient text effect (purple to blue)
+ */
 .legal-content h1 {
   font-size: 2.5rem;
   color: #ffffff;
@@ -27,6 +42,9 @@
   background-clip: text;
 }
 
+/**
+ * Last updated date display with italic gray styling
+ */
 .last-updated {
   text-align: center;
   color: #888;
@@ -35,10 +53,16 @@
   font-style: italic;
 }
 
+/**
+ * Section container with bottom margin for spacing
+ */
 .legal-content section {
   margin-bottom: 35px;
 }
 
+/**
+ * Section headings (h2) with accent color and bottom border
+ */
 .legal-content h2 {
   font-size: 1.4rem;
   color: #667eea;
@@ -47,6 +71,9 @@
   border-bottom: 2px solid rgba(102, 126, 234, 0.3);
 }
 
+/**
+ * Subsection headings (h3) with muted gray color
+ */
 .legal-content h3 {
   font-size: 1.1rem;
   color: #a0a0a0;
@@ -54,42 +81,66 @@
   margin-bottom: 10px;
 }
 
+/**
+ * Paragraph styling with comfortable line height and justified text
+ */
 .legal-content p {
   line-height: 1.8;
   margin-bottom: 15px;
   text-align: justify;
 }
 
+/**
+ * Unordered list with left padding for bullet indentation
+ */
 .legal-content ul {
   margin: 15px 0;
   padding-left: 25px;
 }
 
+/**
+ * List items with comfortable line spacing
+ */
 .legal-content li {
   line-height: 1.8;
   margin-bottom: 8px;
   position: relative;
 }
 
+/**
+ * Custom bullet color matching accent theme
+ */
 .legal-content li::marker {
   color: #667eea;
 }
 
+/**
+ * Bold text with white color for emphasis
+ */
 .legal-content strong {
   color: #ffffff;
 }
 
+/**
+ * Link styling with accent color and smooth transition
+ */
 .legal-content a {
   color: #667eea;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
+/**
+ * Link hover state with color change and underline
+ */
 .legal-content a:hover {
   color: #764ba2;
   text-decoration: underline;
 }
 
+/**
+ * Contact information box with accent border and subtle background
+ */
 .contact-info {
   background: rgba(102, 126, 234, 0.1);
   padding: 15px 20px;
@@ -97,6 +148,9 @@
   border-left: 4px solid #667eea;
 }
 
+/**
+ * Back link container with top border separator
+ */
 .back-link {
   text-align: center;
   margin-top: 40px;
@@ -104,6 +158,9 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/**
+ * Back button styled as gradient pill with hover animation
+ */
 .back-link a {
   display: inline-block;
   padding: 12px 30px;
@@ -115,6 +172,9 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/**
+ * Back button hover effect with lift animation and glow shadow
+ */
 .back-link a:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
@@ -122,20 +182,34 @@
   color: white;
 }
 
-/* Responsive Design */
+/**
+ * Responsive adjustments for mobile/tablet (screens < 768px)
+ */
 @media (max-width: 768px) {
+  /**
+   * Reduced padding for smaller screens
+   */
   .legal-content {
     padding: 25px 20px;
   }
 
+  /**
+   * Smaller main title for mobile
+   */
   .legal-content h1 {
     font-size: 1.8rem;
   }
 
+  /**
+   * Smaller section headings for mobile
+   */
   .legal-content h2 {
     font-size: 1.2rem;
   }
 
+  /**
+   * Left-aligned text for better mobile readability
+   */
   .legal-content p {
     text-align: left;
   }
