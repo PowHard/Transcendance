@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../../css/landpage/topBar.css";
-import AuthModal from "./auth/AuthModal";
+import AuthModal from "./AuthModal";
 
 const TopBar: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);

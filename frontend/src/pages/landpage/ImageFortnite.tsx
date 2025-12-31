@@ -3,7 +3,7 @@ import "../../css/landpage/ImageFortnite.css";
 import DiscordImage from "../../assets/avatars/fortnite.png";
 import DiscordImage2 from "../../assets/avatars/fortnite.avif";
 
-import AuthModal from "./auth/AuthModal";
+import AuthModal from "./AuthModal";
 
 export default function ImageFortnite() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
