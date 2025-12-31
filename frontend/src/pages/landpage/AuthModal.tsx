@@ -45,7 +45,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     onClose(); //close the modal
 
   try {
-    const res = await fetch(`http://localhost:3000/api/users/${mode}`, {
+    const res = await fetch(`http://localhost:3000/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
