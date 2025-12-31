@@ -109,15 +109,6 @@ Each file has **one responsibility only**.
 
 ---
 
-## Frontend authentication flow
-
-Frontend auth logic is split into layers:
-
-AuthModal.tsx → UI orchestration
-AuthForm.tsx → Inputs only
-useAuth.ts → Auth logic
-auth.api.ts → HTTP requests
-
 
 ### Login / Signup flow
 ```text
