@@ -1,0 +1,25 @@
+#profile {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  overflow: auto;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #fff;
+}
+
+#p5-canvas {
+  position: fixed;      /* σταθερό στο viewport */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* για να μην μπλοκάρει τα clicks */
+}
+
+.profile-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}

@@ -1,0 +1,62 @@
+.boxes-container {
+  display: flex;
+  width: 100%;
+  height: auto;
+  flex-wrap: wrap; /* adaptation to small screen */
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .boxes-container {
+    flex-direction: column; /* stacked boxes */
+  }
+
+    .box {
+    width: 90%; /* λίγο περιθώριο αριστερά/δεξιά */
+    margin: 10px auto;
+    font-size: clamp(1.5rem, 5vw, 2.5rem); /* responsive τίτλοι */
+  }
+}
+
+.box {
+  flex: 1 1 30%; /* grow, shrink, basis */
+  margin: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(2rem, 5vw, 3rem); /* τίτλοι responsive */
+  font-weight: bold;
+  text-align: center;
+  border-radius: 10px;
+
+
+  animation: floatExtreme 6s ease-in-out infinite;
+  transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.box p {
+  font-size: clamp(1rem, 2.5vw, 1.5rem); /* subtitle responsive */
+}
+
+/* Extreme float keyframes */
+@keyframes floatExtreme {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  25%  { transform: translateY(-10px) rotate(1deg); }
+  50%  { transform: translateY(-5px) rotate(-1deg); }
+  75%  { transform: translateY(8px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Delays for each box */
+.box:nth-child(1) { animation-delay: 0s; }
+.box:nth-child(2) { animation-delay: 0.5s; }
+.box:nth-child(3) { animation-delay: 1s; }
+
+/* Hover effect – pop out + glow */
+.box:hover {
+  transform: translateY(-12px) scale(1.1) rotate(0deg);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
