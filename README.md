@@ -88,6 +88,7 @@ The gateway forwards requests transparently to services.
 - Database access via Prisma
 
 ### File flow (request lifecycle)
+```text
 main.ts
 ↓
 app.module.ts
@@ -101,6 +102,7 @@ auth.dto.ts
 auth.service.ts
 ↓
 Prisma → PostgreSQL
+```
 
 
 Each file has **one responsibility only**.
@@ -118,6 +120,7 @@ auth.api.ts → HTTP requests
 
 
 ### Login / Signup flow
+```text
 
 User submits form
 ↓
@@ -136,7 +139,7 @@ JWT returned
 token + email stored in localStorage
 ↓
 redirect to /profile
-
+```
 
 ---
 
