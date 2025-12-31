@@ -1,0 +1,70 @@
+.game-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-align: center;
+
+  /* gradient neon colors */
+  background: linear-gradient(90deg, #00f0ff, #ff00ff);
+  /* Chrome, Safari, Edge */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Standard property for other browsers */
+  background-clip: text;  /* Firefox */
+  color: transparent;     /* fallback για browsers που δεν υποστηρίζουν clip */
+
+  /* soft glow */
+  text-shadow:
+    0 0 5px #00f0ff,
+    0 0 10px #00f0ff,
+    0 0 20px #ff00ff,
+    0 0 40px #ff00ff;
+
+  /* neon flicker animation */
+  animation: neon-flicker 1.5s infinite alternate;
+}
+
+@keyframes neon-flicker {
+  0% { text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+  20% { text-shadow: 0 0 3px #00f0ff, 0 0 6px #00f0ff, 0 0 12px #ff00ff, 0 0 24px #ff00ff; }
+  40% { text-shadow: 0 0 7px #00f0ff, 0 0 14px #00f0ff, 0 0 28px #ff00ff, 0 0 56px #ff00ff; }
+  60% { text-shadow: 0 0 4px #00f0ff, 0 0 8px #00f0ff, 0 0 16px #ff00ff, 0 0 32px #ff00ff; }
+  80% { text-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff, 0 0 24px #ff00ff, 0 0 48px #ff00ff; }
+  100% { text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+}
+
+.logout-button {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #00ffff;
+  background: transparent;
+  border: 2px solid #00ffff;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  transition: all 0.25s ease;
+}
+
+.logout-button:hover {
+  color: #ff00ff;
+  border-color: #ff00ff;
+  box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+ /* transform: translateY(-2px);*/
+}
+
+.logout-top-right {
+  position: fixed;        /* κολλάει στο viewport */
+  top: 20px;
+  right: 20px;
+  left: auto; 
+  transform: none;
+  z-index: 2;             /* πάνω από background & content */
+}

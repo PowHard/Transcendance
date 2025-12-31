@@ -1,0 +1,112 @@
+/* 2 images if the fortnite */
+
+
+.image-container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 200px;
+}
+
+.images-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.animated-image {
+  width: 80%;
+  max-width: 600px;
+  border-radius: 30px;
+  box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
+  background: rgba(76, 110, 245, 0.05);
+  padding: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: floatRotate 4s ease-in-out infinite;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.animated-image:hover {
+  transform: translateY(-12px) rotate(-3deg) scale(1.05);
+  box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5;
+}
+
+/* Floating + slight rotation */
+@keyframes floatRotate {
+  0% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  75% { transform: translateY(-6px) rotate(-1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Neon particles around image */
+.animated-image::before,
+.animated-image::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #4c6ef5, #a5d8ff);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: neonParticle 2s infinite ease-in-out;
+}
+
+.animated-image::after {
+  animation-delay: 1s;
+}
+
+/* Particle movement animation */
+@keyframes neonParticle {
+  0% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; }
+  25% { transform: translate(-50%, -50%) scale(0.8) translateX(-15px) translateY(-10px); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.2) translateX(10px) translateY(-15px); opacity: 0.8; }
+  75% { transform: translate(-50%, -50%) scale(0.9) translateX(15px) translateY(10px); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; }
+}
+
+
+/* start now buttom  */
+
+.start-now-button {
+  margin-top: 80px;
+  padding: 14px 35px;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 16px;
+  border: 2px solid #4c6ef5;
+  background: linear-gradient(90deg, #4c6ef5, #a5d8ff);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
+  animation: pulseButton 2s infinite alternate;
+}
+
+/* Hover effect */
+.start-now-button:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5;
+  background: linear-gradient(90deg, #a5d8ff, #4c6ef5);
+}
+
+/* Pulsing neon animation */
+@keyframes pulseButton {
+  0% {
+    box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
+  }
+  50% {
+    box-shadow: 0 0 15px #4c6ef5, 0 0 30px #a5d8ff, 0 0 40px #4c6ef5;
+  }
+  100% {
+    box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
+  }
+}
