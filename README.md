@@ -12,7 +12,7 @@
 ├── docker-compose.yml
 ├── Makefile
 └── .env # committed for dev convenience (⚠️ should not be in prod)
-
+```
 ---
 
 ## Architecture principles (important)
