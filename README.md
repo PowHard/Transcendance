@@ -1,6 +1,8 @@
 # ft_transcendence (user-service/auth)
 
 ## Architecture
+
+```text
 .
 ├── frontend/ # React (Vite)
 ├── api-gateway/ # NestJS API Gateway (proxy only)
