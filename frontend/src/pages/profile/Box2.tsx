@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../../css/profile/box.css";
 import "../../css/profile/box2.css";
 import game1 from "../../assets/avatars/fortnite.avif";
@@ -16,7 +17,9 @@ const Box2: React.FC = () => {
         <div className="game-card">
           <img src={game1} alt="Game 1" />
           <div className="spacer" />
-          <a href="/game" className="btn btn-active">More!</a>
+          <Link to="/game" className="btn btn-active">
+            More!
+          </Link>
         </div>
 
         {/* Game 2 */}
