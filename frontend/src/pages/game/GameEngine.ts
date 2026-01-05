@@ -30,8 +30,21 @@ export class GameEngine {
                 height: 400
             },
             scoreLeft: 0,
-            scoreRight: 0
+            scoreRight: 0,
+            phase: "IDLE",
+            countdown: 3
         };
+    }
+
+    private startCountdonw() {
+        this.state.phase = "COUNTDOWN";
+        this.state.countdown = 3;
+    }
+
+    startGame() {
+        if (this.state.phase !== "IDLE")
+            return;
+        this.startCountdonw();
     }
 
     applyInput(player: "left" | "right", input: PlayerInput) {
@@ -71,14 +84,28 @@ export class GameEngine {
         this.state.ball.vx *= -1;
     }
 
-    tick() {
+    tick(deltaTime: number) {
+        if (this.state.phase === "COUNTDOWN") {
+            this.state.countdown -= deltaTime;
+            if (this.state.countdown <= 0) {
+                this.state.phase = "RUNNING";
+                this.resetBall();
+            }
+            return;
+        }
+
+        if (this.state.phase !== "RUNNING")
+            return;
+
         const ball = this.state.ball;
 
         ball.x += ball.vx;
         ball.y += ball.vy;
 
         //check wall collision (top and bottom)
-        if (ball.y <= 0 || ball.y >= this.state.canvas.height) {
+        if (ball.y - ball.radius <= 0 ||
+            ball.y + ball.radius >= this.state.canvas.height
+        ) {
             ball.vy *= -1;
         }
 
@@ -87,13 +114,17 @@ export class GameEngine {
         this.checkPaddleCollision(this.state.rightPaddle);
 
         //update the score
-        if (ball.x < 0) {
+        if (ball.x + ball.radius < 0) {
             this.state.scoreRight++;
             this.resetBall();
+            this.startCountdonw();
+            return;
         }
-        if (ball.x > this.state.canvas.width) {
+        if (ball.x - ball.radius > this.state.canvas.width) {
             this.state.scoreLeft++;
             this.resetBall();
+            this.startCountdonw();
+            return;
         }
     }
 }

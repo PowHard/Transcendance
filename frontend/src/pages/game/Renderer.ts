@@ -15,29 +15,20 @@ export class Renderer {
     }
 
     private drawTable(state: GameState) {
+        const { width, height } = state.canvas;
         //Border
-        this.ctx.strokeRect(0, 0, state.canvas.width, state.canvas.height);
+        this.ctx.strokeRect(0, 0, width, height);
 
         //Center dashed line
         this.ctx.beginPath();
         this.ctx.setLineDash([10, 10]);
-        this.ctx.moveTo(state.canvas.height, 0);
-        this.ctx.lineTo(state.canvas.height, state.canvas.height);
+        this.ctx.moveTo(width / 2, 0);
+        this.ctx.lineTo(width / 2, height);
         this.ctx.stroke();
         this.ctx.setLineDash([]);
     }
 
-    render(state: GameState) {
-        this.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
-
-        //table
-        this.drawTable(state);
-
-        //paddles
-        this.drawRect(state.leftPaddle);
-        this.drawRect(state.rightPaddle);
-
-        //ball
+    private drawBall(state: GameState) {
         this.ctx.beginPath();
         this.ctx.arc(
             state.ball.x,
@@ -47,5 +38,21 @@ export class Renderer {
             Math.PI * 2
         );
         this.ctx.fill();
+    }
+
+    render(state: GameState) {
+        const { width, height } = state.canvas;
+
+        this.ctx.clearRect(0, 0, width, height);
+
+        //table
+        this.drawTable(state);
+
+        //paddles
+        this.drawRect(state.leftPaddle);
+        this.drawRect(state.rightPaddle);
+
+        //ball
+        this.drawBall(state);
     }
 }

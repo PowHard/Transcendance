@@ -24,6 +24,11 @@ export type Canvas = {
     height: number;
 };
 
+export type GamePahse =
+    | "IDLE"
+    | "COUNTDOWN"
+    | "RUNNING";
+
 export type GameState = {
     leftPaddle: Paddle;
     rightPaddle: Paddle;
@@ -31,4 +36,6 @@ export type GameState = {
     canvas: Canvas;
     scoreLeft: number;
     scoreRight: number;
+    phase: GamePahse;
+    countdown: number;
 };
