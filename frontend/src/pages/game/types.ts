@@ -4,8 +4,8 @@ export type PlayerInput = {
 };
 
 export type Paddle = {
-    x: number;
-    y: number; //top of the paddle
+    x: number; //left edge of the paddle
+    y: number; //top edge of the paddle
     width: number;
     height: number;
 };
@@ -19,13 +19,13 @@ export type Ball = {
     speed: number;
 };
 
-export type Canvas = {
+export type Table = {
     width: number;
     height: number;
 };
 
 export type GamePahse =
-    | "IDLE"
+    | "IDLE" //the game is not played yet -> when the start button is shown
     | "COUNTDOWN"
     | "RUNNING";
 
@@ -33,7 +33,7 @@ export type GameState = {
     leftPaddle: Paddle;
     rightPaddle: Paddle;
     ball: Ball;
-    canvas: Canvas;
+    table: Table;
     scoreLeft: number;
     scoreRight: number;
     phase: GamePahse;

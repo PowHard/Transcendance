@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../../css/game/game.css";
+import "../../css/game/gameButton.css";
 import { GameEngine } from "./GameEngine";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
@@ -14,8 +15,8 @@ export default function LocalGame() {
         engineRef.current = engine;
 
         const canvas = canvasRef.current!;
-        canvas.width = engine.state.canvas.width;
-        canvas.height = engine.state.canvas.height;
+        canvas.width = engine.state.table.width;
+        canvas.height = engine.state.table.height;
 
         const input = new InputController();
         const renderer = new Renderer(canvas);
@@ -50,7 +51,7 @@ export default function LocalGame() {
             <div className="game-container">
                 {engineRef.current?.state.phase === "IDLE" && (
                     <button
-                        className="start-btn"
+                        className="game-btn start-btn"
                         onClick={() => {
                             engineRef.current?.startGame();
                             forceRender(v => v + 1);

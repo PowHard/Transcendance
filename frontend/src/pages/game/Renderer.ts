@@ -15,7 +15,7 @@ export class Renderer {
     }
 
     private drawTable(state: GameState) {
-        const { width, height } = state.canvas;
+        const { width, height } = state.table;
         //Border
         this.ctx.strokeRect(0, 0, width, height);
 
@@ -41,7 +41,7 @@ export class Renderer {
     }
 
     render(state: GameState) {
-        const { width, height } = state.canvas;
+        const { width, height } = state.table;
 
         this.ctx.clearRect(0, 0, width, height);
 

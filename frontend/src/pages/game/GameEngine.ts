@@ -25,7 +25,7 @@ export class GameEngine {
                 radius: 6,
                 speed: 6
             },
-            canvas: {
+            table: {
                 width: 800,
                 height: 400
             },
@@ -58,7 +58,7 @@ export class GameEngine {
         }
 
         //check if the paddle doensnt go above the canvas
-        const maxY = this.state.canvas.height - paddle.height;
+        const maxY = this.state.table.height - paddle.height;
         if (paddle.y < 0) {
             paddle.y = 0;
         } else if (paddle.y > maxY) {
@@ -79,8 +79,8 @@ export class GameEngine {
     }
 
     private resetBall() {
-        this.state.ball.x = this.state.canvas.width / 2;
-        this.state.ball.y = this.state.canvas.height / 2;
+        this.state.ball.x = this.state.table.width / 2;
+        this.state.ball.y = this.state.table.height / 2;
         this.state.ball.vx *= -1;
     }
 
@@ -104,7 +104,7 @@ export class GameEngine {
 
         //check wall collision (top and bottom)
         if (ball.y - ball.radius <= 0 ||
-            ball.y + ball.radius >= this.state.canvas.height
+            ball.y + ball.radius >= this.state.table.height
         ) {
             ball.vy *= -1;
         }
@@ -120,7 +120,7 @@ export class GameEngine {
             this.startCountdonw();
             return;
         }
-        if (ball.x - ball.radius > this.state.canvas.width) {
+        if (ball.x - ball.radius > this.state.table.width) {
             this.state.scoreLeft++;
             this.resetBall();
             this.startCountdonw();
