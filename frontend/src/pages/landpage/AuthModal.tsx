@@ -43,8 +43,33 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
 
     onClose(); //close the modal
+/*
+    try {
+    const res = await fetch(`http://localhost:3000/auth/${mode}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
 
-  try {
+  const data = await res.json();
+
+  if (!res.ok) {
+    alert(data.message || "Something went wrong");
+    return;
+  }
+
+  localStorage.setItem("token", data.access_token);
+  localStorage.setItem("user", JSON.stringify(data.user));
+
+  navigate("/profile");
+  onClose();
+} catch (err) {
+  console.error("Error sending request:", err);
+  alert("Something went wrong. Please try again.");
+}
+*/
+
+      try {
     const res = await fetch(`http://localhost:3000/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -63,6 +88,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
     // Αν όλα καλά → redirect στο profile
     localStorage.setItem("user", JSON.stringify(data));
+    localStorage.setItem("token", data.access_token);
     navigate("/profile");
     onClose();
   } catch (err) {
@@ -70,25 +96,6 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     alert("Something went wrong. Please try again.");
   }
 
-
-/*
-    //test api gatewat
-  try {
-    const res = await fetch("http://localhost:3000/api/users/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    const data = await res.json();
-    console.log("Response from gateway:", data); // Εκτύπωση για να δεις τι λαμβάνεις
-    alert("Request sent to API Gateway! Check console for response.");
-
-    onClose(); // Κλείνει το modal
-  } catch (err) {
-    console.error("Error sending request:", err);
-    alert("Something went wrong. Please try again.");
-  }*/
 };
 
   return (
