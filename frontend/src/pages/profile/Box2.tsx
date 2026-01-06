@@ -1,7 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../../css/profile/box.css";
 import "../../css/profile/box2.css";
-import game1 from "../../assets/avatars/fortnite.avif";
+import game1 from "../../assets/avatars/pongGame.png";
 import game2 from "../../assets/avatars/fortnite.png";
 
 
@@ -9,14 +10,16 @@ import game2 from "../../assets/avatars/fortnite.png";
 const Box2: React.FC = () => {
   return (
     <div className="box box-gamezone">
-      <h1 className="box-title">Game Zone</h1>
+      <h1 className="box-title">OUR GAME</h1>
 
-      <div className="game-cards">
+      <div className="game-card">
         {/* Game 1 */}
         <div className="game-card">
           <img src={game1} alt="Game 1" />
           <div className="spacer" />
-          <a href="/game" className="btn btn-active">More!</a>
+          <Link to="/game" className="btn btn-active">
+            Start Pong
+          </Link>
         </div>
 
         {/* Game 2 */}
