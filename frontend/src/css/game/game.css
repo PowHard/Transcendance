@@ -1,0 +1,116 @@
+:root {
+  --bg-main: #2b2d31;
+  --bg-panel: #1e1f22;
+  --bg-hover: #313338;
+
+  --text-primary: #f2f3f5;
+  --text-muted: #b5bac1;
+
+  --accent: #5865f2;
+
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.game-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .game-wrapper {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .side-score {
+    font-size: 24px;
+  }
+
+  .countdown {
+    font-size: 48px;
+  }
+}
+
+
+.side-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  flex-shrink: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+
+  user-select: none;
+}
+
+.game-container {
+  position: relative;
+  padding: 16px;
+
+  background-color: var(--bg-panel);
+  border-radius: 12px;
+
+  box-shadow: var(--shadow-soft);
+
+  min-width: 320px;
+}
+
+.game-container canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 2 / 1; 
+
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+}
+
+.start-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 10;
+}
+
+.countdown {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--text-primary);
+
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+
+  z-index: 10;
+  pointer-events: none;
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+

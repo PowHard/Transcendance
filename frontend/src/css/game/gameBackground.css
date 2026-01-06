@@ -1,0 +1,40 @@
+.game-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+
+  background: linear-gradient(
+    135deg,
+    #6a1bb1,
+    #8a2be2,
+    #5b3cc4
+  );
+}
+
+.game-bg .particle {
+  position: absolute;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+
+  background-color: rgba(255, 255, 255, 0.15);
+  opacity: 0.4;
+
+  animation: float 18s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(var(--x), var(--y));
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.25;
+  }
+}

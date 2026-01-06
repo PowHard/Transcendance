@@ -1,0 +1,61 @@
+.game-page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+
+  background: linear-gradient(
+    135deg,
+    #6a1bb1,
+    #8a2be2,
+    #5b3cc4
+  );
+}
+
+.game-card {
+  width: 100%;
+  max-width: 1200px;   /* desktop-friendly */
+  min-width: 320px;    /* mobile-safe */
+
+  background: rgba(30, 31, 34, 0.85);
+  backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+  padding: 32px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.game-title {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 4px;
+
+  color: #00f6ff;
+  text-shadow:
+    0 0 12px rgba(0, 246, 255, 0.8),
+    0 0 24px rgba(0, 246, 255, 0.4);
+}
+
+
+.game-footer {
+  margin-top: 24px;
+
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+.leave-btn {
+  position: absolute;
+  top: 95%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

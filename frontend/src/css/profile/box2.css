@@ -12,7 +12,7 @@
 
 .game-card img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   border-radius: 8px;
 }

@@ -1,0 +1,25 @@
+.game-btn {
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+
+  background-color: var(--accent);
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
+
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.game-btn:hover {
+  background-color: #4752c4;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.game-btn:active {
+  transform: translate(-50%, -50%) scale(0.98);
+}
