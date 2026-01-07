@@ -56,13 +56,21 @@ services:
       - ./services/game-service:/app
       - /app/node_modules
 
+
+  certs:
+    build: ./infra/certs
+    volumes:
+      - tls_certs:/certs
   nginx:
     image: nginx:1.27-alpine
     ports:
       - "8080:80"
+      - "443:443"
     volumes:
       - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
+      - tls_certs:/etc/nginx/certs:ro
     depends_on:
+      - certs
       - frontend
       - api-gateway
       - game-service
@@ -78,3 +86,4 @@ services:
 
 volumes:
   pgdata:
+  tls_certs:
