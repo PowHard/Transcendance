@@ -5,6 +5,7 @@ import { GameEngine } from "./GameEngine";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
 
+//React component responsible for running and displaying a local Pong game
 export default function LocalGame() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const engineRef = useRef<GameEngine | null>(null);
@@ -18,7 +19,9 @@ export default function LocalGame() {
         canvas.width = engine.state.table.width;
         canvas.height = engine.state.table.height;
 
-        const input = new InputController();
+        const leftInput = new InputController({ up: "w", down: "s" });
+        const rightInput = new InputController({ up: "ArrowUp", down: "ArrowDown" });
+
         const renderer = new Renderer(canvas);
 
         let lastTime = performance.now();
@@ -28,18 +31,32 @@ export default function LocalGame() {
             const deltaTime = (time - lastTime) / 1000;
             lastTime = time;
 
-            engine.applyInput("left", input.consumeInput());
+            engine.applyInput("left", leftInput.consumeInput());
+            engine.applyInput("right", rightInput.consumeInput());
+
             engine.tick(deltaTime);
+            renderer.render(engine.state);
 
             forceRender(v => v + 1);
 
-            renderer.render(engine.state);
             animationId = requestAnimationFrame(loop);
         };
 
         animationId = requestAnimationFrame(loop);
-        return () => cancelAnimationFrame(animationId);
+        return () => {
+            cancelAnimationFrame(animationId);
+            leftInput.destroy();
+            rightInput.destroy();
+        };
     }, []);
+
+    const state = engineRef.current?.state;
+
+    const handleRematch = () => {
+        engineRef.current = new GameEngine();
+        forceRender(v => v + 1);
+    };
+
     return (
         <div className="game-wrapper">
             {/* LEFT SCORE */}
@@ -66,6 +83,30 @@ export default function LocalGame() {
                 {engineRef.current?.state.phase === "COUNTDOWN" && (
                     <div className="countdown">
                         {Math.ceil(engineRef.current.state.countdown)}
+                    </div>
+                )}
+
+                {/* WINNER OVERLAY */}
+                {state?.phase === "FINISHED" && (
+                    <div className="winner-overlay">
+                        <div className="winner-card">
+                            <h2>
+                                {state.winner === "left"
+                                    ? "🏆 Player 1 Wins!"
+                                    : "🏆 Player 2 Wins!"}
+                            </h2>
+
+                            <p className="final-score">
+                                Final Score: {state.scoreLeft} – {state.scoreRight}
+                            </p>
+
+                            <button
+                                className="game-btn rematch-btn"
+                                onClick={handleRematch}
+                            >
+                                REMATCH
+                            </button>
+                        </div>
                     </div>
                 )}
             </div>
