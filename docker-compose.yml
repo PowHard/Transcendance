@@ -2,8 +2,6 @@ services:
   frontend:
     build: ./frontend
     command: npm run dev -- --host 0.0.0.0 --port 5173
-    ports:
-      - "5173:5173"
     working_dir: /app
     volumes:
       - ./frontend:/app
@@ -12,8 +10,6 @@ services:
   api-gateway:
     build: ./services/api-gateway
     command: sh -lc "yarn install && yarn start:dev"
-    ports:
-      - "3000:3000"
     working_dir: /app
     env_file:
       - .env
@@ -27,8 +23,6 @@ services:
   user-service:
     build: ./services/user-service
     command: sh -lc "yarn prisma:generate && yarn start:dev"
-    ports:
-      - "3001:3000"
     working_dir: /app
     env_file:
       - .env
@@ -43,8 +37,6 @@ services:
   game-service:
     build: ./services/game-service
     command: sh -lc "yarn prisma:generate && yarn start:dev"
-    ports:
-      - "3002:3000"
     working_dir: /app
     env_file:
       - .env
@@ -64,7 +56,7 @@ services:
   nginx:
     image: nginx:1.27-alpine
     ports:
-      - "8080:80"
+      - "80:80"
       - "443:443"
     volumes:
       - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
@@ -79,8 +71,6 @@ services:
     image: postgres:16
     env_file:
       - .env
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
