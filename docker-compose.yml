@@ -22,7 +22,7 @@ services:
 
   user-service:
     build: ./services/user-service
-    command: sh -lc "yarn prisma:generate && yarn start:dev"
+    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
     working_dir: /app
     env_file:
       - .env
@@ -36,7 +36,7 @@ services:
 
   game-service:
     build: ./services/game-service
-    command: sh -lc "yarn prisma:generate && yarn start:dev"
+    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
     working_dir: /app
     env_file:
       - .env

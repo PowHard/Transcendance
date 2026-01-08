@@ -16,7 +16,7 @@ const Box1: React.FC = () => {
       if (!token) return;
 
       try {
-        const res = await fetch("http://localhost:3000/auth/me", {
+        const res = await fetch("/api/auth/me", {
           method: 'GET',
           headers: {
             Authorization: `Bearer ${token}`},
@@ -51,7 +51,7 @@ const Box1: React.FC = () => {
     const token = localStorage.getItem('token');
     if (!token) return;
 
-    const res = await fetch('http://localhost:3000/update/username', {
+    const res = await fetch('/api/update/username', {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -80,7 +80,7 @@ const Box1: React.FC = () => {
   const token = localStorage.getItem('token');
   if (!token) return;
 
-  const res = await fetch('http://localhost:3000/update/email', {
+  const res = await fetch('/api/update/email', {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
