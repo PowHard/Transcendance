@@ -4,12 +4,14 @@ import "../../css/game/gameButton.css";
 import { GameEngine } from "./GameEngine";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
+import { postGameResult } from "./api";
 
 //React component responsible for running and displaying a local Pong game
 export default function LocalGame() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const engineRef = useRef<GameEngine | null>(null);
     const [, forceRender] = useState(0);
+    const gameResultSentRef = useRef(false);
 
     useEffect(() => {
         const engine = new GameEngine();
@@ -35,6 +37,18 @@ export default function LocalGame() {
             engine.applyInput("right", rightInput.consumeInput());
 
             engine.tick(deltaTime);
+            if (engine.state.phase == "FINISHED" && !gameResultSentRef.current) {
+                console.log("Sending the game result to api");
+                gameResultSentRef.current = true;
+                postGameResult({
+                    player2Name: "Guest", //for now
+                    player1Score: engine.state.scoreLeft,
+                    player2Score: engine.state.scoreRight,
+                }).catch(err => {
+                    console.error("Failed to save game result", err);
+                });
+            }
+
             renderer.render(engine.state);
 
             forceRender(v => v + 1);
@@ -54,6 +68,7 @@ export default function LocalGame() {
 
     const handleRematch = () => {
         engineRef.current = new GameEngine();
+        gameResultSentRef.current = false;
         forceRender(v => v + 1);
     };
 
