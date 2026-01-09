@@ -6,6 +6,8 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    networks:
+      - app
 
   api-gateway:
     build: ./services/api-gateway
@@ -19,6 +21,8 @@ services:
     volumes:
       - ./services/api-gateway:/app
       - /app/node_modules
+    networks:
+      - app
 
   user-service:
     build: ./services/user-service
@@ -33,6 +37,8 @@ services:
     volumes:
       - ./services/user-service:/app
       - /app/node_modules
+    networks:
+      - app
 
   game-service:
     build: ./services/game-service
@@ -47,12 +53,17 @@ services:
     volumes:
       - ./services/game-service:/app
       - /app/node_modules
+    networks:
+      - app
 
 
   certs:
     build: ./infra/certs
     volumes:
       - tls_certs:/certs
+    networks:
+     - app
+
   nginx:
     image: nginx:1.27-alpine
     ports:
@@ -66,6 +77,60 @@ services:
       - frontend
       - api-gateway
       - game-service
+    networks:
+      - app
+
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    volumes:
+      - ./services/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - app
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    env_file:
+      - .env
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./services/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./services/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - app
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - app
+  
+  node_exporter:
+    image: prom/node-exporter:latest
+    container_name: node_exporter
+    ports:
+     - "9100:9100"
+    networks:
+      - app
+
 
   postgres:
     image: postgres:16
@@ -73,7 +138,15 @@ services:
       - .env
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - app
 
 volumes:
   pgdata:
   tls_certs:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  app:
+    driver: bridge
