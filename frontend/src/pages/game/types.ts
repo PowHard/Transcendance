@@ -27,7 +27,8 @@ export type Table = {
 export type GamePahse =
     | "IDLE" //the game is not played yet -> when the start button is shown
     | "COUNTDOWN"
-    | "RUNNING";
+    | "RUNNING"
+    | "FINISHED";
 
 export type GameState = {
     leftPaddle: Paddle;
@@ -38,4 +39,5 @@ export type GameState = {
     scoreRight: number;
     phase: GamePahse;
     countdown: number;
+    winner?: "left" | "right";
 };

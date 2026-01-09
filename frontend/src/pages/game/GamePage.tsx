@@ -19,6 +19,19 @@ export default function GamePage() {
             <div className="game-card">
                 <h1 className="game-title">PONG MATCH</h1>
 
+                {/* PLAYER INFO */}
+                <div className="players-bar">
+                    <div className="player left">
+                        <span className="player-name">Player 1</span>
+                        <span className="player-keys">W / S</span>
+                    </div>
+
+                    <div className="player right">
+                        <span className="player-name">Player 2</span>
+                        <span className="player-keys">↑ / ↓</span>
+                    </div>
+                </div>
+
                 <LocalGame />
 
                 <div className="game-footer">
