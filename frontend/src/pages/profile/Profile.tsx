@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../css/profile/profileBackground.css";
 import "../../css/profile/profile.css";
@@ -12,6 +12,7 @@ declare const p5: any; // p5.js global
 
 const Profile: React.FC = () => {
   const navigate = useNavigate();
+  const [isOnline, setIsOnline] = useState(true); // global online status
   
   useEffect(() => {
       if (!localStorage.getItem("user")) {
@@ -20,8 +21,15 @@ const Profile: React.FC = () => {
     }, [navigate]);
 
     const handleLogout = () => {
-    localStorage.removeItem("user"); // ή όποιο token χρησιμοποιείς
-    window.location.href = "/";       // redirect στο landing page
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    setIsOnline(false);
+    window.location.href = "/";       // redirect in landing page
+
+    // little delay to make sure user offline dot
+    setTimeout(() => {
+      window.location.href = "/";
+    }, 200); // 0.2 seconds
   };
 
     return (
@@ -34,7 +42,7 @@ const Profile: React.FC = () => {
             Log Out
           </button>
             <div className="boxes-container">
-              <Box1 />
+              <Box1 setIsOnline={setIsOnline} />
               <Box2 />
               <Box3 />
           </div>

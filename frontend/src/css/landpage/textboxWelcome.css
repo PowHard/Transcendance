@@ -6,7 +6,7 @@
   font-weight: 900;
   font-size: 48px;
   text-align: center;
-  color: #4c6ef5; /* καθαρό μπλε χρώμα για το κείμενο */
+  color: #4c6ef5;
   display: inline-block;
   margin-bottom: 30px;
 }
@@ -28,62 +28,64 @@
 
 /* for the message in the box  */
 
-
-
+/* Για το text-box */
 .text-box {
-  background: linear-gradient(135deg, rgba(76,110,245,0.25), rgba(165,216,255,0.25));
+  background: #fff; /* Λευκό background */
   padding: 40px 30px;
   border-radius: 16px;
-  display: inline-block;
   text-align: center;
   max-width: 700px;
   margin: 0 auto 40px auto;
-  backdrop-filter: blur(10px);
+
   font-size: 20px;
   line-height: 1.4;
   font-family: "Whitney", "Helvetica Neue", Helvetica, Arial, sans-serif;
   
-  /* Neon glow */
-  box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff, 0 0 40px #4c6ef5;
+  /* Neon glow γύρω από το κουτί */
+  box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
   border: 1px solid rgba(76,110,245,0.5);
-  animation: neonPulse 2s infinite alternate;
-  
-  /* Για hover / mouse move effect */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Pulse animation */
-@keyframes neonPulse {
-  0% {
-    box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff, 0 0 40px #4c6ef5;
-  }
-  50% {
-    box-shadow: 0 0 15px #4c6ef5, 0 0 30px #a5d8ff, 0 0 60px #4c6ef5;
-  }
-  100% {
-    box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff, 0 0 40px #4c6ef5;
-  }
-}
-
-/* Hover / active effect σαν τα βίντεο */
 .text-box:hover {
   transform: scale(1.05) rotate(-1deg);
-  box-shadow: 0 0 30px #4c6ef5, 0 0 60px #a5d8ff, 0 0 90px #4c6ef5;
+  box-shadow: 0 0 30px #4c6ef5, 0 0 60px #a5d8ff;
 }
 
-/* Gradient animated text */
-.text-box h2, .text-box p {
-  background: linear-gradient(90deg, #4c6ef5, #a5d8ff, #4c6ef5);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: textGradient 3s infinite linear;
-  font-weight: bold;
+/* Τα headers και paragraph καθαρά, έντονα γράμματα */
+.text-box h2,
+.text-box p {
+  color: #4c6ef5; /* έντονο μπλε */
+  font-weight: bold;  
+  margin: 0 0 15px 0;
 }
 
-/* Text gradient animation */
-@keyframes textGradient {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+/* Αν θέλεις wave h1 χωρίς fade */
+.wave-h1 {
+  font-family: 'BBH Sans Hegarty', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  text-align: center;
+  color: #4c6ef5;
+  display: inline-block;
+  margin-bottom: 30px;
+  text-shadow:
+    0 0 2px #4c6ef5,
+    0 0 5px #a5d8ff,
+    0 0 10px #4c6ef5,
+    0 0 20px #a5d8ff;
 }
+
+.wave-h1 span {
+  display: inline-block;
+  animation: wave 1.2s infinite;
+}
+
+.wave-h1 span:nth-child(odd) { animation-delay: 0s; }
+.wave-h1 span:nth-child(even) { animation-delay: 0.2s; }
+
+@keyframes wave {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-8px); }
+}
+
