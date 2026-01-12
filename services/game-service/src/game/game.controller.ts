@@ -14,16 +14,27 @@ export class GameController {
     }
 
     @UseGuards(JwtAuthGuard)
-    @Post('result')
+    @Post("result")
     async saveResult(@Req() req: Request, @Body() dto: GameResultDto) {
-    console.log("CONTROLLER HIT", dto);
-    return this.gameService.saveGameResult(1, dto); //hardcode userId for test
-}
-    // async saveResult(
-    //     @Req() req: Request,
-    //     @Body() dto: GameResultDto
-    // ) {
-    //     const userId = (req as any).user.id;
-    //     return this.gameService.saveGameResult(userId, dto);
+        const userId = (req as any).user.id;
+        return this.gameService.saveGameResult(userId, dto);
+    }
+
+
+    // @Post("result")
+    // async saveResult(@Body() dto: GameResultDto) {
+    //     console.log("CONTROLLER HIT", dto);
+    //     return this.gameService.saveGameResult(1, dto);
     // }
+
+
+//     @UseGuards(JwtAuthGuard)
+//     @Post('result')
+//     async saveResult(@Req() req: Request, @Body() dto: GameResultDto) {
+//         console.log("CONTROLLER HIT", dto);
+//         console.log("REQ.USER", (req as any).user);
+
+//         const userId = (req as any).user.id;
+//         return this.gameService.saveGameResult(userId, dto);
+//     }
 }
