@@ -1,6 +1,7 @@
 services:
   frontend:
     build: ./frontend
+    container_name: frontend
     command: npm run dev -- --host 0.0.0.0 --port 5173
     working_dir: /app
     volumes:
@@ -11,6 +12,7 @@ services:
 
   api-gateway:
     build: ./services/api-gateway
+    container_name: api-gateway
     command: sh -lc "yarn install && yarn start:dev"
     working_dir: /app
     env_file:
@@ -26,6 +28,7 @@ services:
 
   user-service:
     build: ./services/user-service
+    container_name: user-service
     command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
     working_dir: /app
     env_file:
@@ -42,6 +45,7 @@ services:
 
   game-service:
     build: ./services/game-service
+    container_name: game-service
     command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
     working_dir: /app
     env_file:
@@ -59,6 +63,7 @@ services:
 
   certs:
     build: ./infra/certs
+    container_name: certs
     volumes:
       - tls_certs:/certs
     networks:
@@ -66,6 +71,7 @@ services:
 
   nginx:
     image: nginx:1.27-alpine
+    container_name: nginx
     ports:
       - "80:80"
       - "443:443"
@@ -103,8 +109,6 @@ services:
       - grafana_data:/var/lib/grafana
       - ./services/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./services/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
-    ports:
-      - "3001:3000"
     depends_on:
       - prometheus
     networks:
@@ -134,6 +138,7 @@ services:
 
   postgres:
     image: postgres:16
+    container_name: postgres
     env_file:
       - .env
     volumes:
