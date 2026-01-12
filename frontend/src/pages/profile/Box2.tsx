@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "../../css/profile/box.css";
 import "../../css/profile/box2.css";
 import game1 from "../../assets/avatars/pongGame.png";
-import game2 from "../../assets/avatars/fortnite.png";
+import game2 from "../../assets/avatars/game2.png";
 
 
 
@@ -13,7 +13,6 @@ const Box2: React.FC = () => {
   <h1 className="box-title">OUR GAME</h1>
 
   <div className="games-wrapper">
-    {/* Single box για όλα τα παιχνίδια */}
     <div className="games-box">
       {/* Game 1 */}
       <div className="game-item">
@@ -23,11 +22,11 @@ const Box2: React.FC = () => {
       </div>
 
       {/* Game 2 */}
-      <div className="game-item">
+      {/* <div className="game-item">
         <img src={game2} alt="Game 2" />
         <div className="spacer" />
         <button className="btn btn-disabled" disabled>Coming Soon!</button>
-      </div>
+      </div> */}
     </div>
   </div>
 </div>

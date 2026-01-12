@@ -71,8 +71,11 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
     const data = await res.json();
     console.log("Response from gateway:", data);
-      //console.log("HTTP status code:", res.status);
-      // check based on data.statusCode
+    if (!res.ok) {
+      alert(data.message);
+      return;
+    }
+
     if (data.statusCode && data.statusCode >= 400) {
       // error → stay in the page
       alert(data.message || "Something went wrong");

@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  background: rgba(255, 255, 255, 0.08); /* διάφανο όπως Box1 */
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 16px;
   z-index: 2;
@@ -34,17 +34,17 @@
 
 /* Extreme hover effect – pop out + glow */
 .game-card:hover {
-  transform: translateY(-15px) scale(1.15) rotate(1deg); /* πιο ψηλά και πιο μεγάλο */
-  box-shadow: 0 0 25px rgba(255,255,255,0.5);           /* πιο έντονο glow */
-  background-color: rgba(255, 255, 255, 0.15);          /* πιο έντονο διάφανο φόντο */
+  transform: translateY(-15px) scale(1.15) rotate(1deg);
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Slight delay για κάθε card για πιο “ζωντανό” αποτέλεσμα */
+/* Slight delay  */
 .game-card:nth-child(1) { animation-delay: 0s; }
 .game-card:nth-child(2) { animation-delay: 0.2s; }
 .game-card:nth-child(3) { animation-delay: 0.4s; }
 
-/* Keyframes float animation – πιο extreme */
+/* Keyframes float animation –  extreme */
 @keyframes floatExtreme {
   0%   { transform: translateY(0px) rotate(0deg); }
   25%  { transform: translateY(-10px) rotate(2deg); }
@@ -53,7 +53,7 @@
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
-/* Images χωρίς μαύρο περίγραμμα */
+/* Images */
 .game-card img {
   width: 150%;
   height: 150px;
@@ -62,14 +62,13 @@
   object-fit: cover;
 }
 
-/* Hover effect για “gamey” vibe */
+/* Hover effect - “gamey” vibe */
 .game-card:hover {
   transform: translateY(-8px) scale(1.03);
   box-shadow: 0 0 12px rgba(255,255,255,0.3);
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Spacer μεταξύ εικόνας και κουμπιού */
 .spacer {
   flex: 1;
   min-height: 0px;
@@ -91,16 +90,108 @@
   transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
-.btn-disabled {
-  background: rgba(255, 0, 0, 0.1);
-  color: #ff4d4d;
-  border: 2px dashed #ff4d4d;
-  cursor: not-allowed;
-  opacity: 0.8;
+.btn-active {
+  position: relative;
+  display: inline-block;
+  padding: 0.8em 2em;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+
+  color: #ccc;
+  background: linear-gradient(135deg, #00ffe0, #00b8ff, #00ffea);
+  border: 2px solid #00ffe0;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow:
+    0 0 5px #00ffe0,
+    0 0 10px #7e5bbe,
+    inset 0 0 4px rgba(82, 230, 217, 0.4);
+  transition: all 0.3s ease-in-out;
+  text-shadow: 0 0 6px #00ffe0, 0 0 12px #00b8ff;
 }
 
+/* Neon glow pulse behind button */
+.btn-active::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, #00ffe0, #00b8ff, #00ffe0, #00b8ff);
+  z-index: -1;
+  opacity: 0.2;
+  filter: blur(8px);
+  animation: pulseActive 2s infinite alternate;
+}
+
+@keyframes pulseActive {
+  0% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 0.8; transform: scale(1.03); }
+  100% { opacity: 0.5; transform: scale(0.98); }
+}
+
+/* Hover effect */
+.btn-active:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 25px #00ffe0,
+    0 0 50px #00b8ff,
+    inset 0 0 12px rgba(0, 255, 234, 0.6);
+}
+
+.btn-disabled {
+  position: relative;
+  padding: 0.8em 1.8em;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  background: linear-gradient(135deg, #ff1a1a, #ff4d4d, #ff1a1a);
+  border: 2px dashed #ff4d4d;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 0.9;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 77, 77, 0.6),
+              0 0 40px rgba(255, 77, 77, 0.4),
+              inset 0 0 10px rgba(255, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out;
+  text-shadow: 0 0 6px #ff4d4d, 0 0 12px #ff1a1a;
+}
+
+/* Neon glow pulse effect */
+.btn-disabled::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #ff1a1a, #ff4d4d, #ff1a1a, #ff4d4d);
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.7;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; transform: scale(0.98); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+  100% { opacity: 0.4; transform: scale(0.98); }
+}
+
+/* Slight hover effect even if disabled */
 .btn-disabled:hover {
-  box-shadow: 0 0 12px rgba(255, 77, 77, 0.5);
-  transform: scale(1.02);
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(255, 77, 77, 0.8),
+              0 0 50px rgba(255, 77, 77, 0.5);
 }
 

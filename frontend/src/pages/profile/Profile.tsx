@@ -20,16 +20,19 @@ const Profile: React.FC = () => {
       }
     }, [navigate]);
 
-    const handleLogout = () => {
+  const handleLogout = async () => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    }
+
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     setIsOnline(false);
-    window.location.href = "/";       // redirect in landing page
-
-    // little delay to make sure user offline dot
-    setTimeout(() => {
-      window.location.href = "/";
-    }, 200); // 0.2 seconds
+    navigate("/");
   };
 
     return (
