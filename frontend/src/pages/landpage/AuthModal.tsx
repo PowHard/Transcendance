@@ -1,7 +1,7 @@
 /* code for signup - login  */
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../../css/landpage/SignupModal.css";
-import { validateEmail, validatePassword } from "../../components/auth/emailPassAuth"
+import { validateEmail } from "../../components/auth/emailPassAuth"
 import { useNavigate } from "react-router-dom";
 
 interface AuthModalProps {
@@ -9,12 +9,30 @@ interface AuthModalProps {
   onClose: () => void;
 }
 
+// --- Password rules helper ---
+const passwordRules = [
+  { label: "At least 6 characters", test: (p: string) => p.length >= 6 },
+  { label: "At least 1 number", test: (p: string) => /\d/.test(p) },
+  { label: "At least 1 letter", test: (p: string) => /[A-Za-z]/.test(p) },
+  { label: "At least 1 uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
+  { label: "At least 1 special character", test: (p: string) => /[!@#$%^&*]/.test(p) },
+];
+
+
 const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [passwordValid, setPasswordValid] = useState(false);
   const navigate = useNavigate();
+
+// Check password rules live
+  useEffect(() => {
+    const allValid = passwordRules.every((rule) => rule.test(password));
+    setPasswordValid(allValid);
+  }, [password]);
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,52 +42,27 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     return;
   }
 
-  if (!validatePassword(password)) {
-    alert("Password must be at least 6 characters and include a number.");
-    return;
-  }
-
-  if (mode === "signup" && password !== repeatPassword) {
-    alert("Passwords do not match.");
-    return;
-  }
-
-    if (mode === "signup" && !acceptedTerms) {
-      alert("Please accept Privacy Policy & Terms of Service");
-      return;
+  if (mode === "signup") {
+      if (!passwordValid) {
+        alert("Password does not meet all requirements.");
+        return;
+      }
+      if (password !== repeatPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+      if (!acceptedTerms) {
+        alert("Please accept Privacy Policy & Terms of Service");
+        return;
+      }
     }
 
     console.log({ email, password, repeatPassword, mode });
     alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
 
     onClose(); //close the modal
-/*
+
     try {
-    const res = await fetch(`http://localhost:3000/auth/${mode}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
-
-  const data = await res.json();
-
-  if (!res.ok) {
-    alert(data.message || "Something went wrong");
-    return;
-  }
-
-  localStorage.setItem("token", data.access_token);
-  localStorage.setItem("user", JSON.stringify(data.user));
-
-  navigate("/profile");
-  onClose();
-} catch (err) {
-  console.error("Error sending request:", err);
-  alert("Something went wrong. Please try again.");
-}
-*/
-
-      try {
     const res = await fetch(`/api/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -78,15 +71,18 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
     const data = await res.json();
     console.log("Response from gateway:", data);
-      //console.log("HTTP status code:", res.status);
-      // Έλεγχος based on data.statusCode
-    if (data.statusCode && data.statusCode >= 400) {
-      // Σφάλμα → μένουμε στη σελίδα
-      alert(data.message || "Something went wrong");
-      return; // Σταματάμε το redirect
+    if (!res.ok) {
+      alert(data.message);
+      return;
     }
 
-    // Αν όλα καλά → redirect στο profile
+    if (data.statusCode && data.statusCode >= 400) {
+      // error → stay in the page
+      alert(data.message || "Something went wrong");
+      return; // stop redirect
+    }
+
+    // if good → redirect in profile
     localStorage.setItem("user", JSON.stringify(data));
     localStorage.setItem("token", data.access_token);
     navigate("/profile");
@@ -127,6 +123,17 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
           {mode === "signup" && (
             <>
+            <ul className="password-rules">
+                {passwordRules.map((rule) => (
+                  <li
+                    key={rule.label}
+                    className={rule.test(password) ? "valid" : "invalid"}
+                  >
+                    {rule.test(password) ? "✔" : "✖"} {rule.label}
+                  </li>
+                ))}
+              </ul>
+
               <label htmlFor="repeatPassword">Repeat Password</label>
               <input
                 type="password"
@@ -151,7 +158,14 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
             </>
           )}
 
-          <button type="submit" className="submit-button">
+          <button
+            type="submit"
+            className="submit-button"
+            disabled={
+              mode === "signup" &&
+              (!passwordValid || password !== repeatPassword || !acceptedTerms)
+            }
+          >
             {mode === "signup" ? "Sign Up" : "Login"}
           </button>
         </form>

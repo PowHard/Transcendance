@@ -3,8 +3,10 @@ export const validateEmail = (email: string) => {
   return emailRegex.test(email);
 };
 
-export const validatePassword = (password: string) => {
-  // at least 6 chars, letters and numbers
-  const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
-  return passwordRegex.test(password);
-};
+// export const validatePassword = (password: string) => {
+//   return {
+//     length: password.length >= 6,
+//     letter: /[A-Za-z]/.test(password),
+//     number: /\d/.test(password),
+//   };
+// };
