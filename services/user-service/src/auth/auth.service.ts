@@ -41,10 +41,19 @@ export class AuthService {
         const ok = await bcrypt.compare(dto.password, user.passwordHash);
         if (!ok)
             throw new UnauthorizedException('Invalid credentials');
-
+		if (user.twoFAEnabled)
+			return { requires2FA: true, userId: user.id};
         const access_token = await this.signToken(user.id, user.email);
         return { access_token };
     }
+
+	async loginWith2FA(userId: string, code: string) {
+		const user = await this.prisma.user.findUnique({ where: { email: dot.email }});
+		const isValid = this.twoFA.verifyToken(code, user.twoFASecret);
+		if (!isValid)
+			throw new UnauthorizedException('invalid 2FA code');
+		return { access token: await this.this.signToken(user?.id, user.email) };
+	}
 
     private async signToken(userId: string, email: string) {
         return this.jwt.signAsync({ sub: userId, email });
