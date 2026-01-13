@@ -38,7 +38,7 @@ export class GameEngine {
         };
     }
 
-    private startCountdonw() {
+    private startCountdown() {
         this.state.phase = "COUNTDOWN";
         this.state.countdown = 3;
     }
@@ -46,7 +46,7 @@ export class GameEngine {
     startGame() {
         if (this.state.phase !== "IDLE")
             return;
-        this.startCountdonw();
+        this.startCountdown();
     }
 
     applyInput(player: "left" | "right", input: PlayerInput) {
@@ -131,7 +131,7 @@ export class GameEngine {
                 return;
             }
             this.resetBall();
-            this.startCountdonw();
+            this.startCountdown();
             return;
         }
         if (ball.x - ball.radius > this.state.table.width) {
@@ -141,7 +141,7 @@ export class GameEngine {
                 return;
             }
             this.resetBall();
-            this.startCountdonw();
+            this.startCountdown();
             return;
         }
     }
