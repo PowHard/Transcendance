@@ -32,27 +32,22 @@ export default function LocalGame() {
         const loop = (time: number) => {
             const deltaTime = (time - lastTime) / 1000;
             lastTime = time;
-
-            engine.applyInput("left", leftInput.consumeInput());
-            engine.applyInput("right", rightInput.consumeInput());
-
-            engine.tick(deltaTime);
-            if (engine.state.phase == "FINISHED" && !gameResultSentRef.current) {
-                console.log("Sending the game result to api");
+            const currentEngine = engineRef.current;
+            if (!currentEngine)
+                return;
+            currentEngine.applyInput("left", leftInput.consumeInput());
+            currentEngine.applyInput("right", rightInput.consumeInput());
+            currentEngine.tick(deltaTime);
+            if (currentEngine.state.phase === "FINISHED" && !gameResultSentRef.current) {
                 gameResultSentRef.current = true;
                 postGameResult({
-                    player2Name: "Guest", //for now
-                    player1Score: engine.state.scoreLeft,
-                    player2Score: engine.state.scoreRight,
-                }).catch(err => {
-                    console.error("Failed to save game result", err);
-                });
+                    player2Name: "Guest",
+                    player1Score: currentEngine.state.scoreLeft,
+                    player2Score: currentEngine.state.scoreRight,
+                }).catch(console.error);
             }
-
-            renderer.render(engine.state);
-
+            renderer.render(currentEngine.state);
             forceRender(v => v + 1);
-
             animationId = requestAnimationFrame(loop);
         };
 
