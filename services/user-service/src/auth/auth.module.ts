@@ -7,6 +7,7 @@ import { AuthService } from './auth.service';
 import { JwtStrategy } from './jwt.strategy';
 
 import { MeController } from './me/me.controller';
+import { TwoFAModule } from './2FA/2FA.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { MeController } from './me/me.controller';
         expiresIn: '1d', //for now
       },
     }),
+    TwoFAModule,
   ],
   controllers: [AuthController, MeController],
   providers: [AuthService, JwtStrategy],

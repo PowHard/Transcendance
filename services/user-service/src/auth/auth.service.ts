@@ -3,12 +3,14 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { LoginDto, SignupDto } from './auth.dto';
+import { TwoFAService } from './2FA/2FA.service';
 
 @Injectable()
 export class AuthService {
     constructor(
         private readonly prisma: PrismaService,
         private readonly jwt: JwtService,
+		private readonly twoFA: TwoFAService,
     ) {}
 
     async signup(dto: SignupDto) {
