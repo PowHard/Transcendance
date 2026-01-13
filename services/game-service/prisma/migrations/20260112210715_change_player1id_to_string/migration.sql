@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "GameMatch" ALTER COLUMN "player1Id" SET DATA TYPE TEXT;

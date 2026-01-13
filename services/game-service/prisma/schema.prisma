@@ -10,7 +10,7 @@ model GameMatch {
   id           Int      @id @default(autoincrement())
   createdAt    DateTime @default(now())
 
-  player1Id    Int
+  player1Id    String
   player2Name  String
 
   player1Score Int
@@ -21,10 +21,10 @@ model GameMatch {
 }
 
 model UserStats {
-  userId  Int  @id
-  games   Int  @default(0)
-  wins    Int  @default(0)
-  losses  Int  @default(0)
+  userId  String  @id
+  games   Int     @default(0)
+  wins    Int     @default(0)
+  losses  Int     @default(0)
 }
 
 enum MatchWinner {

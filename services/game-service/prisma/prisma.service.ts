@@ -16,7 +16,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     const pool = new Pool({ connectionString });
 
     super({
-      adapter: new PrismaPg(pool),
+      adapter: new PrismaPg(pool, { schema: "game" }),
     });
 
     this.pool = pool;

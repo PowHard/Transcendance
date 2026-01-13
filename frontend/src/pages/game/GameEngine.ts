@@ -1,6 +1,6 @@
 import type { GameState, PlayerInput } from "./types";
 
-const WIN_SCORE = 5;
+const WIN_SCORE = 1;
 
 export class GameEngine {
     state: GameState;

@@ -12,12 +12,12 @@ export class UpdateController {
 
   @Patch('username')
   async updateUsername(@Req() req, @Body() dto: UpdateUsernameDto) {
-    return this.updateService.updateUsername(req.user.sub, dto.username);
+    return this.updateService.updateUsername(req.user.id, dto.username);
   }
 
   @Patch('email')
   async updateEmail(@Req() req, @Body() dto: UpdateEmailDto) {
-    return this.updateService.updateEmail(req.user.sub, dto.email);
+    return this.updateService.updateEmail(req.user.id, dto.email);
   }
 }
 

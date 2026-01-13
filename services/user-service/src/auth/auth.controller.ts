@@ -20,7 +20,7 @@ export class AuthController {
     @UseGuards(JwtAuthGuard)
     @Post('logout')
     async logout(@Req() req) {
-      const userId = req.user.sub;
+      const userId = req.user.id;
       await this.authService.setOffline(userId);
       return { message: 'Logged out successfully' };
     }
