@@ -5,15 +5,15 @@ type GameResultPlayload = {
 };
 
 //send the request(game result) to api
-export async function postGameResult(playlpad: GameResultPlayload) {
-    const token = localStorage.getItem("access_token");
+export async function postGameResult(payload: GameResultPlayload) {
+    const token = localStorage.getItem("token");
     const res = await fetch("/api/game/result", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify(playlpad),
+        body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => null);
     if (!res.ok) {

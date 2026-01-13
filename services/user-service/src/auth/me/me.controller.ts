@@ -11,7 +11,7 @@ export class MeController {
   async getMe(@Req() req) {
     console.log("JWT payload:", req.user); // για debug
     return this.prisma.user.findUnique({
-      where: { id: req.user.sub }, // ✔ sub είναι string UUID
+      where: { id: req.user.id }, // ✔ sub είναι string UUID
       select: {
         username: true,
         email: true,
