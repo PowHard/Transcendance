@@ -30,6 +30,10 @@ export type GamePahse =
     | "RUNNING"
     | "FINISHED";
 
+export type GameMode =
+    | "VsAI"
+    | "VsGuest";
+
 export type GameState = {
     leftPaddle: Paddle;
     rightPaddle: Paddle;
@@ -40,4 +44,5 @@ export type GameState = {
     phase: GamePahse;
     countdown: number;
     winner?: "left" | "right";
+    mode: GameMode;
 };

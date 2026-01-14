@@ -23,3 +23,42 @@
 .game-btn:active {
   transform: translate(-50%, -50%) scale(0.98);
 }
+
+.start-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 10;
+}
+
+.game-mode-btn-AI {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 10;
+}
+
+.game-mode-btn-Guest {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 10;
+}
+
+.rematch-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.leave-btn {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

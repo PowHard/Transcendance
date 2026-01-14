@@ -1,11 +1,11 @@
-import type { GameState, PlayerInput } from "./types";
+import type { GameState, PlayerInput, GameMode } from "./types";
 
 const WIN_SCORE = 5;
 
 export class GameEngine {
     state: GameState;
 
-    constructor() {
+    constructor(mode: GameMode) {
         this.state = {
             leftPaddle: {
                 x: 20,
@@ -34,7 +34,8 @@ export class GameEngine {
             scoreLeft: 0,
             scoreRight: 0,
             phase: "IDLE",
-            countdown: 3
+            countdown: 3,
+            mode
         };
     }
 
