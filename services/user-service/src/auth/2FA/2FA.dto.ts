@@ -1,29 +1,24 @@
-import { IsString, IsNotEmpty, Length, Matches } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 
-// export class Verify2FACodeDto {
-//   @IsString()
-//   @Length(6, 6)
-//   @IsNotEmpty()
-//   @Matches(/^\d{6}$/) //Only digit
-//   code: string;
-// } TEMP
+// DTO for enabling 2FA.
+export class Enable2FADto {
+  @IsString()
+  userId: string;
+}
 
-// export class Enable2FADto {
-//   @IsString()
-//   userId: string;
-// } TEMP
-
+// DTO for verifying TOTP code.
 export class Verify2FADto {
   @IsString()
-  @Length(6, 6) // Code ToTP => 6 digits
+  @Length(6, 6)
   code: string;
 }
 
-// export class Login2FADto {
-//   @IsString()
-//   userId: string;
+// DTO for completing login with 2FA.
+export class Login2FADto {
+  @IsString()
+  userId: string;
 
-//   @IsString()
-//   @Length(6, 6)
-//   code: string;
-// } TEMP
+  @IsString()
+  @Length(6, 6)
+  code: string;
+}
