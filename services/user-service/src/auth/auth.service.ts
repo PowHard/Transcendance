@@ -20,12 +20,26 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  async signup(dto: SignupDto) {
-    const existing = await this.prisma.user.findUnique({
-      where: { email: dto.email },
-    });
-    if (existing) {
-      throw new ConflictException('Email already in use');
+    async signup(dto: SignupDto) 
+	{
+        const existing = await this.prisma.user.findUnique({ where: { email: dto.email } });
+        if (existing)
+            throw new ConflictException('Email already in use');
+
+        const passwordHash = await bcrypt.hash(dto.password, 10);
+
+        const user = await this.prisma.user.create({
+            data: {
+                email: dto.email,
+                username: dto.email.split('@')[0], //AUTO username
+                passwordHash,
+                isOnline: true,
+            },
+            select: { id: true, email: true, createdAt: true, isOnline: true },
+        });
+
+        const access_token = await this.signToken(user.id, user.email);
+        return { user, access_token };
     }
 
     const passwordHash = await bcrypt.hash(dto.password, 10);

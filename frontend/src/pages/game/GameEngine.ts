@@ -1,5 +1,7 @@
 import type { GameState, PlayerInput } from "./types";
 
+const WIN_SCORE = 5;
+
 export class GameEngine {
     state: GameState;
 
@@ -84,7 +86,15 @@ export class GameEngine {
         this.state.ball.vx *= -1;
     }
 
+    private finishGame(winner: "left" | "right") {
+        this.state.phase = "FINISHED";
+        this.state.winner = winner;
+    }
+
     tick(deltaTime: number) {
+        if (this.state.phase == "FINISHED")
+            return;
+
         if (this.state.phase === "COUNTDOWN") {
             this.state.countdown -= deltaTime;
             if (this.state.countdown <= 0) {
@@ -113,15 +123,23 @@ export class GameEngine {
         this.checkPaddleCollision(this.state.leftPaddle);
         this.checkPaddleCollision(this.state.rightPaddle);
 
-        //update the score
+        //check the collision, and update the score, and finish the game if needed
         if (ball.x + ball.radius < 0) {
             this.state.scoreRight++;
+            if (this.state.scoreRight >= WIN_SCORE) {
+                this.finishGame("right");
+                return;
+            }
             this.resetBall();
             this.startCountdonw();
             return;
         }
         if (ball.x - ball.radius > this.state.table.width) {
             this.state.scoreLeft++;
+            if (this.state.scoreLeft >= WIN_SCORE) {
+                this.finishGame("left");
+                return;
+            }
             this.resetBall();
             this.startCountdonw();
             return;

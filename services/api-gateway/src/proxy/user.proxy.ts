@@ -44,6 +44,11 @@ export class UserProxyController {
     await this.forwardRequest(req, res);
   }
 
+  @All('friends/*')
+  async proxyFriends(@Req() req: Request, @Res() res: Response) {
+    await this.forwardRequest(req, res);
+  }
+
   private async forwardRequest(req: Request, res: Response) {
     try {
       const fetchRes = await this.http.forward(req, process.env.USER_SERVICE_URL!);

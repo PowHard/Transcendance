@@ -112,3 +112,15 @@
   background: #e74c3c;
   box-shadow: 0 0 8px #e74c3c;
 }
+
+.tick {
+  margin-left: 8px;
+  color: rgb(166, 197, 226);
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.tick.visible {
+  opacity: 1;
+}
