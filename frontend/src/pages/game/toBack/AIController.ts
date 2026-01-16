@@ -1,4 +1,4 @@
-import type { GameState, PlayerInput } from "./types";
+import type { GameState, PlayerInput } from "../types";
 
 export class AIController {
     getInput(state: GameState): PlayerInput {
