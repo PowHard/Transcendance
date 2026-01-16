@@ -164,7 +164,7 @@ services:
   
   kibana:
     image: docker.elastic.co/logstash/logstash:8.12.2
-    container_name: logstash
+    container_name: kibana
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
       - ELASTICSEARCH_USERNAME=kibana_system
@@ -194,7 +194,7 @@ services:
     container_name: filebeat
     user: root
     command: ["--strict.perms=false"]
-    volume:
+    volumes:
       - ./infra/elk/docker/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
