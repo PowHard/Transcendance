@@ -26,6 +26,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [passwordValid, setPasswordValid] = useState(false);
   const navigate = useNavigate();
+  // 2FA Handling
+  const [requires2FA, setRequires2FA] = useState(false);
+  const [tempUserId, setTempUserId] = useState<string | null>(null);
+  const [totpCode, setTotpCode] = useState("");
 
 // Check password rules live
   useEffect(() => {
@@ -71,6 +75,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
     const data = await res.json();
     console.log("Response from gateway:", data);
+
+	if (data.requires2FA && data.userId) {
+		setRequires2FA(true);
+		setTempUserId(data.userId);
+		return; // display TOTP screen
+	}
+
     if (!res.ok) {
       alert(data.message);
       return;
@@ -94,10 +105,72 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 
 };
 
+const handleTotpSubmit = async (e: React.FormEvent) => {
+	e.preventDefault()
+	try {
+		const res = await fetch('/api/2fa/login', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json'},
+			body: JSON.stringify({
+				userId: tempUserId,
+				code: totpCode
+			}),
+		});
+		const data = await res.json();
+		if (!res.ok) {
+			alert(data.message || 'Code invalid');
+			return;
+		}
+		localStorage.setItem("user", JSON.stringify(data));
+		localStorage.setItem("token", data.access_token);
+		navigate("/profile");
+		onClose();
+	}
+	catch (err) {
+		console.error("2FA Error, err")
+		alert("Verification error, try again");
+	}
+};
+
   return (
     <div className="fullscreen-modal">
       <div className="modal-content">
         <button className="close-button" onClick={onClose}>×</button>
+				{requires2FA ? (
+		  // TOTP screen
+		  <>
+		    <h2>2FA verification</h2>
+		    <p>Put the six number code of Google Authenticator</p>
+		    <form onSubmit={handleTotpSubmit}>
+		      <label htmlFor="totpCode">Code à 6 chiffres</label>
+		      <input
+		        type="text"
+		        id="totpCode"
+		        name="totpCode"
+		        placeholder="000000"
+		        value={totpCode}
+		        onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+		        maxLength={6}
+		        autoComplete="one-time-code"
+		        required
+		      />
+		      <button type="submit" className="submit-button" disabled={totpCode.length !== 6}>
+		        Verify
+		      </button>
+		      <button 
+		        type="button" 
+		        onClick={() => {
+		          setRequires2FA(false);
+		          setTotpCode("");
+		          setTempUserId(null);
+		        }}
+		      >
+		        ← Retour
+		      </button>
+		    </form>
+		  </>
+		) : (
+		<>
         <h2>{mode === "signup" ? "Sign Up" : "Login"}</h2>
         <form onSubmit={handleSubmit}>
           <label htmlFor="email">Email</label>
@@ -169,6 +242,8 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
             {mode === "signup" ? "Sign Up" : "Login"}
           </button>
         </form>
+		</>
+		)}
       </div>
     </div>
   );
