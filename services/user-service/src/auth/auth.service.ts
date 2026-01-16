@@ -2,6 +2,7 @@ import {
   ConflictException,
   Injectable,
   UnauthorizedException,
+  BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
@@ -53,7 +54,9 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
-
+    if (user.isOnline) {
+      throw new BadRequestException('User already logged in from another session');
+    }
     const ok = await bcrypt.compare(dto.password, user.passwordHash);
     if (!ok) {
       throw new UnauthorizedException('Invalid credentials');
@@ -63,6 +66,13 @@ export class AuthService {
     }
     const access_token = await this.signToken(user.id, user.email);
     return { access_token };
+  }
+
+  async setOffline(userId: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { isOnline: false },
+    });
   }
 
   // Generate a signed JWT token

@@ -12,7 +12,7 @@ import { Verify2FADto, Login2FADto } from './2FA.dto';
 
 // Express Request with JWT user payload.
 interface AuthenticatedRequest extends Request {
-  user: { sub: string; email: string };
+  user: { id: string; email: string };
 }
 
 // HTTP controller for 2FA routes.
@@ -28,7 +28,7 @@ export class TwoFAController {
   @Post('enable')
   @UseGuards(JwtAuthGuard)
   enable2FA(@Req() req: AuthenticatedRequest) {
-    return this.twoFAService.enable2FA(req.user.sub);
+    return this.twoFAService.enable2FA(req.user.id);
   }
 
   /**
@@ -38,7 +38,7 @@ export class TwoFAController {
   @Post('verify')
   @UseGuards(JwtAuthGuard)
   verify2FA(@Req() req: AuthenticatedRequest, @Body() dto: Verify2FADto) {
-    return this.twoFAService.verify2FA(req.user.sub, dto.code);
+    return this.twoFAService.verify2FA(req.user.id, dto.code);
   }
 
   /**
@@ -48,7 +48,7 @@ export class TwoFAController {
   @Post('disable')
   @UseGuards(JwtAuthGuard)
   disable2FA(@Req() req: AuthenticatedRequest) {
-    return this.twoFAService.disable2FA(req.user.sub);
+    return this.twoFAService.disable2FA(req.user.id);
   }
 
   /**

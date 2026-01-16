@@ -5,7 +5,12 @@ import { TwoFAService } from './2FA.service';
 
 // NestJS module for 2FA features.
 @Module({
-  imports: [JwtModule],
+  imports: [
+    JwtModule.register({
+      secret: process.env.JWT_SECRET || 'dev_secret',
+      signOptions: { expiresIn: '1d' },
+    }),
+  ],
   controllers: [TwoFAController],
   providers: [TwoFAService],
   exports: [TwoFAService],
