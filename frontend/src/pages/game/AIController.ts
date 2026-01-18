@@ -6,12 +6,19 @@ export class AIController
 	private targetY: number = 0;
 	private fatigue = 0;
 	private initialDistanceToBall: number | null = null;
-
+	private isFirstReturn = false;
+	private lastBallVX = 0;
 
 	getInput(state: GameState): PlayerInput
 	{
 		if (state.phase !== "RUNNING")
+		{
+			this.fatigue = 0;
+			this.reactionCooldown = 0;
+			this.initialDistanceToBall = null;
+			this.targetY = state.table.height / 2;
 			return { up: false, down: false };
+		}
 		const paddle = state.rightPaddle;
 		const ball = state.ball;
 
@@ -19,15 +26,31 @@ export class AIController
 		// DÉCLENCHEMENT DU MOUVEMENT
 		// -----------------------------
 		const triggerMarginCenter = state.table.width / 15;  // 1/15 autour du centre
-		const triggerMarginSide  = state.table.width / 10;  // 1/10 de son côté
+		const triggerMarginSide  = state.table.width / 5;  // 5 de son côté
 		const triggerX = state.table.width / 2; // centre du terrain
 
 		if ((ball.x < triggerX - triggerMarginCenter)
 			|| (ball.x > triggerX && ball.x > state.table.width - triggerMarginSide))
 		{
-			this.initialDistanceToBall = null; // reset
+			if (ball.vx < 0)
+				this.initialDistanceToBall = null; // reset
 			return { up: false, down: false };
 		}
+
+		// Détection du début d’un point : la balle part vers l’IA
+		if (this.lastBallVX === 0 && state.ball.vx > 0)
+		{
+			this.isFirstReturn = true;
+			this.fatigue = 0;
+			this.initialDistanceToBall = null;
+		}
+		else if (this.isFirstReturn && ball.vx < 0)
+		{
+			this.isFirstReturn = false;
+			this.initialDistanceToBall = null;
+		}
+
+		this.lastBallVX = state.ball.vx;
 
 		// -----------------------------
 		// FATIGUE (increase with time)
@@ -55,7 +78,9 @@ export class AIController
 		{
 			this.reactionCooldown = reactionTime;
 			// Si la balle s'éloigne → retour au centre
-			if (ball.vx < 0)
+			if (this.isFirstReturn)
+				this.targetY = ball.y;
+			else if (ball.vx < 0)
 				this.targetY = state.table.height / 2;
 			else
 			{
@@ -81,9 +106,15 @@ export class AIController
 				// On applique le décalage sur le targetY
 				predictedY += safetyOffset;
 
-				// Puis l’erreur humaine
-				predictedY += (Math.random() * 2 - 1) * errorMargin;
-				this.targetY = predictedY;
+				const cornerMargin = paddle.height * 0.75;
+				const paddleCenterMin = paddle.height / 2;
+				const paddleCenterMax = state.table.height - paddle.height / 2;
+				if (predictedY <= cornerMargin)
+					this.targetY = paddleCenterMin;
+				else if (predictedY >= state.table.height - cornerMargin)
+					this.targetY = paddleCenterMax;
+				else
+					this.targetY = predictedY + (Math.random() * 2 - 1) * errorMargin;
 			}
 		}
 
@@ -91,11 +122,10 @@ export class AIController
 		// DÉPLACEMENT
 		// -----------------------------------
 		// On laisse l'IA bouger tant que la balle n'est pas couverte par le paddle
-		const upperBound = paddle.y;                    // bord haut
-		const lowerBound = paddle.y + paddle.height;   // bord bas
-		// diff entre la position de la balle et le paddle de l'ai
-		const upperDiff = this.targetY - upperBound;
-		const lowerDiff = this.targetY - lowerBound;
-		return { up: upperDiff < 0, down: lowerDiff > 0 };
+		const paddleCenter = paddle.y + paddle.height / 2;
+		const diff = this.targetY - paddleCenter;
+		if (Math.abs(diff) < deadZone)
+			return { up: false, down: false };
+		return { up: diff < 0, down: diff > 0 };
 	}
 }
