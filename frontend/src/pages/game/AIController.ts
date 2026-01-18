@@ -41,11 +41,9 @@ export class AIController
 		// -----------------------------
 		// Ball detection zone
 		// -----------------------------
-		const triggerMarginCenter = state.table.width / 15;  // 1/15 around the center
-		const marginAiSide  = state.table.width / 5;  // 1/5 on his side
-		const triggerX = state.table.width / 2; // centre du terrain
-
-		if ((ball.x < triggerX - triggerMarginCenter) || (ball.x > triggerX && ball.x > state.table.width - marginAiSide))
+		const PlayerMarginSide = state.table.width / 2 - state.table.width / 15;	// player side - 1/15
+		const AiMarginSide  = state.table.width - state.table.width / 5;			// AI side - 1/5
+		if (!(PlayerMarginSide < ball.x && ball.x <= AiMarginSide))
 		{
 			// Ball far away: reset anticipation
 			if (ball.vx < 0)
