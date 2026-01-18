@@ -1,16 +1,32 @@
 import type { GameState, PlayerInput } from "./types";
 
+/**
+ * AI controller is responsible for computing AI paddle movement.
+*
+* The AI progressively loses precision as the rally continues.
+* Fatigue is reset every time a point is scored.
+*
+* The AI only reacts when the ball is inside a limited horizontal
+* zone to mimic human reaction behavior.
+*/
 export class AIController
 {
-	private reactionCooldown = 0;
-	private targetY: number = 0;
-	private fatigue = 0;
-	private initialDistanceToBall: number | null = null;
-	private isFirstReturn = false;
-	private lastBallVX = 0;
-
+	private reactionCooldown = 0; // cooldown before recalculating target
+	private targetY: number = 0;   // vertical position the paddle tries to reach
+	private fatigue = 0;           // fatigue level affecting precision
+	private initialDistanceToBall: number | null = null; // anticipation bias
+	private isFirstReturn = false; // true for first return after scoring
+	private lastBallVX = 0;        // tracks ball horizontal direction between frames
+	
+	/**
+	 * Computes AI paddle movement for the current frame.
+	 *
+	 * @param state Current game state
+	 * @returns Paddle movement input
+	 */
 	getInput(state: GameState): PlayerInput
 	{
+		// Reset AI state if the point ended
 		if (state.phase !== "RUNNING")
 		{
 			this.fatigue = 0;
@@ -23,7 +39,7 @@ export class AIController
 		const ball = state.ball;
 
 		// -----------------------------
-		// DÉCLENCHEMENT DU MOUVEMENT
+		// Ball detection zone
 		// -----------------------------
 		const triggerMarginCenter = state.table.width / 15;  // 1/15 autour du centre
 		const triggerMarginSide  = state.table.width / 5;  // 5 de son côté
@@ -32,58 +48,65 @@ export class AIController
 		if ((ball.x < triggerX - triggerMarginCenter)
 			|| (ball.x > triggerX && ball.x > state.table.width - triggerMarginSide))
 		{
+			// Ball far away: reset anticipation
 			if (ball.vx < 0)
-				this.initialDistanceToBall = null; // reset
+				this.initialDistanceToBall = null;
 			return { up: false, down: false };
 		}
 
-		// Détection du début d’un point : la balle part vers l’IA
+		// -----------------------------
+		// First return detection
+		// -----------------------------
 		if (this.lastBallVX === 0 && state.ball.vx > 0)
 		{
+			// New point starts
 			this.isFirstReturn = true;
 			this.fatigue = 0;
 			this.initialDistanceToBall = null;
 		}
 		else if (this.isFirstReturn && ball.vx < 0)
 		{
+			// Ball going away: end first return
 			this.isFirstReturn = false;
 			this.initialDistanceToBall = null;
 		}
-
 		this.lastBallVX = state.ball.vx;
 
 		// -----------------------------
-		// FATIGUE (increase with time)
+		// Fatigue update
 		// -----------------------------
-		const FATIGUE_RATE = 0.05; // fatigue per seconds
-		this.fatigue += FATIGUE_RATE / 60; // approx 60 FPS
-		this.fatigue = Math.min(this.fatigue, 7); // clamp max à 1
+		const FATIGUE_RATE = 0.05;
+		this.fatigue += FATIGUE_RATE / 60; // fatigue per FPS (60)
+		this.fatigue = Math.min(this.fatigue, 7);
 
-		// -----------------------------------
-		// DIFFICULTÉ basée sur le meilleur rally
-		// -----------------------------------
+		// -----------------------------
+		// Difficulty adjustment
+		// -----------------------------
 		const difficulty = Math.min(state.bestRallyTime / 12, 1);
 
-		// -----------------------------------
-		// PARAMÈTRES DYNAMIQUES
-		// -----------------------------------
+		// -----------------------------
+		// Dynamic parameters
+		// -----------------------------
 		const reactionTime = 0.12 + this.fatigue * 0.25 - difficulty * 0.05;
 		const errorMargin = 6 + this.fatigue * 25 - difficulty * 4;
 		const deadZone = 6 + this.fatigue * 8;
-		// -----------------------------------
-		// RÉACTION TEMPORELLE
-		// -----------------------------------
+		
+		// -----------------------------
+		// Reaction logic
+		// -----------------------------
 		this.reactionCooldown -= 1 / 60;
 		if (this.reactionCooldown <= 0)
 		{
 			this.reactionCooldown = reactionTime;
-			// Si la balle s'éloigne → retour au centre
+			// First return: align perfectly with the ball
 			if (this.isFirstReturn)
 				this.targetY = ball.y;
+			// Ball moving away: return to center
 			else if (ball.vx < 0)
 				this.targetY = state.table.height / 2;
 			else
 			{
+				// Predict where the ball will intersect paddle X
 				const timeToPaddle = (paddle.x - ball.x) / ball.vx;
 				if (this.initialDistanceToBall === null)
 				{
@@ -91,21 +114,15 @@ export class AIController
 					this.initialDistanceToBall = (ball.y + ball.vy * timeToPaddle) - paddleCenter;
 				}
 				let predictedY = ball.y + ball.vy * timeToPaddle;
-				// rebonds murs
+				// Wall bounce correction
 				const h = state.table.height;
 				while (predictedY < 0 || predictedY > h)
 					predictedY = predictedY < 0 ? -predictedY : h * 2 - predictedY;
-				// erreur humaine
+				// Apply safety offset based on initial distance
 				const distanceToBall = this.initialDistanceToBall!;
+				predictedY += -Math.sign(distanceToBall) * Math.min(Math.abs(distanceToBall) * 0.5, paddle.height * 0.5);
 
-				// Facteur de sécurité : plus la balle est éloignée, plus l'IA se décale vers l'extrémité opposée
-				// On peut limiter ce décalage à 1/2 de la raquette pour ne pas sortir complètement
-				const safetyFactor = 0.5; // 50% de la hauteur du paddle max
-				const safetyOffset = -Math.sign(distanceToBall) * Math.min(Math.abs(distanceToBall) * 0.5, paddle.height * safetyFactor);
-
-				// On applique le décalage sur le targetY
-				predictedY += safetyOffset;
-
+				// Corner handling
 				const cornerMargin = paddle.height * 0.75;
 				const paddleCenterMin = paddle.height / 2;
 				const paddleCenterMax = state.table.height - paddle.height / 2;
@@ -118,10 +135,9 @@ export class AIController
 			}
 		}
 
-		// -----------------------------------
-		// DÉPLACEMENT
-		// -----------------------------------
-		// On laisse l'IA bouger tant que la balle n'est pas couverte par le paddle
+		// -----------------------------
+		// Paddle movement
+		// -----------------------------
 		const paddleCenter = paddle.y + paddle.height / 2;
 		const diff = this.targetY - paddleCenter;
 		if (Math.abs(diff) < deadZone)
