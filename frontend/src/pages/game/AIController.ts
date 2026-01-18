@@ -41,12 +41,11 @@ export class AIController
 		// -----------------------------
 		// Ball detection zone
 		// -----------------------------
-		const triggerMarginCenter = state.table.width / 15;  // 1/15 autour du centre
-		const triggerMarginSide  = state.table.width / 5;  // 5 de son côté
+		const triggerMarginCenter = state.table.width / 15;  // 1/15 around the center
+		const marginAiSide  = state.table.width / 5;  // 1/5 on his side
 		const triggerX = state.table.width / 2; // centre du terrain
 
-		if ((ball.x < triggerX - triggerMarginCenter)
-			|| (ball.x > triggerX && ball.x > state.table.width - triggerMarginSide))
+		if ((ball.x < triggerX - triggerMarginCenter) || (ball.x > triggerX && ball.x > state.table.width - marginAiSide))
 		{
 			// Ball far away: reset anticipation
 			if (ball.vx < 0)
@@ -75,18 +74,13 @@ export class AIController
 		// -----------------------------
 		// Fatigue update
 		// -----------------------------
-		const FATIGUE_RATE = 0.05;
-		this.fatigue += FATIGUE_RATE / 60; // fatigue per FPS (60)
+		this.fatigue += 0.05 / 60; // fatigue per FPS (60)
 		this.fatigue = Math.min(this.fatigue, 7);
-
-		// -----------------------------
-		// Difficulty adjustment
-		// -----------------------------
-		const difficulty = Math.min(state.bestRallyTime / 12, 1);
-
+		
 		// -----------------------------
 		// Dynamic parameters
 		// -----------------------------
+		const difficulty = Math.min(state.bestRallyTime / 12, 1);
 		const reactionTime = 0.12 + this.fatigue * 0.25 - difficulty * 0.05;
 		const errorMargin = 6 + this.fatigue * 25 - difficulty * 4;
 		const deadZone = 6 + this.fatigue * 8;
@@ -94,6 +88,7 @@ export class AIController
 		// -----------------------------
 		// Reaction logic
 		// -----------------------------
+		const paddleCenter = paddle.y + paddle.height / 2;
 		this.reactionCooldown -= 1 / 60;
 		if (this.reactionCooldown <= 0)
 		{
@@ -108,24 +103,21 @@ export class AIController
 			{
 				// Predict where the ball will intersect paddle X
 				const timeToPaddle = (paddle.x - ball.x) / ball.vx;
-				if (this.initialDistanceToBall === null)
-				{
-					const paddleCenter = paddle.y + paddle.height / 2;
-					this.initialDistanceToBall = (ball.y + ball.vy * timeToPaddle) - paddleCenter;
-				}
 				let predictedY = ball.y + ball.vy * timeToPaddle;
 				// Wall bounce correction
 				const h = state.table.height;
 				while (predictedY < 0 || predictedY > h)
 					predictedY = predictedY < 0 ? -predictedY : h * 2 - predictedY;
 				// Apply safety offset based on initial distance
+				if (this.initialDistanceToBall === null)
+					this.initialDistanceToBall = (ball.y + ball.vy * timeToPaddle) - paddleCenter;
 				const distanceToBall = this.initialDistanceToBall!;
 				predictedY += -Math.sign(distanceToBall) * Math.min(Math.abs(distanceToBall) * 0.5, paddle.height * 0.5);
 
 				// Corner handling
 				const cornerMargin = paddle.height * 0.75;
-				const paddleCenterMin = paddle.height / 2;
-				const paddleCenterMax = state.table.height - paddle.height / 2;
+				const paddleCenterMin = paddle.height / 4;
+				const paddleCenterMax = state.table.height - paddle.height / 4;
 				if (predictedY <= cornerMargin)
 					this.targetY = paddleCenterMin;
 				else if (predictedY >= state.table.height - cornerMargin)
@@ -138,7 +130,6 @@ export class AIController
 		// -----------------------------
 		// Paddle movement
 		// -----------------------------
-		const paddleCenter = paddle.y + paddle.height / 2;
 		const diff = this.targetY - paddleCenter;
 		if (Math.abs(diff) < deadZone)
 			return { up: false, down: false };
