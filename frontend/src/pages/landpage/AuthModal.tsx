@@ -61,10 +61,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
       }
     }
 
-    console.log({ email, password, repeatPassword, mode });
-    alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
+    // console.log({ email, password, repeatPassword, mode });
+    // alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
 
-    onClose(); //close the modal
+    // onClose(); //close the modal
 
     try {
     const res = await fetch(`/api/auth/${mode}`, {
@@ -127,7 +127,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		onClose();
 	}
 	catch (err) {
-		console.error("2FA Error, err")
+		console.error("2FA Error:", err)
 		alert("Verification error, try again");
 	}
 };
@@ -142,7 +142,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		    <h2>2FA verification</h2>
 		    <p>Put the six number code of Google Authenticator</p>
 		    <form onSubmit={handleTotpSubmit}>
-		      <label htmlFor="totpCode">Code à 6 chiffres</label>
+		      <label htmlFor="totpCode"> digit code</label>
 		      <input
 		        type="text"
 		        id="totpCode"
@@ -165,7 +165,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		          setTempUserId(null);
 		        }}
 		      >
-		        ← Retour
+		        ← Return
 		      </button>
 		    </form>
 		  </>

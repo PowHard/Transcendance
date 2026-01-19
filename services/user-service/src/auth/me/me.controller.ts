@@ -16,6 +16,7 @@ export class MeController {
       select: {
         username: true,
         email: true,
+		twoFAEnabled: true,
       },
     });
   }
