@@ -10,12 +10,12 @@ export class FriendsController {
 
   @Post('add')
   addFriend(@Req() req, @Body() dto: AddFriendDto) {
-    return this.friendsService.addFriend(req.user.sub, dto.username);
+    return this.friendsService.addFriend(req.user.id, dto.username);
   }
 
   @Get('show')
   async showFriends(@Req() req) {
-  const userId = req.user.sub;
+  const userId = req.user.id;
   return this.friendsService.getAllFriends(userId);
   }
 }

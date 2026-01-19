@@ -8,7 +8,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   private readonly pool: Pool;
 
   constructor() {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString = process.env.GAME_DATABASE_URL;
     if (!connectionString) {
       throw new Error("DATABASE_URL is missing");
     }
@@ -16,7 +16,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     const pool = new Pool({ connectionString });
 
     super({
-      adapter: new PrismaPg(pool),
+      adapter: new PrismaPg(pool, { schema: "game" }),
     });
 
     this.pool = pool;
