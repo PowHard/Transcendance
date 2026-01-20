@@ -171,9 +171,10 @@
 .btn-verify {
   background-color: #2196F3;
   color: white;
-  padding: 10px 20px;
+  padding: 10px 25x;
   border: none;
   cursor: pointer;
+  margin-left: 10px;
 }
 
 .btn-verify:disabled {
@@ -182,7 +183,7 @@
 }
 
 .btn-cancel {
-  background-color: #9e9e9e;
+  background-color: #f44336;
   color: white;
   padding: 10px 20px;
   border: none;
