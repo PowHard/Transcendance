@@ -45,4 +45,6 @@ export type GameState = {
     countdown: number;
     winner?: "left" | "right";
     mode: GameMode;
+    rallyTime: number;
+    bestRallyTime: number;
 };
