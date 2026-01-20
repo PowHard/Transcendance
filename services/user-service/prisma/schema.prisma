@@ -17,6 +17,8 @@ model User {
   email        String   @unique
   username     String   @unique
   passwordHash String
+  twoFAEnabled   Boolean  @default(false)
+  twoFASecret    String?
   addedUsers   User[]   @relation("UserAdd")
   addedBy      User[]   @relation("UserAdd")
   isOnline     Boolean  @default(false)

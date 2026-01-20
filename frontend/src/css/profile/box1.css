@@ -124,3 +124,69 @@
 .tick.visible {
   opacity: 1;
 }
+
+/* 2FA config */
+.twofa-section {
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 1px solid #ccc;
+}
+
+.twofa-section h3 {
+  margin-bottom: 10px;
+}
+
+.qr-code {
+  width: 200px;
+  height: 200px;
+  margin: 15px 0;
+}
+
+.totp-input {
+  font-family: monospace;
+  font-size: 24px;
+  letter-spacing: 8px;
+  text-align: center;
+  width: 150px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.btn-enable {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-disable {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-verify {
+  background-color: #2196F3;
+  color: white;
+  padding: 10px 25x;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.btn-verify:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-left: 10px;
+  cursor: pointer;
+}

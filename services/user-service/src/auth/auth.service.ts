@@ -1,68 +1,82 @@
-import { ConflictException, Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { LoginDto, SignupDto } from './auth.dto';
 
+/**
+ * @brief Service for authentication operations.
+ * @description Handles user registration, login, and JWT token generation.
+ *              Uses Prisma for database operations and bcrypt for password hashing.
+ */
 @Injectable()
 export class AuthService {
-    constructor(
-        private readonly prisma: PrismaService,
-        private readonly jwt: JwtService,
-    ) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly jwt: JwtService,
+  ) {}
 
-    async signup(dto: SignupDto) {
-        const existing = await this.prisma.user.findUnique({ where: { email: dto.email } });
-        if (existing)
-            throw new ConflictException('Email already in use');
+  async signup(dto: SignupDto) {
+    const existing = await this.prisma.user.findUnique({
+      where: { email: dto.email },
+    });
+    if (existing) throw new ConflictException('Email already in use');
 
-        const passwordHash = await bcrypt.hash(dto.password, 10);
+    const passwordHash = await bcrypt.hash(dto.password, 10);
 
-        const user = await this.prisma.user.create({
-            data: {
-                email: dto.email,
-                username: dto.email.split('@')[0], //AUTO username
-                passwordHash,
-                isOnline: true,
-            },
-            select: { id: true, email: true, createdAt: true, isOnline: true },
-        });
+    const user = await this.prisma.user.create({
+      data: {
+        email: dto.email,
+        username: dto.email.split('@')[0], //AUTO username
+        passwordHash,
+        isOnline: true,
+      },
+      select: { id: true, email: true, createdAt: true, isOnline: true },
+    });
 
-        const access_token = await this.signToken(user.id, user.email);
-        return { user, access_token };
+    const access_token = await this.signToken(user.id, user.email);
+    return { user, access_token };
+  }
+
+  /**
+   * @brief Authenticates a user.
+   * @returns JWT token if 2FA disabled, or 2FA required flag with userId.
+   */
+  async login(dto: LoginDto) {
+    const user = await this.prisma.user.findUnique({
+      where: { email: dto.email },
+    });
+    if (!user) {
+      throw new UnauthorizedException('Invalid credentials');
     }
-
-    async login(dto: LoginDto) {
-        const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
-        if (!user)
-            throw new UnauthorizedException('Invalid credentials');
-
-        // check if user is already online
-      if (user.isOnline) {
-        throw new BadRequestException('User already logged in from another session');
-      }
-
-        const ok = await bcrypt.compare(dto.password, user.passwordHash);
-        if (!ok)
-            throw new UnauthorizedException('Invalid credentials');
-
-        await this.prisma.user.update({
-            where: { id: user.id },
-            data: { isOnline: true },
-          });
-
-        const access_token = await this.signToken(user.id, user.email);
-        return { access_token };
+    if (user.isOnline) {
+      throw new BadRequestException('User already logged in from another session');
     }
-
-    async setOffline(userId: string) {
-      await this.prisma.user.update({
-        where: { id: userId },
-        data: { isOnline: false },
-      });
+    const ok = await bcrypt.compare(dto.password, user.passwordHash);
+    if (!ok) {
+      throw new UnauthorizedException('Invalid credentials');
     }
-
-    private async signToken(userId: string, email: string) {
-        return this.jwt.signAsync({ sub: userId, email });
+    if (user.twoFAEnabled) {
+      return { requires2FA: true, userId: user.id };
     }
+    const access_token = await this.signToken(user.id, user.email);
+    return { access_token };
+  }
+
+  async setOffline(userId: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { isOnline: false },
+    });
+  }
+
+  // Generate a signed JWT token
+  private async signToken(userId: string, email: string) {
+    return this.jwt.signAsync({ sub: userId, email });
+  }
 }

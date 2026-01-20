@@ -3,20 +3,27 @@ import "../../css/profile/box.css";
 import "../../css/profile/box1.css";
 import defaultAvatar from "../../assets/avatars/default.jpg";
 import { uploadAvatar } from "./utils/avatarUtils";
+import QRCode from 'qrcode';
+
 
 
 //we need it to accept prop from profile.ts
 interface Box1Props {
-  setIsOnline?: (online: boolean) => void; // callback for parent
+	setIsOnline?: (online: boolean) => void; // callback for parent
 }
 
 const Box1: React.FC = () => {
-  const [avatar, setAvatar] = useState(defaultAvatar);
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [savedUsername, setSavedUsername] = useState(false);
-  const [savedEmail, setSavedEmail] = useState(false);
-  const [isOnlineLocal, setIsOnlineLocal] = useState(true);
+	const [avatar, setAvatar] = useState(defaultAvatar);
+	const [username, setUsername] = useState("");
+	const [email, setEmail] = useState("");
+	const [savedUsername, setSavedUsername] = useState(false);
+	const [savedEmail, setSavedEmail] = useState(false);
+	const [isOnlineLocal, setIsOnlineLocal] = useState(true);
+	// 2FA States
+	const [twoFAEnabled, setTwoFAEnabled] = useState(false);
+	const [qrCode, setQrCode] = useState<string | null>(null); //Stock qrCode receive by the back
+	const [totpCode, setTotpCode] = useState("");
+	const [showQrSetup, setShowQrSetup] = useState(false);
 
   
 
@@ -41,6 +48,7 @@ const Box1: React.FC = () => {
         const data = await res.json();
         setUsername(data.username ?? "");
         setEmail(data.email ?? "");
+		setTwoFAEnabled(data.twoFAEnabled ?? false)
         console.log("Response data:", data);
       } catch (err) {
         console.error("Error fetching user info:", err);
@@ -144,6 +152,99 @@ const Box1: React.FC = () => {
     }
 };
 
+	// Enabled 2 FA: ask qrCode to the back
+	const handleEnabled2FA = async () => {
+		const token = localStorage.getItem("token"); //take token JWT stock in browser
+		if (!token)
+			return;
+		try {
+			const res = await fetch("/api/2fa/enable", {
+				method: "POST",
+				headers: {
+					Authorization: `bearer ${token}`,
+				},
+			});
+			const data = await res.json(); // Convert JSON response
+			if (!res.ok) {
+				alert(data.message || "Failed to enable 2FA");
+				return;
+			}
+			// setQrCode(data.QRCode); //URL qrCode
+			console.log("2FA Enable response:", data);
+			
+			if (data.otpauthUrl) {
+				const qrCodeDataUrl = await QRCode.toDataUrl(data.otpauthUrl);
+				setQrCode(qrCodeDataUrl);
+			}
+			else if (data.qrCode)
+				setQrCode(data.qrCode);
+			setShowQrSetup(true); // trigger display qrCode in JSX
+		}
+		catch (err) {
+			console.error("Error enabling 2FA:", err);
+			alert("Error enabling 2FA");
+		}
+	}
+
+	// Verify the TOTP Code
+	const handleVerify2FA = async () => {
+		const token = localStorage.getItem("token");
+		if (!token)
+			return;
+		try {
+			const res = await fetch("/api/2fa/verify", {
+				method: "POST",
+				headers:{
+					"Content-Type": "application/json", // send JSON
+					Authorization: `Bearer ${token}`,
+				},
+				body: JSON.stringify({ code: totpCode }),
+			});
+			const data = await res.json();
+			if (!res.ok) {
+				alert(data.message || "Invalid code");
+				return;
+			}
+			setTwoFAEnabled(true);
+			setShowQrSetup(false);
+			setQrCode(null);
+			setTotpCode("");
+			alert("2FA activated successfully!");
+		}
+		catch (err) {
+			console.error("Error verifying 2FA:", err);
+			alert("Verification error");
+		}
+	}
+
+	// Disable 2FA
+	const handleDisable2FA = async() => {
+		if (!confirm("Are you sure you want to disable 2FA ?"))
+			return;
+		const token = localStorage.getItem("token");
+		if (!token)
+			return;
+		try {
+			const res = await fetch("/api/2fa/disable", {
+				method: "POST",
+				headers: {
+					authorization: `Bearer ${token}`,
+				},
+			});
+			const data = await res.json();
+			if (!res.ok) {
+				alert(data.message || "Failed to disable 2FA");
+				return;
+			}
+			setTwoFAEnabled(false);
+			alert("2FA disabled successfully");
+		}
+		catch (err) {
+			console.error("Error disabling 2FA:", err);
+			alert("Error disabling 2FA");
+		}
+	};
+
   // parent wants to change online status
 const handleSetOnline = (online: boolean) => {
   setLocalIsOnline(online);
@@ -187,6 +288,68 @@ const handleSetOnline = (online: boolean) => {
 
       {/* Status */}
       <div className="status">
+		<div className="twofa-section">
+		  <h3>Two-Factor Authentication</h3>
+		  
+		  {/* 2FA active, button to disable*/}
+		  {twoFAEnabled ? (
+		    <div className="twofa-enabled">
+		      <p>✅ 2FA is enabled</p>
+		      <button onClick={handleDisable2FA} className="btn-disable">
+		        Disable 2FA
+		      </button>
+		    </div>
+		  
+		  /* Displat qrCode*/
+		  ) : showQrSetup ? (
+		    <div className="twofa-setup">
+		      <p>Scan this QR code with Google Authenticator:</p>
+		      
+		      {/* Display qrCode Screen */}
+		      <img src={qrCode!} alt="QR Code" className="qr-code" />
+		      
+		      <p>Then enter the 6-digit code:</p>
+		      
+		      <input
+		        type="text"
+		        value={totpCode}
+		        onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+		        placeholder="000000"
+		        maxLength={6}
+		        className="totp-input"
+		      />
+		      
+		      <button 
+		        onClick={handleVerify2FA} 
+		        disabled={totpCode.length !== 6}
+		        className="btn-verify"
+		      >
+		        Verify & Activate
+		      </button>
+		      
+		      {/* button cancel */}
+		      <button 
+		        onClick={() => {
+		          setShowQrSetup(false);
+		          setQrCode(null);
+		          setTotpCode("");
+		        }}
+		        className="btn-cancel"
+		      >
+		        Cancel
+		      </button>
+		    </div>
+		  
+  /* 2FA disable, button to activate */
+  ) : (
+    <div className="twofa-disabled">
+      <p>🔓 2FA is not enabled</p>
+      <button onClick={handleEnabled2FA} className="btn-enable">
+        Enable 2FA
+      </button>
+    </div>
+  )}
+</div>
         <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
         {isOnlineLocal ? "Online" : "Offline"}
       </div>

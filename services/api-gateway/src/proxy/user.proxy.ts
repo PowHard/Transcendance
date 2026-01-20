@@ -38,6 +38,10 @@ export class UserProxyController {
   async proxyAuth(@Req() req: Request, @Res() res: Response) {
     await this.forwardRequest(req, res);
   }
+  @All('2fa/*')
+  async proxy2FA(@Req() req: Request, @Res() res: Response) {
+    await this.forwardRequest(req, res);
+  }
 
   @All('update/*')
   async proxyUpdate(@Req() req: Request, @Res() res: Response) {
