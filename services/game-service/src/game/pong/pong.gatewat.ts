@@ -8,6 +8,7 @@ import {
 import { Server, Socket } from "socket.io";
 import { PongRoom } from "./pong.room";
 import { GameService } from "../game.service";
+import { GameEngine } from "./game-engine";
 import * as jwt from "jsonwebtoken";
 
 @WebSocketGateway({ cors: true })
@@ -34,6 +35,12 @@ export class PongGateway {
         @ConnectedSocket() client: Socket,
         @MessageBody() mode: "VsAI" | "VsGuest"
     ) {
+        const existingRoom = this.rooms.get(client.id);
+        if (existingRoom) {
+            existingRoom.stop();
+            this.rooms.delete(client.id);
+        }
+
         const room = new PongRoom(
             this.gameService,
             client.data.userId,
@@ -60,6 +67,26 @@ export class PongGateway {
         payload: { player: "left" | "right"; input: any }
     ) {
         this.rooms.get(client.id)?.updateInput(payload.player, payload.input);
+    }
+
+    @SubscribeMessage("leave_game")
+    leave(@ConnectedSocket() client: Socket) {
+        const room = this.rooms.get(client.id);
+        if (!room) return;
+
+        room.stop();
+        this.rooms.delete(client.id);
+
+        client.leave(client.id);
+    }
+
+    @SubscribeMessage("reset_game")
+    reset(@ConnectedSocket() client: Socket) {
+        const room = this.rooms.get(client.id);
+        if (!room) return;
+
+        room.stop();
+        room.engine = new GameEngine(room.engine.state.mode);
     }
 
     handleDisconnect(client: Socket) {

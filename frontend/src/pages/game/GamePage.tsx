@@ -16,12 +16,12 @@ export default function GamePage() {
         return null;
     }
 
-    const handleBackToProfile = () => {
+    const handleBackToMenu = () => {
         const confirmLeave = window.confirm(
-            "Are you sure you want to go back to your profile?\n\nYour current game will end and the score will NOT be saved."
+            "Are you sure you want to go back to the game menu?\n\nIf you didn't finish the match, your score will NOT be saved."
         );
         if (confirmLeave) {
-            navigate("/profile");
+            navigate("/game/menu");
         }
     };
 
@@ -47,14 +47,17 @@ export default function GamePage() {
                     </div>
                 </div>
 
-                <LocalGame mode={mode} />
+                <LocalGame
+                    mode={mode}
+                    onBackToMenu={handleBackToMenu}
+                    />
 
                 <div className="game-footer">
                     <button
-                        className="game-btn leave-btn"
-                        onClick={handleBackToProfile}
+                        className="game-btn"
+                        onClick={handleBackToMenu}
                     >
-                        LEAVE THE MATCH
+                        BACK TO GAME MENU
                     </button>
                 </div>
             </div>

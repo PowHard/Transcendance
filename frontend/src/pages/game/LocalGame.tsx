@@ -10,9 +10,10 @@ type GameMode = "VsAI" | "VsGuest";
 
 type Props = {
     mode: GameMode;
+    onBackToMenu: () => void;
 };
 
-export default function LocalGame({ mode }: Props) {
+export default function LocalGame({ mode, onBackToMenu }: Props) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const rendererRef = useRef<Renderer | null>(null);
 
@@ -70,6 +71,7 @@ export default function LocalGame({ mode }: Props) {
 
         return () => {
             cancelAnimationFrame(animationId);
+            socket.emit("leave_game");
             socket.off("game_state");
             leftInput.destroy();
             rightInput?.destroy();
@@ -80,7 +82,7 @@ export default function LocalGame({ mode }: Props) {
 
     // rematch = tell server to reset
     const handleRematch = () => {
-        socket.emit("join_game", mode);
+        socket.emit("reset_game");
         socket.emit("start_game");
     };
 return (
@@ -93,12 +95,14 @@ return (
         {/* GAME */}
         <div className="game-container">
             {state?.phase === "IDLE" && (
-                <button
-                    className="game-btn start-btn"
-                    onClick={() => socket.emit("start_game")}
-                >
-                    Start
-                </button>
+                <div className="start-btn-wrapper">
+                    <button
+                        className="game-btn"
+                        onClick={() => socket.emit("start_game")}
+                    >
+                        Start
+                    </button>
+                </div>
             )}
 
             <canvas ref={canvasRef} />
@@ -125,12 +129,21 @@ return (
                             Final Score: {state.scoreLeft} – {state.scoreRight}
                         </p>
 
-                        <button
-                            className="game-btn rematch-btn"
-                            onClick={handleRematch}
-                        >
-                            REMATCH
-                        </button>
+                        <div className="winner-actions">
+                            <button
+                                className="game-btn"
+                                onClick={handleRematch}
+                            >
+                                REMATCH
+                            </button>
+
+                            {/* <button
+                                className="game-btn "
+                                onClick={onBackToMenu}
+                            >
+                                BACK TO MENU
+                            </button> */}
+                        </div>
                     </div>
                 </div>
             )}

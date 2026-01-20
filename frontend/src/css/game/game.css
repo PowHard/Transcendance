@@ -121,7 +121,10 @@
 
 .winner-card {
   background: var(--bg-panel);
-  padding: 32px 40px;
+  padding: 40px 40px 32px;
+
+  max-width: 320px;
+  width: 100%;
 
   border-radius: 16px;
   box-shadow: var(--shadow-soft);
@@ -153,4 +156,12 @@
     transform: scale(1);
     opacity: 1;
   }
+}
+
+.winner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: center;
 }

@@ -26,6 +26,9 @@ export class PongRoom {
     }
 
     start(io: any, roomId: string) {
+        if (this.interval)
+            return;
+
         let last = Date.now();
 
         this.interval = setInterval(async () => {
