@@ -18,7 +18,7 @@ const Box2: React.FC = () => {
       <div className="game-item">
         <img src={game1} alt="Game 1" />
         <div className="spacer" />
-        <Link to="/game" className="btn btn-active">Start Pong</Link>
+        <Link to="/game/menu" className="btn btn-active">Start Pong</Link>
       </div>
 
       {/* Game 2 */}

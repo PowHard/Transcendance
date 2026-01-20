@@ -1,10 +1,25 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import LocalGame from "./LocalGame";
 import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 
+type GameMode = "VsAI" | "VsGuest";
+
 export default function GamePage() {
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const mode = (location.state as { mode?: GameMode })?.mode;
+
+    useEffect(() => {
+        if (!mode) {
+            navigate("/game/menu", { replace: true });
+        }
+    }, [mode, navigate]);
+    if (!mode) {
+        return null;
+    }
 
     const handleBackToProfile = () => {
         const confirmLeave = window.confirm(
@@ -14,9 +29,10 @@ export default function GamePage() {
             navigate("/profile");
         }
     };
+
     return (
         <div className="game-page">
-            <div className="game-card">
+            <div>
                 <h1 className="game-title">PONG MATCH</h1>
 
                 {/* PLAYER INFO */}
@@ -27,12 +43,16 @@ export default function GamePage() {
                     </div>
 
                     <div className="player right">
-                        <span className="player-name">Player 2</span>
-                        <span className="player-keys">↑ / ↓</span>
+                        <span className="player-name">
+                            {mode === "VsAI" ? "AI" : "Player 2"}
+                        </span>
+                        <span className="player-keys">
+                            {mode === "VsAI" ? "Auto" : "↑ / ↓"}
+                        </span>
                     </div>
                 </div>
 
-                <LocalGame />
+                <LocalGame mode={mode} />
 
                 <div className="game-footer">
                     <button
