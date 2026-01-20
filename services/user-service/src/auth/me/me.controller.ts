@@ -12,8 +12,9 @@ export class MeController {
   @Get('me')
   async getMe(@Req() req) {
     return this.prisma.user.findUnique({
-      where: { id: req.user.id }, // ✔ sub είναι string UUID
+      where: { id: req.user.id },
       select: {
+        id: true,
         username: true,
         email: true,
 		twoFAEnabled: true,

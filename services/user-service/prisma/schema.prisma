@@ -22,6 +22,7 @@ model User {
   addedUsers   User[]   @relation("UserAdd")
   addedBy      User[]   @relation("UserAdd")
   isOnline     Boolean  @default(false)
+  avatar       String   @default("uploads/default.jpg")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

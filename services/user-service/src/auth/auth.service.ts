@@ -61,6 +61,10 @@ export class AuthService {
     if (!ok) {
       throw new UnauthorizedException('Invalid credentials');
     }
+    await this.prisma.user.update({
+            where: { id: user.id },
+            data: { isOnline: true },
+          });
     if (user.twoFAEnabled) {
       return { requires2FA: true, userId: user.id };
     }
