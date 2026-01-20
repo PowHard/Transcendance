@@ -111,7 +111,7 @@
 .rules-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: #5b3cc4;
     display: flex;
     justify-content: center;
     align-items: center;
