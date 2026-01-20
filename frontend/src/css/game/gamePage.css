@@ -24,22 +24,6 @@
   padding-top: 100px;
 }
 
-/* .game-box {
-  width: 100%;
-  max-width: 1200px;
-  min-width: 320px;
-
-  height: 500px;
-  max-height: 90vh;
-
-  background: rgba(30, 31, 34, 0.88);
-  backdrop-filter: blur(14px);
-
-  border-radius: 24px;
-
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-} */
-
 .game-box {
   width: 100%;
   max-width: 880px;
@@ -59,19 +43,6 @@
 
   text-align: center;
 }
-
-
-/* .game-title {
-  font-size: 48px;
-  font-weight: 800;
-  letter-spacing: 4px;
-
-  color: #00f6ff;
-  text-shadow:
-    0 0 12px rgba(0, 246, 255, 0.8),
-    0 0 24px rgba(0, 246, 255, 0.4);
-} */
-
 
 .game-footer {
   display: flex;
@@ -135,3 +106,48 @@
   color: white;
   text-align: center;
 }
+
+
+.rules-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.rules-card {
+    background: #0f0f14;
+    padding: 24px;
+    max-width: 420px;
+    border-radius: 12px;
+    text-align: center;
+    color: #e6e6eb;
+}
+
+.rules-card h2 {
+    color: #f5f6ff;
+    margin-bottom: 12px;
+}
+
+.rules-list {
+    text-align: left;
+    margin: 16px 0;
+    color: #d6d7ff;
+}
+
+.rules-list li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.rules-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cfd3ff;
+    margin-bottom: 16px;
+}
+

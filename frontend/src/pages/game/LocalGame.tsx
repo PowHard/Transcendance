@@ -10,10 +10,10 @@ type GameMode = "VsAI" | "VsGuest";
 
 type Props = {
     mode: GameMode;
-    onBackToMenu: () => void;
+    username: string;
 };
 
-export default function LocalGame({ mode, onBackToMenu }: Props) {
+export default function LocalGame({ mode, username }: Props) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const rendererRef = useRef<Renderer | null>(null);
 
@@ -119,7 +119,7 @@ return (
                     <div className="winner-card">
                         <h2>
                             {state.winner === "left"
-                                ? "Player 1 Wins!"
+                                ? `${username} Wins!`
                                 : mode === "VsAI"
                                     ? "AI Wins!"
                                     : "Guest Wins!"}
@@ -136,13 +136,6 @@ return (
                             >
                                 REMATCH
                             </button>
-
-                            {/* <button
-                                className="game-btn "
-                                onClick={onBackToMenu}
-                            >
-                                BACK TO MENU
-                            </button> */}
                         </div>
                     </div>
                 </div>
