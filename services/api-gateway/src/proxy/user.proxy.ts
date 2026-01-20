@@ -17,6 +17,10 @@ export class UserProxyController {
   async proxy2FA(@Req() req: Request, @Res() res: Response) {
     await this.forwardRequest(req, res);
   }
+  @All('2fa/*')
+  async proxy2FA(@Req() req: Request, @Res() res: Response) {
+    await this.forwardRequest(req, res);
+  }
 
   @Post('auth/signup')
   async signup(@Req() req: Request, @Res() res: Response) {
