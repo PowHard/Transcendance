@@ -1,4 +1,4 @@
-import type { PlayerInput } from "./types";
+import type { PlayerInput } from "./toBack/types";
 
 //generic type for the input for each player
 export type ControlScheme = {
