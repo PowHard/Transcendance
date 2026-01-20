@@ -14,7 +14,7 @@
 
   /* Standard property for other browsers */
   background-clip: text;  /* Firefox */
-  color: transparent;     /* fallback για browsers που δεν υποστηρίζουν clip */
+  color: transparent; 
 
   /* soft glow */
   text-shadow:
@@ -57,14 +57,13 @@
   color: #ff00ff;
   border-color: #ff00ff;
   box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
- /* transform: translateY(-2px);*/
 }
 
 .logout-top-right {
-  position: fixed;        /* κολλάει στο viewport */
+  position: fixed; 
   top: 20px;
   right: 20px;
   left: auto; 
   transform: none;
-  z-index: 2;             /* πάνω από background & content */
+  z-index: 2;
 }

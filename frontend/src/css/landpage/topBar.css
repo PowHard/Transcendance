@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Hegarty:wght@400;700&display=swap');
 
 .top-bar {
-  position: fixed; /* πάντα πάνω */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -13,32 +13,32 @@
   font-size: 30px;
   font-weight: bold;
   color: white;
-  z-index: 10; /* πάνω από το background */
+  z-index: 10; 
   transition: background-color 0.3s ease;
 }
 
 .content {
-  padding-top: 200px; /* για να μην μπαίνει κάτω από το top bar */
+  padding-top: 200px; 
   z-index: 5; 
-  font-size: 16px;    /* μικρότερο μέγεθος κειμένου */
-  line-height: 1.5;   /* απόσταση μεταξύ γραμμών */
-  max-width: 800px;   /* περιορίζει το πλάτος για πιο compact text */
-  margin: 0 auto;     /* κεντράρει το content οριζόντια */
-  color: rgb(70, 63, 160);       /* αν χρειάζεται για να φαίνεται πάνω από background */
+  font-size: 16px;  
+  line-height: 1.5; 
+  max-width: 800px; 
+  margin: 0 auto; 
+  color: rgb(70, 63, 160);  
 }
 
 .top-bar span {
-  color: rgb(70, 63, 160);       /* χρώμα κειμένου */
-  font-weight: 900;         /* πολύ bold / παχύ */
-  font-size: 50px;          /* μέγεθος */
-  font-family: 'BBH Sans Hegarty', sans-serif; /* gaming-style font */
-  letter-spacing: 2px;      /* απόσταση μεταξύ γραμμάτων */
+  color: rgb(70, 63, 160); 
+  font-weight: 900; 
+  font-size: 50px; 
+  font-family: 'BBH Sans Hegarty', sans-serif;
+  letter-spacing: 2px;  
 }
 
 .top-bar .buttons {
   display: flex;
-  gap: 10px; /* απόσταση ανάμεσα στα κουμπιά */
-  margin-right: 40px; /* αυτό δίνει κενό δεξιά */
+  gap: 10px;
+  margin-right: 40px;
 }
 
 .top-bar button {
