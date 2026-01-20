@@ -1,4 +1,4 @@
-import { Controller, Req, Res, Get, Delete, Post, Patch, Put } from '@nestjs/common';
+import { Controller, Req, Res, Get, Delete, Post, Patch, Put, All } from '@nestjs/common';
 import { HttpService } from '../common/http.service';
 import type { Request, Response } from 'express';
 import { Buffer } from 'node:buffer';
@@ -12,7 +12,12 @@ export class UserProxyController {
   health() {
     return { ok: true, service: 'user-service' };
   }
-  
+
+  @All('2fa/*')
+  async proxy2FA(@Req() req: Request, @Res() res: Response) {
+    await this.forwardRequest(req, res);
+  }
+
   @Post('auth/signup')
   async signup(@Req() req: Request, @Res() res: Response) {
     await this.forwardRequest(req, res);

@@ -7,7 +7,6 @@ import { FriendsModule } from './friends/friends.module';
 import { AvatarModule } from './avatar/avatar.module';
 import { AccountModule } from './delete/account.module';
 
-
 @Module({
   imports: [PrismaModule, AuthModule, UpdateModule, FriendsModule, AvatarModule, AccountModule],
   controllers: [MetricsController],
