@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../../css/profile/box.css";
 import "../../css/profile/box1.css";
-import defaultAvatar from "../../assets/avatars/default.jpg";
-import { uploadAvatar } from "./utils/avatarUtils";
-
+import { useAvatarUpload } from './hooks/useAvatarUpload';
 
 //we need it to accept prop from profile.ts
 interface Box1Props {
@@ -11,14 +9,13 @@ interface Box1Props {
 }
 
 const Box1: React.FC = () => {
-  const [avatar, setAvatar] = useState(defaultAvatar);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [savedUsername, setSavedUsername] = useState(false);
   const [savedEmail, setSavedEmail] = useState(false);
   const [isOnlineLocal, setIsOnlineLocal] = useState(true);
-
-  
+  const [avatar, setAvatar] = useState<string | null>(null);
+  const { uploadAvatar, loading } = useAvatarUpload("/api/avatar/me");
 
     // --- Load username + email from backend ---
   useEffect(() => {
@@ -41,30 +38,27 @@ const Box1: React.FC = () => {
         const data = await res.json();
         setUsername(data.username ?? "");
         setEmail(data.email ?? "");
-        console.log("Response data:", data);
-      } catch (err) {
-        console.error("Error fetching user info:", err);
-      }
-    };
+
+      const avatarRes = await fetch("/api/avatar/me", {
+        headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!avatarRes.ok) throw new Error("Failed to fetch avatar");
+
+    const blob = await avatarRes.blob();
+    console.log(blob.type, blob.size);
+
+    const imageUrl = URL.createObjectURL(blob);
+    setAvatar(imageUrl);
+    } catch (err) {
+      console.error("Error fetching user info:", err);
+    }
+  };
 
     fetchMe();
   }, []);
-
-  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-   const file = e.target.files?.[0];
-  if (!file) return;
-
-  const token = localStorage.getItem("token");
-  if (!token) return;
-  setAvatar(URL.createObjectURL(file));
-  const uploadedUrl = await uploadAvatar(file, token);
-  setAvatar(uploadedUrl);
-  const stored = localStorage.getItem("user");
-  const parsed = stored ? JSON.parse(stored) : {};
-  localStorage.setItem("user", JSON.stringify({ ...parsed, avatar: uploadedUrl }));
-};
-
-
 
   // --- Save username/email to backend ---
   const saveUsername = async (username: string) => {
@@ -150,14 +144,71 @@ const handleSetOnline = (online: boolean) => {
   if (setIsOnline) setIsOnline(online);
 }
 
+
+//hangle avatar change
+const handleAvatarChange = async ( e: React.ChangeEvent<HTMLInputElement> ) => {
+  const file = e.target.files?.[0];
+    if (!file) return;
+
+    const token = localStorage.getItem("token");
+    
+    try {
+    await uploadAvatar(file);
+    console.log("Fetching updated avatar from /api/avatar/me");
+    const avatarRes = await fetch("/api/avatar/me", { // refresh avatar
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    console.log("Avatar fetch status:", avatarRes.status);
+    if (!avatarRes)
+    {
+      throw new Error("Failed to fetch /me");
+    }
+
+    const blob = await avatarRes.blob();
+    console.log("Avatar blob type:", blob.type, "size:", blob.size);
+    setAvatar(URL.createObjectURL(blob));
+    } catch (err) {
+        console.error("Fetch profile error:", err);
+    }
+
+  };
+  
+  const handleDeleteAccount = async () => {
+  if (!confirm(" Are you sure ?")) return;
+  const token = localStorage.getItem("token");
+  try {
+    const res = await fetch("/api/account/me", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (res.ok) {
+      alert("Account deleted!");
+      window.location.href = "/";
+    } else {
+      const data = await res.json();
+      alert("Error: " + (data.message || "Cannot delete account."));
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Please try again.");
+  }
+};
   return (
     <div className="box box-profile">
       {/* Avatar */}
       <div className="avatar-wrapper">
-        <img src={avatar} alt="avatar" />
+        {avatar && <img src={avatar} alt="avatar" />}
         <label className="avatar-overlay">
-          Edit
-          <input type="file" accept="image/*" onChange={handleAvatarChange} />
+          {loading ? "Uploading..." : "Edit"}
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            onChange={handleAvatarChange}
+          />
         </label>
       </div>
 
@@ -189,6 +240,12 @@ const handleSetOnline = (online: boolean) => {
       <div className="status">
         <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
         {isOnlineLocal ? "Online" : "Offline"}
+      </div>
+    {/* Delete Account */}
+      <div className="field delete-account mt-4">
+          <button className="btn-delete" onClick={handleDeleteAccount}>
+            Delete Account
+          </button>
       </div>
     </div>
   );

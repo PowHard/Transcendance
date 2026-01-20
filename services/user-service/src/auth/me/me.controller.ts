@@ -13,6 +13,7 @@ export class MeController {
     return this.prisma.user.findUnique({
       where: { id: req.user.id }, // ✔ sub είναι string UUID
       select: {
+        id: true,
         username: true,
         email: true,
       },
