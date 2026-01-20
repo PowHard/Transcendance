@@ -25,23 +25,17 @@
   30% { transform: translateY(-8px); }
 }
 
-
 /* for the message in the box  */
-
-/* Για το text-box */
 .text-box {
-  background: #fff; /* Λευκό background */
+  background: #fff;
   padding: 40px 30px;
   border-radius: 16px;
   text-align: center;
   max-width: 700px;
   margin: 0 auto 40px auto;
-
   font-size: 20px;
   line-height: 1.4;
   font-family: "Whitney", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  
-  /* Neon glow γύρω από το κουτί */
   box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
   border: 1px solid rgba(76,110,245,0.5);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -52,15 +46,13 @@
   box-shadow: 0 0 30px #4c6ef5, 0 0 60px #a5d8ff;
 }
 
-/* Τα headers και paragraph καθαρά, έντονα γράμματα */
 .text-box h2,
 .text-box p {
-  color: #4c6ef5; /* έντονο μπλε */
+  color: #4c6ef5;
   font-weight: bold;  
   margin: 0 0 15px 0;
 }
 
-/* Αν θέλεις wave h1 χωρίς fade */
 .wave-h1 {
   font-family: 'BBH Sans Hegarty', sans-serif;
   font-weight: 900;

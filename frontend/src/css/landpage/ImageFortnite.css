@@ -1,6 +1,5 @@
 /* 2 images if the fortnite */
 
-
 .image-container {
   display: flex;
   flex-direction: column;
@@ -73,9 +72,7 @@
   100% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; }
 }
 
-
 /* start now buttom  */
-
 .start-now-button {
   margin-top: 80px;
   padding: 14px 35px;

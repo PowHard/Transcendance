@@ -6,7 +6,6 @@ export class UpdateService {
   constructor(private readonly prisma: PrismaService) {}
 
   async updateUsername(userId: string, username: string) {
-    // Έλεγχος αν υπάρχει ήδη username
     const existing = await this.prisma.user.findUnique({ where: { username } });
     if (existing) throw new ConflictException('Username already taken');
 

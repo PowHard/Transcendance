@@ -21,7 +21,7 @@
 }
 
 .creator-card {
-  position: relative; /* για να δείχνουν τα neon particles γύρω */
+  position: relative; 
   display: flex;
   flex-direction: column;
   align-items: center;

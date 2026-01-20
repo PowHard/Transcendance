@@ -2,31 +2,30 @@
   display: flex;
   width: 100%;
   height: auto;
-  flex-wrap: wrap; /* adaptation to small screen */
+  flex-wrap: wrap;
   z-index: 1;
 }
 
 @media (max-width: 768px) {
   .boxes-container {
-    flex-direction: column; /* stacked boxes */
+    flex-direction: column;
   }
 
     .box {
-    width: 90%; /* λίγο περιθώριο αριστερά/δεξιά */
+    width: 90%; 
     margin: 10px auto;
-    font-size: clamp(1.5rem, 5vw, 2.5rem); /* responsive τίτλοι */
+    font-size: clamp(1.5rem, 5vw, 2.5rem); 
   }
 }
 
 .box {
-  flex: 1 1 30%; /* grow, shrink, basis */
+  flex: 1 1 30%; 
   margin: 10px;
-  /* background-color: rgba(255, 255, 255, 0.05); */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  font-size: clamp(2rem, 5vw, 3rem); /* τίτλοι responsive */
+  font-size: clamp(2rem, 5vw, 3rem); 
   font-weight: bold;
   text-align: center;
   border-radius: 10px;
@@ -37,10 +36,9 @@
 }
 
 .box p {
-  font-size: clamp(1rem, 2.5vw, 1.5rem); /* subtitle responsive */
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
 }
 
-/* Extreme float keyframes */
 @keyframes floatExtreme {
   0%   { transform: translateY(0px) rotate(0deg); }
   25%  { transform: translateY(-10px) rotate(1deg); }
@@ -49,7 +47,6 @@
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
-/* Delays for each box */
 .box:nth-child(1) { animation-delay: 0s; }
 .box:nth-child(2) { animation-delay: 0.5s; }
 .box:nth-child(3) { animation-delay: 1s; }

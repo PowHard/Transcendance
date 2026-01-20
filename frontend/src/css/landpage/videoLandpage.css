@@ -1,12 +1,12 @@
 .video-section {
-  width: 100%;        /* γεμίζει όλη την οθόνη */
-  padding: 100px 30px; /* πάνω: 80px, δεξιά/αριστερά: 20px, κάτω: 0 */
-  box-sizing: border-box; /* σημαντικό για σωστό υπολογισμό */
+  width: 100%; 
+  padding: 100px 30px;
+  box-sizing: border-box;
 }
 
 .video-section .video-preview {
   display: flex;
-  justify-content: flex-start; /* ξεκινά από αριστερά */
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 30px;
   width: 100%;
@@ -16,39 +16,39 @@
 
 .video-preview {
   display: flex;
-  justify-content: flex-start; /* ξεκινά από αριστερά */
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 30px;
-  width: 90%; /* γεμίζει όλη την οθόνη */
-  max-width: 100%; /* δεν περιορίζουμε το container */
-  margin: 0; /* αφαιρούμε το κεντράρισμα */
+  width: 90%; 
+  max-width: 100%;
+  margin: 0; 
 }
 
 .preview-video {
-  flex: 0 0 calc((100% - 2 * 30px) / 2); /* 2 βίντεο στη σειρά, αφαιρούμε τα gaps */
-  min-width: 250px; /* δεν γίνονται πολύ μικρά */
-  max-width: 100%; /* γεμίζει όλη τη διαθέσιμη οριζόντια σειρά */
-  border: 4px solid #4c6ef5; /* neon border για gaming style */
+  flex: 0 0 calc((100% - 2 * 30px) / 2); 
+  min-width: 250px; 
+  max-width: 100%; 
+  border: 4px solid #4c6ef5; 
   border-radius: 16px;
-  box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5; /* glow effect */
+  box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5; 
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   cursor: pointer;
-  box-sizing: border-box; /* σημαντικό για σωστά borders */
+  box-sizing: border-box; 
 }
 
 .preview-video:hover {
-  transform: scale(1.1) rotate(-1deg); /* λίγο κλίση για δυναμικότητα */
+  transform: scale(1.1) rotate(-1deg); 
   box-shadow: 0 0 30px #00ffea, 0 0 60px #ff00ff, 0 0 90px #ff0000;
 }
 
 @media (max-width: 1024px) {
   .preview-video {
-    flex: 0 0 45%; /* 2 in tablet */
+    flex: 0 0 45%; 
   }
 }
 
 @media (max-width: 600px) {
   .preview-video {
-    flex: 0 0 90%; /* 1 in phone */
+    flex: 0 0 90%; 
   }
 }

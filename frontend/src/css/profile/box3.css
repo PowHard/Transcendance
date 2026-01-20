@@ -1,4 +1,3 @@
-/* Wrapper για το περιεχόμενο μέσα στο box */
 .box3-content {
   margin-top: 15px;
   padding: 10px;
@@ -91,7 +90,7 @@
 /* Avatar Gallery */
 .avatar-train-container {
   width: 100%;
-  height: 60px; /* μικρό ύψος */
+  height: 60px;
   overflow: hidden;
   margin-top: 10px;
   position: relative;

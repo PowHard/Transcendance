@@ -9,13 +9,13 @@
 }
 
 #p5-canvas {
-  position: fixed;      /* σταθερό στο viewport */
+  position: fixed; 
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
   z-index: 0;
-  pointer-events: none; /* για να μην μπλοκάρει τα clicks */
+  pointer-events: none; 
 }
 
 .profile-content {
