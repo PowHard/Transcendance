@@ -22,3 +22,29 @@ export async function postGameResult(payload: GameResultPlayload) {
     }
     return data;
 }
+
+//get the game stats
+export async function fetchGameStats() {
+    const token = localStorage.getItem("token");
+    const res = await fetch("/api/game/stats", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!res.ok)
+        throw new Error("Failed to load stats");
+    return res.json();
+}
+
+//get the game match details
+export async function fetchGameMatches() {
+    const token = localStorage.getItem("token");
+    const res = await fetch("/api/game/matches", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!res.ok)
+        throw new Error("Failed to load matches");
+    return res.json();
+}

@@ -1,130 +1,153 @@
 import { useEffect, useRef, useState } from "react";
 import "../../css/game/game.css";
 import "../../css/game/gameButton.css";
-import { GameEngine } from "./GameEngine";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
-import { postGameResult } from "./api";
+import { getSocket } from "./socket";
+import type { GameState } from "./types";
 
-//React component responsible for running and displaying a local Pong game
-export default function LocalGame() {
+type GameMode = "VsAI" | "VsGuest";
+
+type Props = {
+    mode: GameMode;
+    username: string;
+};
+
+export default function LocalGame({ mode, username }: Props) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const engineRef = useRef<GameEngine | null>(null);
+    const rendererRef = useRef<Renderer | null>(null);
+
+    // we keep state ONLY for rendering/UI
+    const stateRef = useRef<GameState | null>(null);
+
     const [, forceRender] = useState(0);
-    const gameResultSentRef = useRef(false);
 
+    // setup socket + renderer
     useEffect(() => {
-        const engine = new GameEngine();
-        engineRef.current = engine;
-
+        const socket = getSocket();
         const canvas = canvasRef.current!;
-        canvas.width = engine.state.table.width;
-        canvas.height = engine.state.table.height;
+        const renderer = new Renderer(canvas);
+        rendererRef.current = renderer;
 
         const leftInput = new InputController({ up: "w", down: "s" });
-        const rightInput = new InputController({ up: "ArrowUp", down: "ArrowDown" });
+        const rightInput =
+            mode === "VsGuest"
+                ? new InputController({ up: "ArrowUp", down: "ArrowDown" })
+                : null;
 
-        const renderer = new Renderer(canvas);
+        // join game room
+        socket.emit("join_game", mode);
 
-        let lastTime = performance.now();
-        let animationId: number;
+        // receive authoritative game state
+        socket.on("game_state", (state: GameState) => {
+            stateRef.current = state;
 
-        const loop = (time: number) => {
-            const deltaTime = (time - lastTime) / 1000;
-            lastTime = time;
-            const currentEngine = engineRef.current;
-            if (!currentEngine)
-                return;
-            currentEngine.applyInput("left", leftInput.consumeInput());
-            currentEngine.applyInput("right", rightInput.consumeInput());
-            currentEngine.tick(deltaTime);
-            if (currentEngine.state.phase === "FINISHED" && !gameResultSentRef.current) {
-                gameResultSentRef.current = true;
-                postGameResult({
-                    player2Name: "Guest",
-                    player1Score: currentEngine.state.scoreLeft,
-                    player2Score: currentEngine.state.scoreRight,
-                }).catch(console.error);
-            }
-            renderer.render(currentEngine.state);
+            // resize canvas once
+            canvas.width = state.table.width;
+            canvas.height = state.table.height;
+
+            renderer.render(state);
             forceRender(v => v + 1);
-            animationId = requestAnimationFrame(loop);
+        });
+
+        // send inputs at animation frame rate
+        let animationId: number;
+        const inputLoop = () => {
+            socket.emit("player_input", {
+                player: "left",
+                input: leftInput.consumeInput(),
+            });
+
+            if (mode === "VsGuest" && rightInput) {
+                socket.emit("player_input", {
+                    player: "right",
+                    input: rightInput.consumeInput(),
+                });
+            }
+
+            animationId = requestAnimationFrame(inputLoop);
         };
 
-        animationId = requestAnimationFrame(loop);
+        animationId = requestAnimationFrame(inputLoop);
+
         return () => {
             cancelAnimationFrame(animationId);
+            socket.emit("leave_game");
+            socket.off("game_state");
             leftInput.destroy();
-            rightInput.destroy();
+            rightInput?.destroy();
         };
-    }, []);
+    }, [mode]);
 
-    const state = engineRef.current?.state;
+    const state = stateRef.current;
 
+    // rematch = tell server to reset
     const handleRematch = () => {
-        engineRef.current = new GameEngine();
-        gameResultSentRef.current = false;
-        forceRender(v => v + 1);
+        const socket = getSocket();
+        socket.emit("reset_game");
+        socket.emit("start_game");
     };
+return (
+    <div className="game-wrapper">
+        {/* LEFT SCORE */}
+        <div className="side-score left">
+            {state?.scoreLeft ?? 0}
+        </div>
 
-    return (
-        <div className="game-wrapper">
-            {/* LEFT SCORE */}
-            <div className="side-score left">
-                {engineRef.current?.state.scoreLeft}
-            </div>
-
-            {/* GAME */}
-            <div className="game-container">
-                {engineRef.current?.state.phase === "IDLE" && (
+        {/* GAME */}
+        <div className="game-container">
+            {state?.phase === "IDLE" && (
+                <div className="start-btn-wrapper">
                     <button
-                        className="game-btn start-btn"
-                        onClick={() => {
-                            engineRef.current?.startGame();
-                            forceRender(v => v + 1);
-                        }}
-                        >
+                        className="game-btn"
+                        onClick={() => getSocket().emit("start_game")}
+                    >
                         Start
                     </button>
-                )}
+                </div>
+            )}
 
-                <canvas ref={canvasRef} />
+            <canvas ref={canvasRef} />
 
-                {engineRef.current?.state.phase === "COUNTDOWN" && (
-                    <div className="countdown">
-                        {Math.ceil(engineRef.current.state.countdown)}
-                    </div>
-                )}
+            {state?.phase === "COUNTDOWN" && (
+                <div className="countdown">
+                    {Math.ceil(state.countdown)}
+                </div>
+            )}
 
-                {/* WINNER OVERLAY */}
-                {state?.phase === "FINISHED" && (
-                    <div className="winner-overlay">
-                        <div className="winner-card">
-                            <h2>
-                                {state.winner === "left"
-                                    ? "🏆 Player 1 Wins!"
-                                    : "🏆 Player 2 Wins!"}
-                            </h2>
+            {/* WINNER OVERLAY */}
+            {state?.phase === "FINISHED" && (
+                <div className="winner-overlay">
+                    <div className="winner-card">
+                        <h2>
+                            {state.winner === "left"
+                                ? `${username} Wins!`
+                                : mode === "VsAI"
+                                    ? "AI Wins!"
+                                    : "Guest Wins!"}
+                        </h2>
 
-                            <p className="final-score">
-                                Final Score: {state.scoreLeft} – {state.scoreRight}
-                            </p>
+                        <p className="final-score">
+                            Final Score: {state.scoreLeft} – {state.scoreRight}
+                        </p>
 
+                        <div className="winner-actions">
                             <button
-                                className="game-btn rematch-btn"
+                                className="game-btn"
                                 onClick={handleRematch}
                             >
                                 REMATCH
                             </button>
                         </div>
                     </div>
-                )}
-            </div>
-
-            {/* RIGHT SCORE */}
-            <div className="side-score right">
-                {engineRef.current?.state.scoreRight}
-            </div>
+                </div>
+            )}
         </div>
+
+        {/* RIGHT SCORE */}
+        <div className="side-score right">
+            {state?.scoreRight ?? 0}
+        </div>
+    </div>
     );
 }

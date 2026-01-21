@@ -1,11 +1,11 @@
-import type { GameState, PlayerInput } from "./types";
+import type { GameState, PlayerInput, GameMode } from "./types";
 
 const WIN_SCORE = 5;
 
 export class GameEngine {
     state: GameState;
 
-    constructor() {
+    constructor(mode: GameMode) {
         this.state = {
             leftPaddle: {
                 x: 20,
@@ -34,7 +34,10 @@ export class GameEngine {
             scoreLeft: 0,
             scoreRight: 0,
             phase: "IDLE",
-            countdown: 3
+            countdown: 3,
+            rallyTime: 0,
+			bestRallyTime: 0,
+            mode
         };
     }
 
@@ -71,13 +74,28 @@ export class GameEngine {
     private checkPaddleCollision(paddle: any) {
         const ball = this.state.ball;
 
-        if (ball.x - ball.radius < paddle.x + paddle.width &&
-            ball.x + ball.radius > paddle.x &&
-            ball.y > paddle.y &&
-            ball.y < paddle.y + paddle.height
-        ) {
-            ball.vx *= -1;
+        const hit = ball.x - ball.radius < paddle.x + paddle.width &&
+                    ball.x + ball.radius > paddle.x &&
+                    ball.y > paddle.y &&
+                    ball.y < paddle.y + paddle.height;
+
+        if (!hit)
+            return;
+
+        ball.vx *= -1;
+
+        if (ball.vx > 0) {
+            ball.x = paddle.x + paddle.width + ball.radius;
         }
+        else {
+            ball.x = paddle.x - ball.radius;
+        }
+
+        if ((ball.vx < 0 && paddle === this.state.rightPaddle) ||
+            (ball.vx > 0 && paddle === this.state.leftPaddle))
+            return;
+
+        return;
     }
 
     private resetBall() {
@@ -113,9 +131,16 @@ export class GameEngine {
         ball.y += ball.vy;
 
         //check wall collision (top and bottom)
-        if (ball.y - ball.radius <= 0 ||
-            ball.y + ball.radius >= this.state.table.height
-        ) {
+        // if (ball.y - ball.radius <= 0 ||
+        //     ball.y + ball.radius >= this.state.table.height
+        // ) {
+        //     ball.vy *= -1;
+        // }
+        if (ball.y - ball.radius <= 0) {
+            ball.y = ball.radius;
+            ball.vy *= -1;
+        } else if (ball.y + ball.radius >= this.state.table.height) {
+            ball.y = this.state.table.height - ball.radius;
             ball.vy *= -1;
         }
 
