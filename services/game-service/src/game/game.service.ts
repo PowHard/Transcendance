@@ -5,12 +5,16 @@ import { MatchWinner } from "@prisma/client";
 
 @Injectable()
 export class GameService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {
+    console.log("GAME DB URL:", process.env.DATABASE_URL);//debug
+  }
 
   async saveGameResult(userId: string, dto: GameResultDto) {
     if (dto.player1Score === dto.player2Score) {
       throw new BadRequestException("Draw games are not allowed");
     }
+
+    console.log("SAVING GAME RESULT FOR USER:", userId);//DEBUG
 
     const isPlayer1Winner = dto.player1Score > dto.player2Score;
     const winner = isPlayer1Winner
@@ -46,5 +50,37 @@ export class GameService {
     ]);
     return { success: true };
   }
+
+  async getUserStats(userId: string | number) {
+    const uid = String(userId);
+
+    console.log("GAME-SERVICE DATABASE_URL:", process.env.DATABASE_URL);
+    console.log("QUERYING USER STATS FOR:", uid);
+
+    const stats = await this.prisma.userStats.findUnique({
+      where: { userId: uid },
+    });
+
+    console.log("RAW STATS RESULT:", stats);
+
+    return {
+      games: stats?.games ?? 0,
+      wins: stats?.wins ?? 0,
+      losses: stats?.losses ?? 0,
+      winRate:
+        stats && stats.games > 0
+          ? Math.round((stats.wins / stats.games) * 100)
+          : 0,
+    };
+  }
+
+  async getUserMatches(userId: string) {
+    return this.prisma.gameMatch.findMany({
+      where: { player1Id: userId },
+      orderBy: { createdAt: "desc" },
+      take: 20,
+    });
+  }
+
 }
 

@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import LocalGame from "./LocalGame";
+import GameStatsPanel from "./GameStatsPanel";
 import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 
@@ -14,6 +15,8 @@ export default function GamePage() {
 
     const [rulesChecked, setRulesChecked] = useState(false);
     const [rulesAccepted, setRulesAccepted] = useState(false);
+
+    const [showStats, setShowStats] = useState(false);
 
     const mode = (location.state as { mode?: GameMode })?.mode;
 
@@ -133,7 +136,19 @@ export default function GamePage() {
                     >
                         BACK TO GAME MENU
                     </button>
+                    <button
+                        className="game-btn secondary"
+                        onClick={() => setShowStats(v => !v)}
+                    >
+                        {showStats ? "HIDE GAME STATS" : "SEE GAME STATS"}
+                    </button>
                 </div>
+                {/* STATS PANEL */}
+                {showStats && (
+                    <div className="stats-wrapper">
+                        <GameStatsPanel username={username} />
+                    </div>
+                )}
             </div>
         </div>
     );

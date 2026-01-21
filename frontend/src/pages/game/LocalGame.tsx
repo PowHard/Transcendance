@@ -3,7 +3,7 @@ import "../../css/game/game.css";
 import "../../css/game/gameButton.css";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
-import { socket } from "./socket";
+import { getSocket } from "./socket";
 import type { GameState } from "./types";
 
 type GameMode = "VsAI" | "VsGuest";
@@ -24,6 +24,7 @@ export default function LocalGame({ mode, username }: Props) {
 
     // setup socket + renderer
     useEffect(() => {
+        const socket = getSocket();
         const canvas = canvasRef.current!;
         const renderer = new Renderer(canvas);
         rendererRef.current = renderer;
@@ -82,6 +83,7 @@ export default function LocalGame({ mode, username }: Props) {
 
     // rematch = tell server to reset
     const handleRematch = () => {
+        const socket = getSocket();
         socket.emit("reset_game");
         socket.emit("start_game");
     };
@@ -98,7 +100,7 @@ return (
                 <div className="start-btn-wrapper">
                     <button
                         className="game-btn"
-                        onClick={() => socket.emit("start_game")}
+                        onClick={() => getSocket().emit("start_game")}
                     >
                         Start
                     </button>

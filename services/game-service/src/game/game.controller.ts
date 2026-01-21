@@ -17,4 +17,17 @@ export class GameController {
   async saveResult(@Req() req: any, @Body() dto: GameResultDto) {
     return this.gameService.saveGameResult(req.user.id, dto);
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Get("stats")
+  async getStats(@Req() req: any) {
+    return this.gameService.getUserStats(String(req.user.id));
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get("matches")
+  async getMatches(@Req() req: any) {
+    return this.gameService.getUserMatches(String(req.user.id));
+  }
+
 }
