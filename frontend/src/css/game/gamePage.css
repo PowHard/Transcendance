@@ -14,49 +14,40 @@
   );
 }
 
-.game-card {
-  width: 100%;
-  max-width: 1200px;   /* desktop-friendly */
-  min-width: 320px;    /* mobile-safe */
-
-  background: rgba(30, 31, 34, 0.85);
-  backdrop-filter: blur(12px);
-
-  border-radius: 20px;
-  padding: 32px;
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+.game-content {
+  flex: 1;
 
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
+
+  padding-top: 100px;
 }
 
-.game-title {
-  font-size: 48px;
-  font-weight: 800;
-  letter-spacing: 4px;
+.game-box {
+  width: 100%;
+  max-width: 880px;
+  padding: 48px 32px 56px;
 
-  color: #00f6ff;
-  text-shadow:
-    0 0 12px rgba(0, 246, 255, 0.8),
-    0 0 24px rgba(0, 246, 255, 0.4);
+  background: linear-gradient(
+    180deg,
+    #1f1a2e 0%,
+    #1a1628 100%
+  );
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  text-align: center;
 }
 
 .game-footer {
-  margin-top: 24px;
-
-  width: 50%;
   display: flex;
   justify-content: center;
-}
-
-.leave-btn {
-  position: absolute;
-  top: 95%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  margin-top: 32px;
 }
 
 .players-bar {
@@ -102,3 +93,61 @@
 .player.right {
   text-align: right;
 }
+
+.game-mode-menu {
+  width: 100%;
+  max-width: 400px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  color: white;
+  text-align: center;
+}
+
+
+.rules-overlay {
+    position: fixed;
+    inset: 0;
+    background: #5b3cc4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.rules-card {
+    background: #0f0f14;
+    padding: 24px;
+    max-width: 420px;
+    border-radius: 12px;
+    text-align: center;
+    color: #e6e6eb;
+}
+
+.rules-card h2 {
+    color: #f5f6ff;
+    margin-bottom: 12px;
+}
+
+.rules-list {
+    text-align: left;
+    margin: 16px 0;
+    color: #d6d7ff;
+}
+
+.rules-list li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.rules-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cfd3ff;
+    margin-bottom: 16px;
+}
+

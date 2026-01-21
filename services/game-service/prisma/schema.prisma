@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["game"]
 }
 
 model GameMatch {
@@ -18,6 +19,8 @@ model GameMatch {
 
   winner       MatchWinner
   gameType     String
+
+  @@schema("game")
 }
 
 model UserStats {
@@ -25,9 +28,13 @@ model UserStats {
   games   Int     @default(0)
   wins    Int     @default(0)
   losses  Int     @default(0)
+
+  @@schema("game")
 }
 
 enum MatchWinner {
   PLAYER1
   PLAYER2
+
+  @@schema("game")
 }
