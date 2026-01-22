@@ -1,0 +1,31 @@
+vault operation:
+
+When vault run for the first time the secret are sealed.
+There is 2 states:
+
+Sealed state:
+	-data are crypted
+	-Nobody can read secret
+	-Vault denied each request
+Unsealer state:
+	-Vault can uncrypted the date
+	-Secrets are accessible
+	-Vault accept request
+
+Initialisation, vault generate 5 keys and 1 key root.
+	We must have 3 keys (we can configure that) to changed the state sealed to unsealer
+
+
+
+Vault command:
+	- Vault status: display info
+	- Vault operator:
+Capabilities param
+
+read:	Read the secret
+create:	Create new secret
+update:	Modified a secret
+delete:	Remove secret
+list:	List all secret of one path
+
+
