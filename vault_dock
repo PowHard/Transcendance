@@ -19,7 +19,14 @@ Initialisation, vault generate 5 keys and 1 key root.
 
 Vault command:
 	- Vault status: display info
-	- Vault operator:
+	- Vault operator: configure vault and key
+		unseal: unseal key
+		login: login with 3 unseal key
+	- vault secrets enable: Active an engine (kv) in a specify path
+	- vault kv put <path> secret=$<NAME_OF_SECRET>: create new version of one secret in a specify path
+
+AppRole: authentification method for services and application
+	Create one token root for each service
 Capabilities param
 
 read:	Read the secret
