@@ -9,6 +9,8 @@ services:
       - /app/node_modules
     networks:
       - app
+    depends_on:
+      - vault
 
   api-gateway:
     build: ./services/api-gateway
@@ -20,6 +22,7 @@ services:
     depends_on:
       - user-service
       - game-service
+      - vault
     volumes:
       - ./services/api-gateway:/app
       - /app/node_modules
@@ -37,6 +40,7 @@ services:
       DATABASE_URL: ${USER_DATABASE_URL}
     depends_on:
       - postgres
+      - vault
     volumes:
       - ./services/user-service:/app
       - /app/node_modules
@@ -54,6 +58,7 @@ services:
       DATABASE_URL: ${GAME_DATABASE_URL}
     depends_on:
       - postgres
+      - vault
     volumes:
       - ./services/game-service:/app
       - /app/node_modules
@@ -68,6 +73,8 @@ services:
       - tls_certs:/certs
     networks:
      - app
+    depends_on:
+      - vault
 
   nginx:
     image: nginx:1.27-alpine
@@ -83,6 +90,7 @@ services:
       - frontend
       - api-gateway
       - game-service
+      - vault
     networks:
       - app
 
@@ -99,6 +107,8 @@ services:
       - "9090:9090"
     networks:
       - app
+    depends_on:
+      - vault
 
   grafana:
     image: grafana/grafana:latest
@@ -111,6 +121,7 @@ services:
       - ./services/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       - prometheus
+      - vault
     networks:
       - app
 
@@ -126,6 +137,8 @@ services:
       - /var/lib/docker/:/var/lib/docker:ro
     networks:
       - app
+    depends_on:
+      - vault
   
   node_exporter:
     image: prom/node-exporter:latest
@@ -133,8 +146,9 @@ services:
     ports:
      - "9100:9100"
     networks:
-      - app
-
+     - app
+    depends_on:
+     - vault
 
   postgres:
     image: postgres:16
@@ -145,6 +159,29 @@ services:
       - pgdata:/var/lib/postgresql/data
     networks:
       - app
+    depends_on:
+      - vault
+
+
+  vault:
+   image: hashicorp/vault:1.15
+   container_name: vault
+   env_file:
+    - .env
+   volumes:
+    - /vault/data
+   ports:
+    - 8200
+   networks:
+    - app
+   cap_add: # Configure security
+    - IPC_LOCK # Secret stock only on ram to prevent swap memory in the disk when ram is full
+   healthcheck: # Check if container running well
+    test: ["CMD", "vault", "status"]
+    interval: 5s
+    timeout: 3s
+    retries: 10 # number of retries before return unhealthy
+    start_period: 10s
 
 volumes:
   pgdata:
