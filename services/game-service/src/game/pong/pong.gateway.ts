@@ -87,6 +87,7 @@ export class PongGateway {
 
         room.stop();
         room.engine = new GameEngine(room.engine.state.mode);
+        room.resetResultFlag();
     }
 
     handleDisconnect(client: Socket) {

@@ -25,6 +25,11 @@ export class PongRoom {
             this.ai = new AIController();
     }
 
+    resetResultFlag() {
+        this.resultSaved = false;
+    }
+
+
     start(io: any, roomId: string) {
         if (this.interval)
             return;

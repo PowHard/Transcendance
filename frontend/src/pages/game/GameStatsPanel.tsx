@@ -22,6 +22,7 @@ type GameMatch = {
     player1Score: number;
     player2Score: number;
     winner: "PLAYER1" | "PLAYER2";
+    createdAt: string;
 };
 
 function computeProgress(wins: number, losses: number) {
@@ -110,19 +111,31 @@ export default function GameStatsPanel({ username }: Props) {
                         key={match.id}
                         className={`match-row ${isWin ? "win" : "loss"}`}
                     >
-                        <span className="match-opponent">
-                            {username} vs {match.player2Name}
-                        </span>
+                        <div className="match-header">
+                            <span className="match-date">
+                                {new Date(match.createdAt).toLocaleDateString(undefined, {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                })}
+                            </span>
+                        </div>
 
-                        <span className="match-score">
-                            <span className="you-score">{match.player1Score}</span>
-                            <span className="score-sep">:</span>
-                            <span className="opponent-score">{match.player2Score}</span>
-                        </span>
+                        <div className="match-body">
+                            <span className="match-opponent">
+                                {username} vs {match.player2Name}
+                            </span>
 
-                        <span className="match-result">
-                            {isWin ? "WIN" : "LOSS"}
-                        </span>
+                            <span className="match-score">
+                                <span className="you-score">{match.player1Score}</span>
+                                <span className="score-sep">:</span>
+                                <span className="opponent-score">{match.player2Score}</span>
+                            </span>
+
+                            <span className="match-result">
+                                {isWin ? "WIN" : "LOSS"}
+                            </span>
+                        </div>
                     </li>
                     );
                 })}
