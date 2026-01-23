@@ -8,9 +8,33 @@ type Props = {
     username: string;
 };
 
+//stat types setting -> frontend can predicts the data type
+type GameStats = {
+    games: number;
+    wins: number;
+    losses: number;
+    winRate: number;
+};
+
+type GameMatch = {
+    id: number;
+    player2Name: string;
+    player1Score: number;
+    player2Score: number;
+    winner: "PLAYER1" | "PLAYER2";
+};
+
+function computeProgress(wins: number, losses: number) {
+    const xp = wins * 20 + losses * 5;
+    const level = Math.floor(xp / 100) + 1;
+    const xpInLevel = xp % 100;
+
+    return { xp, level, xpInLevel };
+}
+
 export default function GameStatsPanel({ username }: Props) {
-    const [stats, setStats] = useState<any>(null);
-    const [matches, setMatches] = useState<any[]>([]);
+    const [stats, setStats] = useState<GameStats | null>(null);
+    const [matches, setMatches] = useState<GameMatch[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -27,6 +51,10 @@ export default function GameStatsPanel({ username }: Props) {
 
     if (!stats)
         return <p className="stats-empty">No stats available.</p>;
+
+    const { xp, level, xpInLevel } = computeProgress(
+        stats.wins, stats.losses
+    );
 
     return (
         <div className="game-stats-panel">
@@ -49,6 +77,19 @@ export default function GameStatsPanel({ username }: Props) {
                 <div>
                     Win rate
                     <strong>{stats.winRate}%</strong>
+                </div>
+            </div>
+
+            {/* PROGRESSION */}
+            <div className="stats-progression">
+                <div className="level-row">
+                    <span>Level</span>
+                    <strong>{level}</strong>
+                </div>
+
+                <div className="xp-bar">
+                    <progress value={xpInLevel} max={100} />
+                    <span>{xpInLevel} / 100 XP</span>
                 </div>
             </div>
 
