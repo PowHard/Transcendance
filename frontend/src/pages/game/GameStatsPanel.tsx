@@ -35,6 +35,7 @@ function computeProgress(wins: number, losses: number) {
 export default function GameStatsPanel({ username }: Props) {
     const [stats, setStats] = useState<GameStats | null>(null);
     const [matches, setMatches] = useState<GameMatch[]>([]);
+    const [showAllMatches, setShowAllMatches] = useState(false);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -55,6 +56,10 @@ export default function GameStatsPanel({ username }: Props) {
     const { xp, level, xpInLevel } = computeProgress(
         stats.wins, stats.losses
     );
+
+    const displayedMatches = showAllMatches
+        ? matches
+        : matches.slice(0, 1);
 
     return (
         <div className="game-stats-panel">
@@ -94,9 +99,10 @@ export default function GameStatsPanel({ username }: Props) {
             </div>
 
             {/* MATCH HISTORY */}
-            <h3>Recent Matches</h3>
+            <h3>Match History</h3>
+
             <ul className="match-history">
-                {matches.map(match => {
+                {displayedMatches.map(match => {
                     const isWin = match.winner === "PLAYER1";
 
                     return (
@@ -115,12 +121,22 @@ export default function GameStatsPanel({ username }: Props) {
                         </span>
 
                         <span className="match-result">
-                        {isWin ? "WIN" : "LOSS"}
+                            {isWin ? "WIN" : "LOSS"}
                         </span>
                     </li>
                     );
                 })}
             </ul>
+
+            <p>Matches count: {matches.length}</p>
+            {matches.length > 1 && (
+            <button
+                className="game-btn secondary"
+                onClick={() => setShowAllMatches(v => !v)}
+            >
+                {showAllMatches ? "Hide full history" : "View all match history"}
+            </button>
+            )}
         </div>
     );
 }
