@@ -18,6 +18,7 @@ const Box1: React.FC = () => {
 	const [savedUsername, setSavedUsername] = useState(false);
 	const [savedEmail, setSavedEmail] = useState(false);
 	const [isOnlineLocal, setIsOnlineLocal] = useState(true);
+  const [notification, setNotification] = useState<string | null>(null);
 	// 2FA States
 	const [twoFAEnabled, setTwoFAEnabled] = useState(false);
 	const [qrCode, setQrCode] = useState<string | null>(null); //Stock qrCode receive by the back
@@ -73,6 +74,11 @@ const Box1: React.FC = () => {
     fetchMe();
   }, []);
 
+  const showNotification = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 5000); // 5 sec
+  };
+
   // --- Save username/email to backend ---
   const saveUsername = async (username: string) => {
     const token = localStorage.getItem('token');
@@ -93,7 +99,8 @@ const Box1: React.FC = () => {
       console.log("Response data:", data);
 
     if (!res.ok) {
-      console.error('Failed to update username:', data.message);
+      showNotification(`⚠ ${data.message || "Something went wrong."}`);
+      //console.error('Failed to update username:', data.message);
       return;
     }
 
@@ -131,7 +138,8 @@ const Box1: React.FC = () => {
   
   const data = await res.json();
   if (!res.ok) {
-    console.error('Failed to update email:', data.message);
+    showNotification(`⚠ ${data.message || "Something went wrong."}`);
+    //console.error('Failed to update email:', data.message);
     return;
   }
   // for the sign
@@ -315,6 +323,11 @@ const Box1: React.FC = () => {
           />
         </label>
       </div>
+
+      {/* Toast notification */}
+      {notification && (
+       <div className="notification-toast">{notification}</div>
+      )}
 
       {/* Username (optional, editable) */}
       <div className="field">

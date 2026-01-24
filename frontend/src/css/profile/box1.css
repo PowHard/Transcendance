@@ -221,3 +221,31 @@
   transform: translateY(-2px);
   box-shadow: 0 0 8px #ff4c4c, 0 0 16px #ff1a1a, inset 0 0 6px rgba(255, 76, 76, 0.4);
 }
+
+/* error messages*/
+.notification-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #28a745;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  z-index: 10000;
+  font-weight: 500;
+  font-size: 1.5rem; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: fadeInOut 5s forwards;
+}
+
+.notification-toast.error {
+  background-color: #dc3545;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
