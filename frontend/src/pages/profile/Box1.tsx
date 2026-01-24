@@ -342,6 +342,16 @@ const Box1: React.FC = () => {
 
       {/* Status */}
       <div className="status">
+        <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
+        {isOnlineLocal ? "Online" : "Offline"}
+      </div>
+      {/* Delete Account */}
+      <div className="field delete-account mt-4">
+          <button className="btn-delete" onClick={handleDeleteAccount}>
+            Delete Account
+          </button>
+      </div>
+      {/* 2FA */}
 		<div className="twofa-section">
 		  <h3>Two-Factor Authentication</h3>
 		  
@@ -404,15 +414,6 @@ const Box1: React.FC = () => {
     </div>
   )}
 </div>
-        <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
-        {isOnlineLocal ? "Online" : "Offline"}
-      </div>
-      {/* Delete Account */}
-      <div className="field delete-account mt-4">
-          <button className="btn-delete" onClick={handleDeleteAccount}>
-            Delete Account
-          </button>
-      </div>
     </div>
   );
 };

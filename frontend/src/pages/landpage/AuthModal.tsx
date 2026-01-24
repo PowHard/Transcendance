@@ -102,7 +102,6 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     }
 
     // if good → redirect in profile
-    showNotification("✅ Login/Signup successful! Redirecting...");
     localStorage.setItem("user", JSON.stringify(data));
     localStorage.setItem("token", data.access_token);
     navigate("/profile");
@@ -127,7 +126,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		});
 		const data = await res.json();
 		if (!res.ok) {
-			alert(data.message || 'Code invalid');
+			showNotification(`⚠ ${data.message || "Code invalid"}`);
 			return;
 		}
 		localStorage.setItem("user", JSON.stringify(data));
