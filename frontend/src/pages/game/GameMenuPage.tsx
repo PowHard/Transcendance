@@ -4,6 +4,7 @@ import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 import "../../css/game/gameMenu.css";
 
+
 export default function GameMenuPage() {
     const navigate = useNavigate();
 
@@ -17,6 +18,9 @@ export default function GameMenuPage() {
         navigate("/profile");
     };
 
+    const goToStats = () => {
+        navigate("/game/stats");
+    };
 
     return (
         <div className="game-page">
@@ -81,6 +85,13 @@ export default function GameMenuPage() {
                             </>
                         )}
                     </div>
+
+                    <button
+                        className="game-btn secondary"
+                        onClick={goToStats}
+                    >
+                        📊 View Your Game Stats
+                    </button>
 
                     <button className="game-btn secondary" onClick={goToProfile}>
                         ← Back to Profile

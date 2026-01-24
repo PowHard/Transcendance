@@ -1,12 +1,3 @@
-// import { io } from "socket.io-client";
-
-// const token = localStorage.getItem("token");
-
-// export const socket = io("/", {
-//     auth: { token },
-// });
-
-// socket.ts
 import { io, Socket } from "socket.io-client";
 
 let socket: Socket | null = null;
