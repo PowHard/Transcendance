@@ -6,19 +6,26 @@ import PrivacyPolicy from "./pages/legal/PrivacyPolicy"
 import TermsOfService from "./pages/legal/TermsOfService"
 import GamePage from "./pages/game/GamePage";
 import GameMenuPage from "./pages/game/GameMenuPage";
+import { logoutRedirect } from "./pages/profile/hooks/logoutRedirect";
 
+const AppRoutes: React.FC = () => {
+  logoutRedirect();
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} /> 
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/game/menu" element={<GameMenuPage />} />
+      <Route path="/game/play" element={<GamePage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-of-service" element={<TermsOfService />} />
+      </Routes>
+  );
+};
 
 const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} /> 
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/game/menu" element={<GameMenuPage />} />
-        <Route path="/game/play" element={<GamePage />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 };
