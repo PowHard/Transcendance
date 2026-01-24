@@ -8,12 +8,12 @@ import GamePage from "./pages/game/GamePage";
 import GameMenuPage from "./pages/game/GameMenuPage";
 import GameStatsPage from "./pages/game/GameStatsPage";
 import ProtectedRoute from "./pages/game/ProtectedRoute";
+import { logoutRedirect } from "./pages/profile/hooks/logoutRedirect";
 
-
-const App: React.FC = () => {
+const AppRoutes: React.FC = () => {
+  logoutRedirect();
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
         <Route path="/" element={<Home />} /> 
         <Route path="/profile" element={<Profile />} />
         <Route
@@ -43,6 +43,13 @@ const App: React.FC = () => {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
       </Routes>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 };

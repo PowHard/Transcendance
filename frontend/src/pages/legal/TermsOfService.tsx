@@ -253,8 +253,19 @@ export default function TermsOfService() {
 		</section>
 
 		{/** @brief Navigation link to return to homepage */}
-		<div className="back-link">
+		{/* <div className="back-link">
 		  <a href="/">Back to Home</a>
+		</div> */}
+		<div className="back-link">
+		  <a
+		    href="#"
+		    onClick={(e) => {
+		      e.preventDefault();
+		      window.close();
+		    }}
+		  >
+		    Back to Home
+		  </a>
 		</div>
 	  </div>
 	</div>

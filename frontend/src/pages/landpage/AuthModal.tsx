@@ -26,6 +26,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [passwordValid, setPasswordValid] = useState(false);
   const navigate = useNavigate();
+  //password tools
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [notification, setNotification] = useState<string | null>(null);
   // 2FA Handling
   const [requires2FA, setRequires2FA] = useState(false);
   const [tempUserId, setTempUserId] = useState<string | null>(null);
@@ -37,26 +41,30 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     setPasswordValid(allValid);
   }, [password]);
 
+  const showNotification = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 5000); // 5 sec
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateEmail(email)) {
-    alert("Please enter a valid email.");
-    return;
+      showNotification("⚠ Please enter a valid email.");
+      return;
   }
 
   if (mode === "signup") {
       if (!passwordValid) {
-        alert("Password does not meet all requirements.");
+        showNotification("⚠ Password does not meet all requirements.");
         return;
       }
       if (password !== repeatPassword) {
-        alert("Passwords do not match.");
+        showNotification("⚠ Passwords do not match.");
         return;
       }
       if (!acceptedTerms) {
-        alert("Please accept Privacy Policy & Terms of Service");
+        showNotification("⚠ Please accept Privacy Policy & Terms of Service");
         return;
       }
     }
@@ -83,13 +91,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 	}
 
     if (!res.ok) {
-      alert(data.message);
+      showNotification(`⚠ ${data.message || "Something went wrong"}`);
       return;
     }
 
     if (data.statusCode && data.statusCode >= 400) {
       // error → stay in the page
-      alert(data.message || "Something went wrong");
+      showNotification(`⚠ ${data.message || "Something went wrong"}`);
       return; // stop redirect
     }
 
@@ -100,7 +108,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     onClose();
   } catch (err) {
     console.error("Error sending request:", err);
-    alert("Something went wrong. Please try again.");
+    showNotification("⚠ Something went wrong. Please try again.");
   }
 
 };
@@ -118,7 +126,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		});
 		const data = await res.json();
 		if (!res.ok) {
-			alert(data.message || 'Code invalid');
+			showNotification(`⚠ ${data.message || "Code invalid"}`);
 			return;
 		}
 		localStorage.setItem("user", JSON.stringify(data));
@@ -134,6 +142,10 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 
   return (
     <div className="fullscreen-modal">
+     {/* Toast notification */}
+      {notification && (
+       <div className="notification-toast">{notification}</div>
+      )}
       <div className="modal-content">
         <button className="close-button" onClick={onClose}>×</button>
 				{requires2FA ? (
@@ -178,21 +190,33 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
           <label htmlFor="password">Password</label>
+          <div className="password-field">
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             id="password"
             name="password"
             placeholder="Password"
+            autoComplete={mode === "signup" ? "new-password" : "current-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
+
+          <button
+            type="button"
+            className="toggle-password"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
 
           {mode === "signup" && (
             <>
@@ -208,15 +232,27 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
               </ul>
 
               <label htmlFor="repeatPassword">Repeat Password</label>
+              <div className="password-field">
               <input
-                type="password"
+                type={showRepeatPassword ? "text" : "password"}
                 id="repeatPassword"
                 name="repeatPassword"
+                autoComplete="new-password"
                 placeholder="Repeat Password"
                 value={repeatPassword}
                 onChange={(e) => setRepeatPassword(e.target.value)}
                 required
               />
+
+                <button
+                  type="button"
+                  className="toggle-password"
+                  onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                >
+                  {showRepeatPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+
               <label className="terms-label" htmlFor="acceptedTerms">
                 <input
                   type="checkbox"
@@ -225,8 +261,26 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
                   checked={acceptedTerms}
                   onChange={() => setAcceptedTerms(!acceptedTerms)}
                 />
-                I accept the <a href="/privacy-policy" target="_blank">Privacy Policy</a> &{" "}
-                <a href="/terms-of-service" target="_blank">Terms of Service</a>
+                I accept the {" "}
+                <span
+                  className="terms-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.open("/privacy-policy", "_blank");
+                  }}
+                >
+                  Privacy Policy
+                </span>{" "}
+                &{" "}
+                <span
+                  className="terms-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.open("/terms-of-service", "_blank");
+                  }}
+                >
+                  Terms of Service
+                </span>
               </label>
             </>
           )}
@@ -234,16 +288,24 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
           <button
             type="submit"
             className="submit-button"
-            disabled={
-              mode === "signup" &&
-              (!passwordValid || password !== repeatPassword || !acceptedTerms)
-            }
+            onClick={() => {
+              if (mode === "signup") {
+                if (!passwordValid) {
+                  showNotification("⚠ Password does not meet all requirements.");
+                } else if (password !== repeatPassword) {
+                  showNotification("⚠ Passwords do not match.");
+                } else if (!acceptedTerms) {
+                  showNotification("⚠ Please accept Privacy Policy & Terms of Service");
+                }
+              }
+            }}
           >
             {mode === "signup" ? "Sign Up" : "Login"}
           </button>
         </form>
 		</>
 		)}
+
       </div>
     </div>
   );

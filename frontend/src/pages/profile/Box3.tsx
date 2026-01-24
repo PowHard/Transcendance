@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import "../../css/profile/box.css";
 import "../../css/profile/box3.css";
 
-import avatar1 from "../../assets/avatars/avatar1.jpg";
-import avatar2 from "../../assets/avatars/avatar2.jpeg";
-import avatar3 from "../../assets/avatars/avatar3.webp";
-import avatar4 from "../../assets/avatars/avatar4.jpg";
-import avatar5 from "../../assets/avatars/avatar5.jpeg";
+// Avatars generated using DiceBear (https://avatars.dicebear.com/)
+// https://avatars.dicebear.com/api/bottts/user3.svg
+import avatar1 from "../../assets/avatars/avatar.svg";
+import avatar2 from "../../assets/avatars/avatar1.png";
+import avatar3 from "../../assets/avatars/avatar2.svg";
+import avatar4 from "../../assets/avatars/avatar3.svg";
+import avatar5 from "../../assets/avatars/avatar4.svg";
 
 interface Friend {
   id: string;
