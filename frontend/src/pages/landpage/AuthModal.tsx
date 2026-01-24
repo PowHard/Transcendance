@@ -26,6 +26,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [passwordValid, setPasswordValid] = useState(false);
   const navigate = useNavigate();
+  //password tools
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   // 2FA Handling
   const [requires2FA, setRequires2FA] = useState(false);
   const [tempUserId, setTempUserId] = useState<string | null>(null);
@@ -42,24 +46,26 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     e.preventDefault();
 
     if (!validateEmail(email)) {
-    alert("Please enter a valid email.");
-    return;
+      setErrorMessage("⚠ Please enter a valid email.");
+      return;
   }
 
   if (mode === "signup") {
       if (!passwordValid) {
-        alert("Password does not meet all requirements.");
+        setErrorMessage("⚠ Password does not meet all requirements.");
         return;
       }
       if (password !== repeatPassword) {
-        alert("Passwords do not match.");
+        setErrorMessage("⚠ Passwords do not match.");
         return;
       }
       if (!acceptedTerms) {
-        alert("Please accept Privacy Policy & Terms of Service");
+        setErrorMessage("⚠ Please accept Privacy Policy & Terms of Service");
         return;
       }
     }
+
+    setErrorMessage("");
 
     // console.log({ email, password, repeatPassword, mode });
     // alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
@@ -185,8 +191,9 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             required
           />
           <label htmlFor="password">Password</label>
+          <div className="password-field">
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             id="password"
             name="password"
             placeholder="Password"
@@ -195,6 +202,15 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
+
+          <button
+            type="button"
+            className="toggle-password"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
 
           {mode === "signup" && (
             <>
@@ -210,8 +226,9 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
               </ul>
 
               <label htmlFor="repeatPassword">Repeat Password</label>
+              <div className="password-field">
               <input
-                type="password"
+                type={showRepeatPassword ? "text" : "password"}
                 id="repeatPassword"
                 name="repeatPassword"
                 autoComplete="new-password"
@@ -220,6 +237,16 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
                 onChange={(e) => setRepeatPassword(e.target.value)}
                 required
               />
+
+                <button
+                  type="button"
+                  className="toggle-password"
+                  onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                >
+                  {showRepeatPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+
               <label className="terms-label" htmlFor="acceptedTerms">
                 <input
                   type="checkbox"
