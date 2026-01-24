@@ -29,7 +29,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   //password tools
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [notification, setNotification] = useState<string | null>(null);
   // 2FA Handling
   const [requires2FA, setRequires2FA] = useState(false);
   const [tempUserId, setTempUserId] = useState<string | null>(null);
@@ -41,31 +41,33 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     setPasswordValid(allValid);
   }, [password]);
 
+  const showNotification = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 5000); // 5 sec
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateEmail(email)) {
-      setErrorMessage("⚠ Please enter a valid email.");
+      showNotification("⚠ Please enter a valid email.");
       return;
   }
 
   if (mode === "signup") {
       if (!passwordValid) {
-        setErrorMessage("⚠ Password does not meet all requirements.");
+        showNotification("⚠ Password does not meet all requirements.");
         return;
       }
       if (password !== repeatPassword) {
-        setErrorMessage("⚠ Passwords do not match.");
+        showNotification("⚠ Passwords do not match.");
         return;
       }
       if (!acceptedTerms) {
-        setErrorMessage("⚠ Please accept Privacy Policy & Terms of Service");
+        showNotification("⚠ Please accept Privacy Policy & Terms of Service");
         return;
       }
     }
-
-    setErrorMessage("");
 
     // console.log({ email, password, repeatPassword, mode });
     // alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
@@ -89,24 +91,25 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
 	}
 
     if (!res.ok) {
-      alert(data.message);
+      showNotification(`⚠ ${data.message || "Something went wrong"}`);
       return;
     }
 
     if (data.statusCode && data.statusCode >= 400) {
       // error → stay in the page
-      alert(data.message || "Something went wrong");
+      showNotification(`⚠ ${data.message || "Something went wrong"}`);
       return; // stop redirect
     }
 
     // if good → redirect in profile
+    showNotification("✅ Login/Signup successful! Redirecting...");
     localStorage.setItem("user", JSON.stringify(data));
     localStorage.setItem("token", data.access_token);
     navigate("/profile");
     onClose();
   } catch (err) {
     console.error("Error sending request:", err);
-    alert("Something went wrong. Please try again.");
+    showNotification("⚠ Something went wrong. Please try again.");
   }
 
 };
@@ -140,6 +143,10 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 
   return (
     <div className="fullscreen-modal">
+     {/* Toast notification */}
+      {notification && (
+       <div className="notification-toast">{notification}</div>
+      )}
       <div className="modal-content">
         <button className="close-button" onClick={onClose}>×</button>
 				{requires2FA ? (
@@ -264,16 +271,24 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
           <button
             type="submit"
             className="submit-button"
-            disabled={
-              mode === "signup" &&
-              (!passwordValid || password !== repeatPassword || !acceptedTerms)
-            }
+            onClick={() => {
+              if (mode === "signup") {
+                if (!passwordValid) {
+                  showNotification("⚠ Password does not meet all requirements.");
+                } else if (password !== repeatPassword) {
+                  showNotification("⚠ Passwords do not match.");
+                } else if (!acceptedTerms) {
+                  showNotification("⚠ Please accept Privacy Policy & Terms of Service");
+                }
+              }
+            }}
           >
             {mode === "signup" ? "Sign Up" : "Login"}
           </button>
         </form>
 		</>
 		)}
+
       </div>
     </div>
   );

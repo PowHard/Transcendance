@@ -142,3 +142,51 @@
   transform: translateY(-2px);
   box-shadow: 0 0 15px #4c6ef5, 0 0 30px #a5d8ff;
 }
+
+/* error messages*/
+.notification-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #28a745;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  z-index: 10000;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  animation: fadeInOut 5s forwards;
+}
+
+.notification-toast.error {
+  background-color: #dc3545;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+
+/* password */
+.password-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.password-field input {
+  flex: 1;
+}
+
+.password-field .toggle-password {
+  flex-shrink: 0;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #4d4d4d;
+  border-radius: 4px;
+}
