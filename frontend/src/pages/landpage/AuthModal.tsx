@@ -261,8 +261,26 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
                   checked={acceptedTerms}
                   onChange={() => setAcceptedTerms(!acceptedTerms)}
                 />
-                I accept the <a href="/privacy-policy" target="_blank">Privacy Policy</a> &{" "}
-                <a href="/terms-of-service" target="_blank">Terms of Service</a>
+                I accept the {" "}
+                <span
+                  className="terms-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.open("/privacy-policy", "_blank");
+                  }}
+                >
+                  Privacy Policy
+                </span>{" "}
+                &{" "}
+                <span
+                  className="terms-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.open("/terms-of-service", "_blank");
+                  }}
+                >
+                  Terms of Service
+                </span>
               </label>
             </>
           )}

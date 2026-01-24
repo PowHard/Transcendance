@@ -97,6 +97,16 @@
   text-decoration: underline;
 }
 
+.terms-link {
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.terms-link:hover {
+  color: #0056b3;
+}
+
 .submit-button {
   width: 100%;
   padding: 12px;
