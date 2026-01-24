@@ -6,6 +6,8 @@ import PrivacyPolicy from "./pages/legal/PrivacyPolicy"
 import TermsOfService from "./pages/legal/TermsOfService"
 import GamePage from "./pages/game/GamePage";
 import GameMenuPage from "./pages/game/GameMenuPage";
+import GameStatsPage from "./pages/game/GameStatsPage";
+import ProtectedRoute from "./pages/game/ProtectedRoute";
 
 
 const App: React.FC = () => {
@@ -14,8 +16,30 @@ const App: React.FC = () => {
       <Routes>
         <Route path="/" element={<Home />} /> 
         <Route path="/profile" element={<Profile />} />
-        <Route path="/game/menu" element={<GameMenuPage />} />
-        <Route path="/game/play" element={<GamePage />} />
+        <Route
+            path="/game/menu"
+            element={
+                <ProtectedRoute>
+                    <GameMenuPage />
+                </ProtectedRoute>
+            }
+        />
+        <Route
+            path="/game/play"
+            element={
+                <ProtectedRoute>
+                    <GamePage />
+                </ProtectedRoute>
+            }
+        />
+        <Route
+            path="/game/stats"
+            element={
+                <ProtectedRoute>
+                    <GameStatsPage />
+                </ProtectedRoute>
+            }
+        />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
       </Routes>
