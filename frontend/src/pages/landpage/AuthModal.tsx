@@ -178,6 +178,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -189,6 +190,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             id="password"
             name="password"
             placeholder="Password"
+            autoComplete={mode === "signup" ? "new-password" : "current-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -212,6 +214,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
                 type="password"
                 id="repeatPassword"
                 name="repeatPassword"
+                autoComplete="new-password"
                 placeholder="Repeat Password"
                 value={repeatPassword}
                 onChange={(e) => setRepeatPassword(e.target.value)}
