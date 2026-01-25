@@ -1,0 +1,266 @@
+*This project has been created as part of the 42 curriculum by estepere, kgiannou, locagnio, ryada, and tboulogn.*
+
+# ft_transcendence — Version 20.0
+
+## 📋 Table of Contents
+- [Description](#description)
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Team Information](#team-information)
+- [Project Management](#project-management)
+- [Technical Stack](#technical-stack)
+- [Database Schema](#database-schema)
+- [Features](#features)
+- [Modules](#modules)
+- [Individual Contributions](#individual-contributions)
+- [Resources](#resources)
+- [Authors](#authors)
+
+---
+
+# 🚀 Description <a id="description"></a>
+
+**ft_transcendence** is a full-stack web application developed as part of the 42 curriculum.
+The project consists of building a modern and secure web platform centered around a
+real-time multiplayer Pong game.
+
+The application includes a responsive and accessible frontend, a backend API, and a
+relational database with a well-defined schema. Core features include secure user
+authentication, user profiles, real-time gameplay, and input validation
+across both frontend and backend. The project follows real-world web standards, with
+a strong focus on security, maintain_attachability, and clean architecture.
+
+---
+
+## 👀 Overview <a id="overview"></a>
+
+The goal of this project is to build a complete web application as a team, focusing on
+architecture, collaboration, and modern web technologies.
+
+**ft_transcendence** is a group project involving 4–5 members and is composed of a
+mandatory core and a set of optional modules chosen by the team. Each decision, from
+features to technical choices, is made collectively, emphasizing organization,
+communication, and adaptability throughout the development process.
+
+---
+
+# 🛠️ Instructions <a id="instructions"></a>
+
+## Compilation
+
+This project does not require manual compilation.
+All components of the application (frontend, backend, database, and reverse proxy) are
+built automatically inside Docker containers using Docker and Docker Compose.
+
+---
+
+## Installation
+
+### Prerequisites
+
+Ensure the following tools are installed on your system:
+
+- Docker (latest stable version)
+- Google Chrome, Mozilla Firefox, Safari
+
+Clone the repository:
+
+```bash
+git clone https://github.com/tboulogn/ft_transcendence.git
+cd ft_transcendence
+```
+
+### Environment Configuration
+
+The project uses environment variables for configuration.
+Create a `.env` file at the root of the repository using the provided example:
+
+```bash
+cp .env.example .env
+```
+
+## ▶️ Execution
+
+Once your environment is set up and `.env` is configured, you can run the entire
+application using the provided `Makefile`.
+
+### 🚀 Start the Application
+
+```bash
+make
+```
+
+This command will:  
+🔹 Build all Docker images for frontend, backend, database, and reverse proxy  
+🔹 Start all services automatically  
+🔹 Make the application accessible securely at:
+
+```bash
+https://localhost
+```
+
+You can now open your browser and access the web app.
+All frontend and backend services are running over HTTPS, and the browser console.
+
+### 🛑 Stop & Clean Up
+
+When you are done testing or developing, stop all services and remove containers
+with:
+
+```bash
+make fclean
+```
+This command will:  
+✖ Stop all running Docker containers  
+✖ Remove containers and networks created by Docker Compose  
+✖ Clean up temporary build artifacts
+
+---
+
+# 🧑‍🤝‍🧑 Team Information <a id="team-information"></a>
+
+| Member | Role(s) | Responsibilities |
+|--------|---------|-----------------|
+| estepere | Product Owner / Developer |  Wrote Terms of Service and Privacy Policy content, handled authentication and security features. |
+| kgiannou | Developer | Designed landing page and profile interfaces, and implemented user-service code for an improved client experience. |
+| locagnio | Developer |  Worked on AI-related features and contributed to 3D graphics integration. |
+| ryada | Project Manager / Developer | Implemented Pong game on frontend and backend, added statistics, and managed deadlines and task coordination. |
+| tboulogn | Architect | Responsible for designing the entire Docker architecture, setting up all required packages, and reviewing/fixing general code issues. |
+
+---
+
+# 📋 Project Management <a id="project-management"></a>
+
+- **Task Distribution:**  
+  The team organized work by roles and responsibilities. Each member had clear ownership of features or modules, e.g., DevOps setup, game logic, frontend design, AI/graphics, security & documentation.
+
+- **Meetings & Coordination:**  
+  Regular team meetings were held to discuss progress, set deadlines, and resolve blockers.  
+  Deadlines and priorities were monitored collectively.
+
+- **Tools Used:**  
+  - GitHub Issues for task tracking and progress management    
+  - Git for version control with meaningful commit messages
+
+- **Communication Channels:**  
+  - Discord for daily communication, quick questions, and pair programming  
+  - GitHub discussions for code review comments and feature proposals
+
+# 🛠️ Technical Stack <a id="technical-stack"></a>
+
+- **Frontend:**  
+  - **React** (with modern SPA architecture) for a responsive and interactive user interface.  
+  - CSS framework: Tailwind CSS for rapid styling and consistency across the app.  
+  - Justification: React allows component-based design, easy state management, and real-time updates for the Pong game.
+
+- **Backend:**  
+  - **NestJS** for building a modular and scalable API.  
+  - WebSocket support for real-time communication between users.  
+  - Justification: NestJS provides a structured framework with decorators, dependency injection, and seamless integration with TypeScript, making it ideal for complex applications like this.
+
+- **Database:**  
+  - **PostgreSQL** as a relational database system.  
+  - Chosen for its reliability, ACID compliance, and ability to handle complex queries for user profiles and game stats.  
+  - Prisma ORM is used for type-safe database interactions.
+
+- **Other Technologies / Libraries:**  
+  - Docker for containerization and simplified deployment.  
+  - Grafana for monitoring services and metrics. 
+  - Prometheus to collect metrics.
+  - JWT for secure authentication and session management.
+
+- **Major Technical Choices Justification:**  
+  - Containerization ensures reproducibility across environments.  
+  - WebSockets provide low-latency, real-time multiplayer gameplay.  
+  - PostgreSQL was chosen for robust relational data handling, crucial for user and game data integrity.  
+  - React + NestJS offers a modern, maintainable, and scalable full-stack architecture.
+
+# 🗄️ Database Schema <a id="database-schema"></a>
+
+This diagram shows the tables, relationships, and key fields for the Transcendence project.
+
+![Database Schema](dbdiagram.png)
+
+# ✨ Features <a id="features"></a>
+
+| Feature                           | Team Member |
+|----------------------------------|-------------|
+| Docker / DevOps Setup / ORM             | tboulogn    |
+| Pong Game Implementation / Game Stats             | ryada   |
+| AI / 3D Graphics                  | locagnio    |
+| Authentication / Security / Legal Pages | estepere |
+| User Services / UI             | kgiannou    |
+
+# 🧩 Modules <a id="modules"></a>
+
+| Module | Points | Description / Justification | Team Member(s) |
+|--------|--------|-----------------------------|----------------|
+| 1. Use a framework for both the frontend and backend | Major (2) | Both frameworks provide native WebSocket support, which is essential for implementing real-time features and ensures smooth communication between the frontend and backend. They also integrate well together and support a clean separation of concerns. We use PostgreSQL as our database, which works seamlessly with NestJS and is well-suited for managing relational data such as users, games, and match history. This stack was selected for its reliability, real-time capabilities, and strong architectural patterns. More detailed explanations of each framework are provided in the corresponding minor modules. | All
+| 2. Use a frontend framework (React, Vue, Angular, Svelte, etc.) | Minor (1) | React was chosen as the frontend framework for Transcendence due to its component-based architecture, reusability, and strong ecosystem. It enables rapid development of interactive Single Page Applications (SPA) and seamless state management, which is essential for a real-time multiplayer game like Pong. React also integrates easily with WebSockets for live updates, works smoothly with Tailwind CSS for a responsive and modern UI, and benefits from extensive documentation and a large community, ensuring maintainability and scalability for the project. | All
+| 3. Minor: Use a backend framework (Express, Fastify, NestJS, Django, etc.) | Minor (1) | We use NestJS as the backend framework for our project. NestJS provides a structured and maintainable backend architecture, with built-in support for routing, dependency injection, and WebSocket gateways. While WebSocket capabilities are available and used for certain interactive features, the backend framework is primarily used to ensure clean organization, scalability, and reliable communication between services. NestJS allows us to follow best practices and maintain a clear separation of concerns throughout the backend. | All
+| 4. Use an ORM for the database | Minor (1) | Descrtiption ... | tboulogn
+| 5. Support for additional browsers | Minor (1) | Descrtiption ... | All
+| 6. Standard user management and authentication | Major (2) | The standard user management and authentication module was implemented to provide a secure and interactive experience for all users. It allows users to register, log in, and update their profile information, including uploading a custom avatar with a default provided if none is set. Users can add friends, monitor their online status, and access a dedicated profile page displaying their personal information. This module was chosen because robust user management is fundamental for any real-time multiplayer application, enabling social interactions, personalized experiences, and secure access to game features. | kgiannou
+| 7.  Game statistics and match history | Minor (1) | Description ... | ryada
+| 8.  Implement a complete 2FA (Two-Factor Authentication) system for the users | Minor (1) | Description ... | estepere
+| 9. Introduce an AI Opponent for games | Major (2) | Description ... | locagnio
+| 10. Implement a complete web-based game where users can play against each other | Major (2) | Description ... | ryada
+| 11. Monitoring system with Prometheus and Grafana | Major (2) | Description ... | tboulogn
+| 12. Backend as microservices | Major (2) | Description ... | tboulogn
+| 13.  Modules of choice | 	Minor (1) | Description for JWT ...  | ryada
+
+# 👤 Individual Contributions <a id="individual-contributions"></a>
+
+- **tboulogn – DevOps / Architect**  
+  - Designed the full Docker architecture and set up all required packages.   
+  - Set up of Prometheus to collect metrics, creation custom Grafana dashboards
+  - Configure exporters and integrations
+  - Reviews critical code changes
+
+- **ryada – Developer / Project Manager**  
+  - Implemented the Pong game (frontend & backend).  
+  - Added statistics tracking and ensured proper game logic.  
+  - Managed deadlines and task coordination.  
+  - Challenge: Synchronizing game state across clients; solved using WebSocket events and state reconciliation.
+
+- **locagnio – AI Developer**  
+  - Developed AI features for analytics and game logic.   
+  - Contributed to 3D graphics integration for improved visual experience. 
+
+- **estepere – Developer / Security**  
+  - Implemented authentication system (2FA).
+  - Wrote Terms of Service and Privacy Policy pages.  
+  - Challenge: Handling secure data storage and privacy compliance; solved by following best practices for hashing.
+
+- **kgiannou – Developer / UX Designer**  
+  - Designed landing page, profile page, and overall UI/UX layout.  
+  - Implemented user-service code to improve client experience.
+  - Challenge: Ensuring responsive design across devices; solved using Tailwind CSS and media queries.
+
+# 📚 Resources <a id="resources"></a>
+
+### Documentation
+- [React Documentation](https://reactjs.org/docs/getting-started.html)
+- [NestJS Documentation](https://docs.nestjs.com/)
+- [Prisma Documentation](https://www.prisma.io/docs/)
+- [WebSockets (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [Docker Documentation](https://docs.docker.com/)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+### Tutorials & Articles
+- Real-time multiplayer web apps: tutorials and blogs
+- Authentication best practices: JWT, OAuth, password hashing
+- Security guidelines: HTTPS, 2FA implementation
+
+### AI Usage
+AI tools were used for:
+- Generating boilerplate code for frontend and backend
+- Clarifying architecture decisions and workflow
+- Debugging errors and configuration issues
+- Improving documentation clarity
+
+All AI-generated content was **reviewed, adapted, and integrated manually**.
+
+# 🧑‍💻 Authors <a id="authors"></a>
+
+Created by [@tboulogn](https://github.com/tboulogn), [@Sung_Jinw00](https://github.com/Sung-Jinw00), [@kgiannou](https://github.com/k-giannou), [@Dangomushi](https://github.com/reiyada) & [@PowHard](https://github.com/PowHard).
