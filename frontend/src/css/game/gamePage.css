@@ -1,5 +1,5 @@
 .game-page {
-  min-height: 100dvh; /* dynamic viewport height (mobile-safe) */
+  min-height: 100dvh;
   width: 100%;
 
   display: flex;
@@ -19,13 +19,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 64px; /* was 100px */
-}
-
-@media (max-width: 600px) {
-  .game-content {
-    padding-top: 24px;
-  }
+  padding-top: 64px;
 }
 
 .game-box {
@@ -111,57 +105,59 @@
   text-align: center;
 }
 
-
 .rules-overlay {
-    position: fixed;
-    inset: 0;
-    background: #5b3cc4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
+  position: fixed;
+  inset: 0;
+
+  background: #5b3cc4;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 10;
 }
 
 .rules-card {
-    background: #0f0f14;
-    padding: 24px;
-    max-width: 420px;
-    border-radius: 12px;
-    text-align: center;
-    color: #e6e6eb;
+  background: #0f0f14;
+  padding: 24px;
+  max-width: 420px;
+
+  border-radius: 12px;
+  text-align: center;
+  color: #e6e6eb;
 }
 
 .rules-card h2 {
-    color: #f5f6ff;
-    margin-bottom: 12px;
+  color: #f5f6ff;
+  margin-bottom: 12px;
 }
 
 .rules-list {
-    text-align: left;
-    margin: 16px 0;
-    color: #d6d7ff;
+  text-align: left;
+  margin: 16px 0;
+  color: #d6d7ff;
 }
 
 .rules-list li {
-    margin-bottom: 8px;
-    line-height: 1.4;
+  margin-bottom: 8px;
+  line-height: 1.4;
 }
 
 .rules-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #cfd3ff;
-    margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #cfd3ff;
+  margin-bottom: 16px;
 }
 
 @media (max-width: 600px) {
   .game-content {
     padding-top: 24px;
   }
-}
 
-@media (max-width: 600px) {
   .game-page {
     align-items: flex-start;
   }
@@ -169,15 +165,13 @@
 
 @media (max-width: 768px) {
   .dimension-preview img {
-    max-width: 260px; /* smaller preview */
+    max-width: 260px;
   }
 
   .dimension-cards {
     gap: 12px;
   }
-}
 
-@media (max-width: 768px) {
   .game-box {
     max-height: calc(100dvh - 24px);
     overflow-y: auto;

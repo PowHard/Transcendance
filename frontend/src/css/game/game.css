@@ -35,7 +35,6 @@
   }
 }
 
-
 .side-score {
   display: flex;
   align-items: center;
@@ -179,7 +178,7 @@ html {
 
 @media (max-width: 480px) {
   html {
-    font-size: 14px; /* scale everything down slightly */
+    font-size: 14px;
   }
 }
 
