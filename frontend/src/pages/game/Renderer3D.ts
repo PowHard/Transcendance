@@ -35,6 +35,10 @@ export class Renderer3D {
     ballMesh: THREE.Mesh;
     tableMesh: THREE.Group;
 
+    private tableCache?: THREE.Group;
+    private leftPaddleCache?: THREE.Mesh;
+    private rightPaddleCache?: THREE.Mesh;
+
     constructor(container: HTMLCanvasElement) {
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
@@ -124,6 +128,12 @@ export class Renderer3D {
         return group;
     }
 
+    private getTable(width: number, height: number): THREE.Group {
+        if (!this.tableCache)
+            this.tableCache = this.createTable(width, height);
+        return this.tableCache;
+    }
+
     // Updates a paddle's mesh
     updatePaddleMesh(group: THREE.Group, paddle: { width: number; height: number }) {
         group.clear(); // remove previous mesh
@@ -169,9 +179,10 @@ export class Renderer3D {
         }
 
         // Recreate table every frame (could optimize by only updating on resize)
-        this.tableMesh.clear();
-        const newTable = this.createTable(width, height);
-        this.tableMesh.add(...newTable.children);
+        if (this.tableMesh.children.length === 0) {
+            const table = this.getTable(width, height);
+            this.tableMesh.add(...table.children);
+        }
 
         // Update paddle meshes and positions
         this.updatePaddleMesh(this.leftPaddleMesh, state.leftPaddle);
