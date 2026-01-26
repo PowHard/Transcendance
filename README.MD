@@ -123,7 +123,7 @@ This command will:
 |--------|---------|-----------------|
 | estepere | Product Owner / Developer |  Wrote Terms of Service and Privacy Policy content, handled authentication and security features. |
 | kgiannou | Developer | Designed landing page and profile interfaces, and implemented user-service code for an improved client experience. |
-| locagnio | Developer |  Worked on AI-related features and contributed to 3D graphics integration. |
+| locagnio | Developer |  Worked on AI-related features and 3D graphics integration. |
 | ryada | Project Manager / Developer | Implemented Pong game on frontend and backend, added statistics, and managed deadlines and task coordination. |
 | tboulogn | Architect | Responsible for designing the entire Docker architecture, setting up all required packages, and reviewing/fixing general code issues. |
 
@@ -203,7 +203,8 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
 | 6. Standard user management and authentication | Major (2) | The standard user management and authentication module was implemented to provide a secure and interactive experience for all users. It allows users to register, log in, and update their profile information, including uploading a custom avatar with a default provided if none is set. Users can add friends, monitor their online status, and access a dedicated profile page displaying their personal information. This module was chosen because robust user management is fundamental for any real-time multiplayer application, enabling social interactions, personalized experiences, and secure access to game features. | kgiannou
 | 7.  Game statistics and match history | Minor (1) | Description ... | ryada
 | 8.  Implement a complete 2FA (Two-Factor Authentication) system for the users | Minor (1) | Description ... | estepere
-| 9. Introduce an AI Opponent for games | Major (2) | Description ... | locagnio
+| 9. Introduce an AI Opponent for games | Major (2) |For the AI, I’ve first implemented a perfectly optimal playing behavior. I’ve then used recordings of my own matches against the AI to analyze my personal play patterns and progressively integrate them into its behavior. The two main patterns I’ve focused on are how I move toward the ball and how I react when reaching it. These additions have helped make the AI feel more human in its decision-making. On top of that, I’ve introduced a system where the AI gradually loses precision during long rallies, simulating in-game fatigue. This has allowed the gameplay to feel imperfect and realistic, while still remaining challenging and balanced throughout the match.
+For the 3D graphics, I’ve used Three.js to create the 3D models, set up the lighting, and define the color palette of the game elements. I’ve also adjusted the sprites to accurately match the hitboxes of the existing 2D Pong game. Finally, I’ve added an option that lets players choose which dimension they want to play in (2D or 3D), along with a visual preview so they know what to expect before starting the game. | locagnio
 | 10. Implement a complete web-based game where users can play against each other | Major (2) | Description ... | ryada
 | 11. Monitoring system with Prometheus and Grafana | Major (2) | A complete monitoring system was implemented using Prometheus and Grafana to observe the  health, performance and behavior of the application services. Prometheus is used to collec and store metrics exposed by the backend services such as application performance, resource usage and service availability. Grafana is used to visualize these metrics through custom dashboards, allowing clear insights into system activity and performance. Dashboard were cofirugred to monitor key indicators such as CPU usage, RAM usage, service status,... An altering rule is set if a service goes off and send a message to a specific channel (Alerts) on our Discords, using webhook. | tboulogn
 | 12. Backend as microservices | Major (2) | The backend was designed using a microservices architecture, where each service has a single and well-defined responsability. Core features such as user-service, game-service, frontend are handled by indeendent services that communicate through well-defines APIs and Websocket connections. This sepration allows services to evolve independently, improve code maintainability, and reduces coupling between different parts of the system. Using NestJS, each microservice follows a consisten architectural pattern while remaining isolated in terms of business logic and deployment. This design improves scalability, as individual services can be scaled or monitored independently. It also prevent a failure in one service from impacting the whole system. Combined with containerization and monitoring, this microservice-based bakcend provides a robust foundation for the application. | tboulogn
@@ -223,7 +224,7 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
   - Managed deadlines and task coordination.  
   - Challenge: Synchronizing game state across clients; solved using WebSocket events and state reconciliation.
 
-- **locagnio – AI Developer**  
+- **locagnio – AI / graphics Developer**  
   - Developed AI features for analytics and game logic.   
   - Contributed to 3D graphics integration for improved visual experience. 
 
