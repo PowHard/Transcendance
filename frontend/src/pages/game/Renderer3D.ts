@@ -38,8 +38,15 @@ export class Renderer3D {
     private tableCache?: THREE.Group;
     private leftPaddleCache?: THREE.Mesh;
     private rightPaddleCache?: THREE.Mesh;
+    private leftPaddleX: number;
+    private rightPaddleX: number;
+    private paddlesConstZ: number;
 
     constructor(container: HTMLCanvasElement) {
+        this.leftPaddleX = 0;
+        this.rightPaddleX = 0;
+        this.paddlesConstZ = 0;
+
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
 
@@ -176,24 +183,25 @@ export class Renderer3D {
             this.tableMesh.add(...table.children);
         }
 
-        //get paddle meshs
+        //get paddle meshs and const x and z once
         if (!this.leftPaddleCache) {
             this.leftPaddleCache = this.getPaddleMesh(state.leftPaddle);
             this.leftPaddleCache.position.y = 5;
             this.leftPaddleMesh.add(this.leftPaddleCache);
+            this.leftPaddleX = state.leftPaddle.x - width / 2;
+            this.paddlesConstZ = height / 2 - state.leftPaddle.height / 2;
         }
 
         if (!this.rightPaddleCache) {
             this.rightPaddleCache = this.getPaddleMesh(state.rightPaddle);
             this.rightPaddleCache.position.y = 5;
             this.rightPaddleMesh.add(this.rightPaddleCache);
+            this.rightPaddleX = state.rightPaddle.x - width / 2 + 10;
         }
 
         // Update positions
-        this.leftPaddleMesh.position.set(state.leftPaddle.x - width / 2,
-            0, state.leftPaddle.y - height / 2 + state.leftPaddle.height / 2);
-        this.rightPaddleMesh.position.set(state.rightPaddle.x - width / 2 + 10,
-            0, state.rightPaddle.y - height / 2 + state.rightPaddle.height / 2);
+        this.leftPaddleMesh.position.set(this.leftPaddleX, 0, state.leftPaddle.y - this.paddlesConstZ);
+        this.rightPaddleMesh.position.set(this.rightPaddleX, 0, state.rightPaddle.y - this.paddlesConstZ);
 
         // Update ball position
         this.ballMesh.position.set(state.ball.x - width / 2, 5, state.ball.y - height / 2);
