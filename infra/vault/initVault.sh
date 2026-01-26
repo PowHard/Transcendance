@@ -1,0 +1,72 @@
+#!/bin/sh
+
+vault server -config=config.hcl & # & is back ground
+
+sleep 5
+
+# Security barrier creation
+if ! vault operator init -format=json > /vault/data/init.json; then
+	echo "Vault key initialisation"
+fi
+
+if  [ ! -f /vault/data/init.json ]; then
+    echo "Error: init.json not found"
+    exit 1
+fi
+
+UNSEAL_KEY1=$(jq -r '.unseal_keys_b64[0]' /vault/data/init.json)
+echo "Key1: $UNSEAL_KEY1"
+
+# research key to Unseal vault
+UNSEAL_KEY1=$(jq -r '.unseal_keys_b64[0]' /vault/data/init.json)
+vault operator unseal ${UNSEAL_KEY1}
+UNSEAL_KEY2=$(jq -r '.unseal_keys_b64[1]' /vault/data/init.json)
+vault operator unseal ${UNSEAL_KEY2}
+UNSEAL_KEY3=$(jq -r '.unseal_keys_b64[2]' /vault/data/init.json)
+vault operator unseal ${UNSEAL_KEY3}
+
+ROOT_TOKEN=$(jq -r '.root_token' /vault/data/init.json)
+vault login ${ROOT_TOKEN}
+
+# Take credential for each service
+vault secrets enable -path=secret kv-v2 || true
+# Stock the secrets
+vault kv put secret/auth/jwt secret="$JWT_SECRET"
+vault kv put secret/database/postgres user="$POSTGRES_USER" password="$POSTGRES_PASSWORD"
+vault kv put secret/grafana secret="$GF_SERVER_ROOT_URL"
+
+# Policy creation from hcl file
+vault policy write user-service /policies/user-service.hcl
+vault policy write game-service /policies/game-service.hcl 
+vault policy write grafana /policies/grafana.hcl 
+vault policy write api-gateway /policies/api-gateway.hcl 
+
+vault auth enable approle
+
+#Create a roleId (fixe)
+vault write auth/approle/role/user-service \
+	token_policies="user-service" \
+	token_ttl=1h \
+	token_max_ttl=4h 
+vault write auth/approle/role/game-service \
+	token_policies="game-service" \
+	token_ttl=1h \
+	token_max_ttl=4h 
+vault write auth/approle/role/grafana \
+	token_policies="grafana" \
+	token_ttl=1h \
+	token_max_ttl=4h 
+vault write auth/approle/role/api-gateway \
+	token_policies="api-gateway" \
+	token_ttl=1h \
+	token_max_ttl=4h 
+
+#Get SecretId (can be regenerated)
+vault write -f auth/approle/role/user-service/secret-id
+vault write -f auth/approle/role/game-service/secret-id
+vault write -f auth/approle/role/grafana/secret-id
+vault write -f auth/approle/role/api-gateway/secret-id
+
+echo "Vault is ready"
+
+wait

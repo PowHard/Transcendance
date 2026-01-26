@@ -35,4 +35,23 @@ update:	Modified a secret
 delete:	Remove secret
 list:	List all secret of one path
 
+Fonctionnements:
+Service                          Vault
+   │                               │
+   │ ── RoleID + SecretID ───────► │  "Voici mes credentials"
+   │                               │
+   │ ◄─── Token ────────────────── │  "OK, voici ton accès"
+   │                               │
+   │ ── Token + requête ─────────► │  "Je veux le secret JWT"
+   │                               │
+   │ ◄─── Secret ────────────────  │  "Voici le secret"
+
+
+Intégration vault au services:
+	1. Passer les credentials aux services
+	2. Récupérer les RoleID/SecretID dans le script init
+	3. Code dans les services (Node.js)
+	4. Docker Compose avec volume partagé
+
+
 
