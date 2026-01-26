@@ -41,11 +41,16 @@ export class Renderer3D {
     private leftPaddleX: number;
     private rightPaddleX: number;
     private paddlesConstZ: number;
+    private halfHeight: number;
+    private halfWidth: number;
 
     constructor(container: HTMLCanvasElement) {
+        //base init
         this.leftPaddleX = 0;
         this.rightPaddleX = 0;
         this.paddlesConstZ = 0;
+        this.halfHeight = 0;
+        this.halfWidth = 0;
 
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
@@ -175,12 +180,15 @@ export class Renderer3D {
             this.renderer.setSize(width, height);
             this.camera.aspect = width / height;
             this.camera.updateProjectionMatrix();
+            //init half dimensions
+            this.halfWidth = width / 2;
+            this.halfHeight = height / 2;
         }
 
         // Recreate table every frame (could optimize by only updating on resize)
         if (this.tableMesh.children.length === 0) {
             const table = this.getTable(width, height);
-            this.tableMesh.add(...table.children);
+            this.tableMesh.add(table);
         }
 
         //get paddle meshs and const x and z once
@@ -188,15 +196,17 @@ export class Renderer3D {
             this.leftPaddleCache = this.getPaddleMesh(state.leftPaddle);
             this.leftPaddleCache.position.y = 5;
             this.leftPaddleMesh.add(this.leftPaddleCache);
-            this.leftPaddleX = state.leftPaddle.x - width / 2;
-            this.paddlesConstZ = height / 2 - state.leftPaddle.height / 2;
+            //init const lef x and both z
+            this.leftPaddleX = state.leftPaddle.x - this.halfWidth;
+            this.paddlesConstZ = this.halfHeight - state.leftPaddle.height / 2;
         }
 
         if (!this.rightPaddleCache) {
-            this.rightPaddleCache = this.getPaddleMesh(state.rightPaddle);
+            this.rightPaddleCache = new THREE.Mesh(this.leftPaddleCache.geometry, this.leftPaddleCache.material);
             this.rightPaddleCache.position.y = 5;
             this.rightPaddleMesh.add(this.rightPaddleCache);
-            this.rightPaddleX = state.rightPaddle.x - width / 2 + 10;
+            //init const right x
+            this.rightPaddleX = state.rightPaddle.x - this.halfWidth + 10;
         }
 
         // Update positions
@@ -204,7 +214,7 @@ export class Renderer3D {
         this.rightPaddleMesh.position.set(this.rightPaddleX, 0, state.rightPaddle.y - this.paddlesConstZ);
 
         // Update ball position
-        this.ballMesh.position.set(state.ball.x - width / 2, 5, state.ball.y - height / 2);
+        this.ballMesh.position.set(state.ball.x - this.halfWidth, 5, state.ball.y - this.halfHeight);
 
         // Render the scene
         this.renderer.render(this.scene, this.camera);
