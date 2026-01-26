@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 curriculum by estepere, kgiannou, locagnio, ryada, and tboulogn.*
 
-# ft_transcendence — Version 20.0
+# ft_transcendence
 
 ## 📋 Table of Contents
 - [Description](#description)
@@ -261,7 +261,6 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
 AI tools were used for:
 - Generating boilerplate code for frontend and backend
 - Clarifying architecture decisions and workflow
-- Debugging errors and configuration issues
 - Improving documentation clarity
 
 All AI-generated content was **reviewed, adapted, and integrated manually**.
