@@ -35,7 +35,23 @@ export class Renderer3D {
     ballMesh: THREE.Mesh;
     tableMesh: THREE.Group;
 
+    private tableCache?: THREE.Group;
+    private leftPaddleCache?: THREE.Mesh;
+    private rightPaddleCache?: THREE.Mesh;
+    private leftPaddleX: number;
+    private rightPaddleX: number;
+    private paddlesConstZ: number;
+    private halfHeight: number;
+    private halfWidth: number;
+
     constructor(container: HTMLCanvasElement) {
+        //base init
+        this.leftPaddleX = 0;
+        this.rightPaddleX = 0;
+        this.paddlesConstZ = 0;
+        this.halfHeight = 0;
+        this.halfWidth = 0;
+
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
 
@@ -124,15 +140,15 @@ export class Renderer3D {
         return group;
     }
 
-    // Updates a paddle's mesh
-    updatePaddleMesh(group: THREE.Group, paddle: { width: number; height: number }) {
-        group.clear(); // remove previous mesh
+    private getTable(width: number, height: number): THREE.Group {
+        if (!this.tableCache)
+            this.tableCache = this.createTable(width, height);
+        return this.tableCache;
+    }
 
-        const depth = 5; // fixed paddle thickness
-
-        // Create paddle mesh
-        const gray = new THREE.Mesh(
-            new THREE.BoxGeometry(paddle.width, depth, paddle.height * 1.2),
+    private getPaddleMesh(paddle: { width: number; height: number }): THREE.Mesh {
+        return new THREE.Mesh(
+            new THREE.BoxGeometry(paddle.width, 5, paddle.height * 1.2),
             new THREE.MeshStandardMaterial({
                 color: PADDLE_MAIN,
                 emissive: PADDLE_EMISSIVE,
@@ -141,8 +157,6 @@ export class Renderer3D {
                 roughness: 0.3
             })
         );
-        gray.position.y = depth; // lift above the table
-        group.add(gray);
     }
 
     // Create ball mesh
@@ -166,23 +180,41 @@ export class Renderer3D {
             this.renderer.setSize(width, height);
             this.camera.aspect = width / height;
             this.camera.updateProjectionMatrix();
+            //init half dimensions
+            this.halfWidth = width / 2;
+            this.halfHeight = height / 2;
         }
 
         // Recreate table every frame (could optimize by only updating on resize)
-        this.tableMesh.clear();
-        const newTable = this.createTable(width, height);
-        this.tableMesh.add(...newTable.children);
+        if (this.tableMesh.children.length === 0) {
+            const table = this.getTable(width, height);
+            this.tableMesh.add(table);
+        }
 
-        // Update paddle meshes and positions
-        this.updatePaddleMesh(this.leftPaddleMesh, state.leftPaddle);
-        this.updatePaddleMesh(this.rightPaddleMesh, state.rightPaddle);
-        this.leftPaddleMesh.position.set(state.leftPaddle.x - width / 2,
-            0, state.leftPaddle.y - height / 2 + state.leftPaddle.height / 2);
-        this.rightPaddleMesh.position.set(state.rightPaddle.x - width / 2 + 10,
-            0, state.rightPaddle.y - height / 2 + state.rightPaddle.height / 2);
+        //get paddle meshs and const x and z once
+        if (!this.leftPaddleCache) {
+            this.leftPaddleCache = this.getPaddleMesh(state.leftPaddle);
+            this.leftPaddleCache.position.y = 5;
+            this.leftPaddleMesh.add(this.leftPaddleCache);
+            //init const lef x and both z
+            this.leftPaddleX = state.leftPaddle.x - this.halfWidth;
+            this.paddlesConstZ = this.halfHeight - state.leftPaddle.height / 2;
+        }
+
+        if (!this.rightPaddleCache) {
+            this.rightPaddleCache = new THREE.Mesh(this.leftPaddleCache.geometry, this.leftPaddleCache.material);
+            this.rightPaddleCache.position.y = 5;
+            this.rightPaddleMesh.add(this.rightPaddleCache);
+            //init const right x
+            this.rightPaddleX = state.rightPaddle.x - this.halfWidth + 10;
+        }
+
+        // Update positions
+        this.leftPaddleMesh.position.set(this.leftPaddleX, 0, state.leftPaddle.y - this.paddlesConstZ);
+        this.rightPaddleMesh.position.set(this.rightPaddleX, 0, state.rightPaddle.y - this.paddlesConstZ);
 
         // Update ball position
-        this.ballMesh.position.set(state.ball.x - width / 2, 5, state.ball.y - height / 2);
+        this.ballMesh.position.set(state.ball.x - this.halfWidth, 5, state.ball.y - this.halfHeight);
 
         // Render the scene
         this.renderer.render(this.scene, this.camera);
