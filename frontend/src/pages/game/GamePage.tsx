@@ -3,8 +3,6 @@ import { useState, useEffect } from "react";
 import LocalGame from "./LocalGame";
 import LocalGame3D from "./LocalGame3D";
 import "../../css/game/gameButton.css";
-import Pong2D from "../../assets/avatars/2DPong.png";
-import Pong3D from "../../assets/avatars/3DPong.png";
 
 type GameMode = "VsAI" | "VsGuest";
 type Dimension = "2D" | "3D";

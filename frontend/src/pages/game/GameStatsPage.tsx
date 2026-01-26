@@ -85,7 +85,7 @@ export default function GameStatsPage() {
         : matches.slice(0, 1);
 
     return (
-        <div className="game-page">
+        <div className="game-page game-page--stats">
             <div className="game-stats-panel">
                 <h2>{username}’s Pong Stats</h2>
 

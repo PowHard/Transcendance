@@ -3,6 +3,8 @@ import { useState } from "react";
 import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 import "../../css/game/gameMenu.css";
+import Pong2D from "../../assets/avatars/2DPong.png";
+import Pong3D from "../../assets/avatars/3DPong.png";
 
 type Dimension = "2D" | "3D";
 
@@ -102,27 +104,34 @@ export default function GameMenuPage() {
                                     <span className="step-number">2</span> Select Game Dimension
                                 </h2>
 
+                                {/* PREVIEW IMAGE */}
+                                {dimension && (
+                                    <div className="dimension-preview">
+                                        <img
+                                            src={dimension === "2D" ? Pong2D : Pong3D}
+                                            alt={`${dimension} Pong Preview`}
+                                        />
+                                    </div>
+                                )}
+
+                                {/* DIMENSION CARDS */}
                                 <div className="dimension-cards">
-                                    {/* 2D */}
                                     <div
                                         className={`dimension-card ${
                                             dimension === "2D" ? "selected" : ""
                                         }`}
                                         onClick={() => setDimension("2D")}
                                     >
-                                        <div className="dimension-icon">🟦</div>
                                         <h3>2D Mode</h3>
                                         <p>Classic Pong gameplay</p>
                                     </div>
 
-                                    {/* 3D */}
                                     <div
                                         className={`dimension-card ${
                                             dimension === "3D" ? "selected" : ""
                                         }`}
                                         onClick={() => setDimension("3D")}
                                     >
-                                        <div className="dimension-icon">🧊</div>
                                         <h3>3D Mode</h3>
                                         <p>Depth & perspective gameplay</p>
                                     </div>
@@ -134,7 +143,7 @@ export default function GameMenuPage() {
                                         display: "flex",
                                         justifyContent: "center",
                                         gap: "1rem",
-                                        marginTop: "2rem",
+                                        marginTop: "1.5rem",
                                     }}
                                 >
                                     <button

@@ -1,7 +1,6 @@
 .game-page {
-  height: 100vh;              /* fixed viewport height */
+  min-height: 100dvh; /* dynamic viewport height (mobile-safe) */
   width: 100%;
-  overflow: hidden;           /* 🚫 no scrolling */
 
   display: flex;
   justify-content: center;
@@ -17,17 +16,21 @@
 
 .game-content {
   flex: 1;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 64px; /* was 100px */
+}
 
-  padding-top: 100px;
+@media (max-width: 600px) {
+  .game-content {
+    padding-top: 24px;
+  }
 }
 
 .game-box {
   width: 100%;
-  max-width: 880px;
+  max-width: min(1100px, 92vw);
   padding: 48px 32px 56px;
 
   background: linear-gradient(
@@ -152,3 +155,32 @@
     margin-bottom: 16px;
 }
 
+@media (max-width: 600px) {
+  .game-content {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-page {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .dimension-preview img {
+    max-width: 260px; /* smaller preview */
+  }
+
+  .dimension-cards {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-box {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+}
