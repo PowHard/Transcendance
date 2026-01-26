@@ -1,0 +1,756 @@
+=== frontend/src/pages/game/GameMenuPage.tsx ===
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import "../../css/game/gameButton.css";
+import "../../css/game/gamePage.css";
+import "../../css/game/gameMenu.css";
+
+export default function GameMenuPage() {
+    const navigate = useNavigate();
+
+    const [hoveredMode, setHoveredMode] = useState<"VsAI" | "VsGuest" | null>(null);
+
+    const startGame = (mode: "VsAI" | "VsGuest") => {
+        navigate("/game/play", { state: { mode } });
+    };
+
+    const goToProfile = () => {
+        navigate("/profile");
+    };
+
+
+    return (
+        <div className="game-page">
+            <div className="game-box">
+                <h1 className="game-title">PONG MENU</h1>
+
+                <div className="game-content">
+                    <div className="game-mode-menu">
+                        <h2 className="menu-subtitle">Select Game Mode</h2>
+
+                        <div className="mode-cards">
+                            {/* VS AI */}
+                            <div
+                                className="mode-card"
+                                onMouseEnter={() => setHoveredMode("VsAI")}
+                                onMouseLeave={() => setHoveredMode(null)}
+                                onFocus={() => setHoveredMode("VsAI")}
+                                onBlur={() => setHoveredMode(null)}
+                                tabIndex={0}
+                                onClick={() => startGame("VsAI")}
+                                >
+                                <div className="mode-icon">🤖</div>
+                                    <h3>1 Player</h3>
+                                <p>VS AI</p>
+                            </div>
+
+                            {/* VS Guest */}
+                            <div
+                                className="mode-card"
+                                onMouseEnter={() => setHoveredMode("VsGuest")}
+                                onMouseLeave={() => setHoveredMode(null)}
+                                onFocus={() => setHoveredMode("VsGuest")}
+                                onBlur={() => setHoveredMode(null)}
+                                tabIndex={0}
+                                onClick={() => startGame("VsGuest")}
+                                >
+                                <div className="mode-icon">👥</div>
+                                    <h3>2 Players</h3>
+                                <p>VS Guest</p>
+                            </div>
+                        </div>
+
+                    {/* Hover description */}
+                    <div className="mode-description">
+                        {hoveredMode === "VsAI" && (
+                            <>
+                                <h4>AI Mode</h4>
+                                <p>
+                                    Play against an AI opponent.  
+                                    Ideal for practice and solo matches.
+                                </p>
+                            </>
+                        )}
+
+                        {hoveredMode === "VsGuest" && (
+                            <>
+                                <h4>Local Multiplayer</h4>
+                                <p>
+                                    Play with a friend on the same keyboard.  
+                                    No account required for the second player.
+                                </p>
+                            </>
+                        )}
+                    </div>
+
+                    <button className="game-btn secondary" onClick={goToProfile}>
+                        ← Back to Profile
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
+}
+=== frontend/src/pages/game/GamePage.tsx ===
+import { useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import LocalGame from "./LocalGame";
+import GameStatsPanel from "./GameStatsPanel";
+import "../../css/game/gameButton.css";
+import "../../css/game/gamePage.css";
+
+type GameMode = "VsAI" | "VsGuest";
+
+export default function GamePage() {
+    const [username, setUsername] = useState("Player 1");
+
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const [rulesChecked, setRulesChecked] = useState(false);
+    const [rulesAccepted, setRulesAccepted] = useState(false);
+
+    const [showStats, setShowStats] = useState(false);
+
+    const mode = (location.state as { mode?: GameMode })?.mode;
+
+    if (!mode) {
+        navigate("/game/menu");
+        return null;
+    }
+
+    const handleBackToMenu = () => {
+        const confirmLeave = window.confirm(
+            "Are you sure you want to go back to the game menu?\n\nIf you didn't finish the match, your score will NOT be saved."
+        );
+        if (confirmLeave) {
+            navigate("/game/menu");
+        }
+    };
+
+    useEffect(() => {
+        const fetchMe = async () => {
+            const token = localStorage.getItem("token");
+            if (!token)
+                return;
+
+            try {
+                const res = await fetch("/api/auth/me", {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+
+                if (!res.ok)
+                    return;
+
+                const data = await res.json();
+                if (data.username) {
+                    setUsername(data.username);
+                }
+            } catch (err) {
+                console.error("Failed to fetch user", err);
+            }
+        };
+
+        fetchMe();
+    }, []);
+
+
+
+    return (
+        <div className="game-page">
+            <div>
+                <h1 className="game-title">PONG MATCH</h1>
+
+                {/* PLAYER INFO */}
+                <div className="players-bar">
+                    <div className="player left">
+                        <span className="player-name">{username}</span>
+                        <span className="player-keys">W / S</span>
+                    </div>
+
+                    <div className="player right">
+                        <span className="player-name">
+                            {mode === "VsAI" ? "AI" : "Guest"}
+                        </span>
+                        <span className="player-keys">
+                            {mode === "VsAI" ? "Auto" : "↑ / ↓"}
+                        </span>
+                    </div>
+                </div>
+
+                {/* RULES OVERLAY */}
+                {!rulesAccepted && (
+                    <div className="rules-overlay">
+                        <div className="rules-card">
+                            <h2>Game Rules</h2>
+
+                            <ul className="rules-list">
+                                <li>First player to reach 5 points wins.</li>
+                                <li>Use your assigned keys to move your paddle.</li>
+                                <li>If you leave the match before the match finishes, the score will NOT be saved.</li>
+                            </ul>
+
+                            <label className="rules-checkbox">
+                                <input
+                                    type="checkbox"
+                                    checked={rulesChecked}
+                                    onChange={(e) =>
+                                        setRulesChecked(e.target.checked)
+                                    }
+                                />
+                                I have read and understood the rules
+                            </label>
+
+                            <button
+                                className="game-btn"
+                                disabled={!rulesChecked}
+                                onClick={() => setRulesAccepted(true)}
+                            >
+                                START MATCH
+                            </button>
+                        </div>
+                    </div>
+                )}
+
+                {/* GAME */}
+                {rulesAccepted && (
+                    <LocalGame
+                        mode={mode}
+                        username={username}
+                    />
+                )}
+
+                {/* FOOTER */}
+                <div className="game-footer">
+                    <button
+                        className="game-btn"
+                        onClick={handleBackToMenu}
+                    >
+                        BACK TO GAME MENU
+                    </button>
+                    <button
+                        className="game-btn secondary"
+                        onClick={() => setShowStats(v => !v)}
+                    >
+                        {showStats ? "HIDE GAME STATS" : "SEE GAME STATS"}
+                    </button>
+                </div>
+                {/* STATS PANEL */}
+                {showStats && (
+                    <div className="stats-wrapper">
+                        <GameStatsPanel username={username} />
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
+=== frontend/src/pages/game/GameStatsPanel.tsx ===
+import { useEffect, useState } from "react";
+import "../../css/game/game.css";
+import "../../css/game/gameButton.css";
+import "../../css/game/gameStats.css";
+import { fetchGameStats, fetchGameMatches } from "./api";
+
+type Props = {
+    username: string;
+};
+
+//stat types setting -> frontend can predicts the data type
+type GameStats = {
+    games: number;
+    wins: number;
+    losses: number;
+    winRate: number;
+};
+
+type GameMatch = {
+    id: number;
+    player2Name: string;
+    player1Score: number;
+    player2Score: number;
+    winner: "PLAYER1" | "PLAYER2";
+    createdAt: string;
+};
+
+function computeProgress(wins: number, losses: number) {
+    const xp = wins * 20 + losses * 5;
+    const level = Math.floor(xp / 100) + 1;
+    const xpInLevel = xp % 100;
+
+    return { xp, level, xpInLevel };
+}
+
+export default function GameStatsPanel({ username }: Props) {
+    const [stats, setStats] = useState<GameStats | null>(null);
+    const [matches, setMatches] = useState<GameMatch[]>([]);
+    const [showAllMatches, setShowAllMatches] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        Promise.all([fetchGameStats(), fetchGameMatches()])
+            .then(([statsData, matchesData]) => {
+                setStats(statsData);
+                setMatches(matchesData);
+            })
+            .finally(() => setLoading(false));
+    }, []);
+
+    if (loading)
+        return <p className="stats-loading">Loading stats...</p>;
+
+    if (!stats)
+        return <p className="stats-empty">No stats available.</p>;
+
+    const { xp, level, xpInLevel } = computeProgress(
+        stats.wins, stats.losses
+    );
+
+    const displayedMatches = showAllMatches
+        ? matches
+        : matches.slice(0, 1);
+
+    return (
+        <div className="game-stats-panel">
+            <h2>Your Pong Stats</h2>
+
+            {/* STATS CARDS */}
+            <div className="stats-cards">
+                <div>
+                    Games
+                    <strong>{stats.games}</strong>
+                </div>
+                <div>
+                    Wins
+                    <strong>{stats.wins}</strong>
+                </div>
+                <div>
+                    Losses
+                    <strong>{stats.losses}</strong>
+                </div>
+                <div>
+                    Win rate
+                    <strong>{stats.winRate}%</strong>
+                </div>
+            </div>
+
+            {/* PROGRESSION */}
+            <div className="stats-progression">
+                <div className="level-row">
+                    <span>Level</span>
+                    <strong>{level}</strong>
+                </div>
+
+                <div className="xp-bar">
+                    <progress value={xpInLevel} max={100} />
+                    <span>{xpInLevel} / 100 XP</span>
+                </div>
+            </div>
+
+            {/* MATCH HISTORY */}
+            <h3>Match History</h3>
+
+            <ul className="match-history">
+                {displayedMatches.map(match => {
+                    const isWin = match.winner === "PLAYER1";
+
+                    return (
+                    <li
+                        key={match.id}
+                        className={`match-row ${isWin ? "win" : "loss"}`}
+                    >
+                        <div className="match-header">
+                            <span className="match-date">
+                                {new Date(match.createdAt).toLocaleDateString(undefined, {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                })}
+                            </span>
+                        </div>
+
+                        <div className="match-body">
+                            <span className="match-opponent">
+                                {username} vs {match.player2Name}
+                            </span>
+
+                            <span className="match-score">
+                                <span className="you-score">{match.player1Score}</span>
+                                <span className="score-sep">:</span>
+                                <span className="opponent-score">{match.player2Score}</span>
+                            </span>
+
+                            <span className="match-result">
+                                {isWin ? "WIN" : "LOSS"}
+                            </span>
+                        </div>
+                    </li>
+                    );
+                })}
+            </ul>
+
+            <p>Matches count: {matches.length}</p>
+            {matches.length > 1 && (
+            <button
+                className="game-btn secondary"
+                onClick={() => setShowAllMatches(v => !v)}
+            >
+                {showAllMatches ? "Hide full history" : "View all match history"}
+            </button>
+            )}
+        </div>
+    );
+}
+
+=== frontend/src/pages/game/InputController.ts ===
+import type { PlayerInput } from "./toBack/types";
+
+//generic type for the input for each player
+export type ControlScheme = {
+    up: string;
+    down: string;
+};
+
+//listen to the player input and translate it for the gaming part
+export class InputController {
+    private input: PlayerInput = {up: false, down: false};
+    private scheme: ControlScheme;
+
+    //stores which key controles the player
+    constructor(scheme: ControlScheme) {
+        this.scheme = scheme;
+        window.addEventListener("keydown", this.onKeyDown);
+        window.addEventListener("keyup", this.onKeyUP);
+    }
+
+    //when key is pressed
+    private onKeyDown = (e: KeyboardEvent) => {
+        if (e.key == this.scheme.up) {
+            this.input.up = true;
+        }
+        if (e.key == this.scheme.down) {
+            this.input.down = true;
+        }
+    }
+
+    //when key is released
+    private onKeyUP = (e: KeyboardEvent) => {
+        if (e.key == this.scheme.up) {
+            this.input.up = false;
+        }
+        if (e.key == this.scheme.down) {
+            this.input.down = false;
+        }
+    }
+
+    //returns the snapshot of the current input -> enagine use it for one frame
+    consumeInput(): PlayerInput {
+        return { ...this.input };
+    }
+
+    //release the keys in use
+    destroy() {
+        window.removeEventListener("keydown", this.onKeyDown);
+        window.removeEventListener("keyup", this.onKeyUP);
+    }
+}
+=== frontend/src/pages/game/LocalGame.tsx ===
+import { useEffect, useRef, useState } from "react";
+import "../../css/game/game.css";
+import "../../css/game/gameButton.css";
+import { InputController } from "./InputController";
+import { Renderer } from "./Renderer";
+import { getSocket } from "./socket";
+import type { GameState } from "./types";
+
+type GameMode = "VsAI" | "VsGuest";
+
+type Props = {
+    mode: GameMode;
+    username: string;
+};
+
+export default function LocalGame({ mode, username }: Props) {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const rendererRef = useRef<Renderer | null>(null);
+
+    // we keep state ONLY for rendering/UI
+    const stateRef = useRef<GameState | null>(null);
+
+    const [, forceRender] = useState(0);
+
+    // setup socket + renderer
+    useEffect(() => {
+        const socket = getSocket();
+        const canvas = canvasRef.current!;
+        const renderer = new Renderer(canvas);
+        rendererRef.current = renderer;
+
+        const leftInput = new InputController({ up: "w", down: "s" });
+        const rightInput =
+            mode === "VsGuest"
+                ? new InputController({ up: "ArrowUp", down: "ArrowDown" })
+                : null;
+
+        // join game room
+        socket.emit("join_game", mode);
+
+        // receive authoritative game state
+        socket.on("game_state", (state: GameState) => {
+            stateRef.current = state;
+
+            // resize canvas once
+            canvas.width = state.table.width;
+            canvas.height = state.table.height;
+
+            renderer.render(state);
+            forceRender(v => v + 1);
+        });
+
+        // send inputs at animation frame rate
+        let animationId: number;
+        const inputLoop = () => {
+            socket.emit("player_input", {
+                player: "left",
+                input: leftInput.consumeInput(),
+            });
+
+            if (mode === "VsGuest" && rightInput) {
+                socket.emit("player_input", {
+                    player: "right",
+                    input: rightInput.consumeInput(),
+                });
+            }
+
+            animationId = requestAnimationFrame(inputLoop);
+        };
+
+        animationId = requestAnimationFrame(inputLoop);
+
+        return () => {
+            cancelAnimationFrame(animationId);
+            socket.emit("leave_game");
+            socket.off("game_state");
+            leftInput.destroy();
+            rightInput?.destroy();
+        };
+    }, [mode]);
+
+    const state = stateRef.current;
+
+    // rematch = tell server to reset
+    const handleRematch = () => {
+        const socket = getSocket();
+        socket.emit("reset_game");
+        socket.emit("start_game");
+    };
+return (
+    <div className="game-wrapper">
+        {/* LEFT SCORE */}
+        <div className="side-score left">
+            {state?.scoreLeft ?? 0}
+        </div>
+
+        {/* GAME */}
+        <div className="game-container">
+            {state?.phase === "IDLE" && (
+                <div className="start-btn-wrapper">
+                    <button
+                        className="game-btn"
+                        onClick={() => getSocket().emit("start_game")}
+                    >
+                        Start
+                    </button>
+                </div>
+            )}
+
+            <canvas ref={canvasRef} />
+
+            {state?.phase === "COUNTDOWN" && (
+                <div className="countdown">
+                    {Math.ceil(state.countdown)}
+                </div>
+            )}
+
+            {/* WINNER OVERLAY */}
+            {state?.phase === "FINISHED" && (
+                <div className="winner-overlay">
+                    <div className="winner-card">
+                        <h2>
+                            {state.winner === "left"
+                                ? `${username} Wins!`
+                                : mode === "VsAI"
+                                    ? "AI Wins!"
+                                    : "Guest Wins!"}
+                        </h2>
+
+                        <p className="final-score">
+                            Final Score: {state.scoreLeft} – {state.scoreRight}
+                        </p>
+
+                        <div className="winner-actions">
+                            <button
+                                className="game-btn"
+                                onClick={handleRematch}
+                            >
+                                REMATCH
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+
+        {/* RIGHT SCORE */}
+        <div className="side-score right">
+            {state?.scoreRight ?? 0}
+        </div>
+    </div>
+    );
+}
+
+=== frontend/src/pages/game/Renderer.ts ===
+import type { GameState } from "./toBack/types";
+
+export class Renderer {
+    ctx: CanvasRenderingContext2D;
+
+    constructor(canvas: HTMLCanvasElement) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx)
+            throw new Error("Canvas not suppoerted");
+        this.ctx = ctx;
+    }
+
+    private drawRect(rect: any) {
+        this.ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+    }
+
+    private drawTable(state: GameState) {
+        const { width, height } = state.table;
+        //Border
+        this.ctx.strokeRect(0, 0, width, height);
+
+        //Center dashed line
+        this.ctx.beginPath();
+        this.ctx.setLineDash([10, 10]);
+        this.ctx.moveTo(width / 2, 0);
+        this.ctx.lineTo(width / 2, height);
+        this.ctx.stroke();
+        this.ctx.setLineDash([]);
+    }
+
+    private drawBall(state: GameState) {
+        this.ctx.beginPath();
+        this.ctx.arc(
+            state.ball.x,
+            state.ball.y,
+            state.ball.radius,
+            0,
+            Math.PI * 2
+        );
+        this.ctx.fill();
+    }
+
+    render(state: GameState) {
+        const { width, height } = state.table;
+
+        this.ctx.clearRect(0, 0, width, height);
+
+        //table
+        this.drawTable(state);
+
+        //paddles
+        this.drawRect(state.leftPaddle);
+        this.drawRect(state.rightPaddle);
+
+        //ball
+        this.drawBall(state);
+    }
+}
+=== frontend/src/pages/game/api.ts ===
+type GameResultPlayload = {
+    player2Name: string;
+    player1Score: number;
+    player2Score: number;
+};
+
+//send the request(game result) to api
+export async function postGameResult(payload: GameResultPlayload) {
+    const token = localStorage.getItem("token");
+    const res = await fetch("/api/game/result", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+        const messsage = data?.messsage || `HTTP ${res.status}`;
+        throw new Error(messsage);
+    }
+    return data;
+}
+
+//get the game stats
+export async function fetchGameStats() {
+    const token = localStorage.getItem("token");
+    const res = await fetch("/api/game/stats", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!res.ok)
+        throw new Error("Failed to load stats");
+    return res.json();
+}
+
+//get the game match details
+export async function fetchGameMatches() {
+    const token = localStorage.getItem("token");
+    const res = await fetch("/api/game/matches", {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!res.ok)
+        throw new Error("Failed to load matches");
+    return res.json();
+}
+=== frontend/src/pages/game/socket.ts ===
+// import { io } from "socket.io-client";
+
+// const token = localStorage.getItem("token");
+
+// export const socket = io("/", {
+//     auth: { token },
+// });
+
+// socket.ts
+import { io, Socket } from "socket.io-client";
+
+let socket: Socket | null = null;
+
+export function getSocket(): Socket {
+    if (!socket) {
+        const token = localStorage.getItem("token");
+        socket = io("/", {
+        auth: { token },
+        });
+    }
+    return socket;
+}
+
+export function resetSocket() {
+    if (socket) {
+        socket.disconnect();
+        socket = null;
+    }
+}
+

@@ -1,8 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../../css/profile/box.css";
 import "../../css/profile/box2.css";
 import game1 from "../../assets/avatars/pongGame.png";
+// import game2 from "../../assets/avatars/game2.png";
 
 const Box2: React.FC = () => {
   return (

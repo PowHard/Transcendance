@@ -1,0 +1,190 @@
+import * as THREE from "three"; 
+import type { GameState } from "./types";
+
+// =======================
+// 🎨 ARCADE SPACE PALETTE
+// =======================
+
+// Scene colors
+const BACKGROUND      = 0x050814; // deep night blue
+
+// Table colors
+const TABLE_BASE      = 0x0b1026; // dark blue
+const TABLE_CENTER    = 0x3b1c5a; // space purple
+const TABLE_LINES     = 0x7fdfff; // light cyan/purple
+
+// Paddles colors
+const PADDLE_MAIN     = 0x00e5ff; // neon cyan
+const PADDLE_EMISSIVE = 0x006677; // cyan glow
+
+// Ball colors
+const BALL_MAIN       = 0xfff27a; // light yellow
+
+// Lights
+const NEON_LIGHT      = 0x6f2cff; // neon purple
+const AMBIENT_LIGHT   = 0x1a1f3a; // very soft blue/purple
+
+export class Renderer3D {
+    scene: THREE.Scene;
+    camera: THREE.PerspectiveCamera;
+    renderer: THREE.WebGLRenderer;
+    
+    // 3D objects
+    leftPaddleMesh: THREE.Group;
+    rightPaddleMesh: THREE.Group;
+    ballMesh: THREE.Mesh;
+    tableMesh: THREE.Group;
+
+    constructor(container: HTMLCanvasElement) {
+        this.scene = new THREE.Scene();
+        this.scene.background = new THREE.Color(BACKGROUND);
+
+        // Camera setup
+        this.camera = new THREE.PerspectiveCamera(
+            75,
+            container.clientWidth / container.clientHeight, // temporary aspect ratio, updated on render
+            0.1,
+            1000
+        );
+        this.camera.position.set(0, 260, 0); // overhead view
+        this.camera.lookAt(0, 0, 0);
+
+        // Renderer setup
+        this.renderer = new THREE.WebGLRenderer({ canvas: container, antialias: true });
+
+        // Neon directional light
+        const light = new THREE.DirectionalLight(NEON_LIGHT, 1);
+        light.position.set(0, 50, 50);
+        this.scene.add(light);
+
+        // Ball highlight light (for extra glow)
+        const ballLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        ballLight.position.set(0, 80, 0);
+        ballLight.castShadow = true;
+        this.scene.add(ballLight);
+
+        // Ambient light for soft illumination
+        const ambient = new THREE.AmbientLight(AMBIENT_LIGHT, 0.5);
+        this.scene.add(ambient);
+
+        // Initialize table group (empty for now)
+        this.tableMesh = new THREE.Group();
+        this.scene.add(this.tableMesh);
+
+        // Initialize paddles as empty groups
+        this.leftPaddleMesh = new THREE.Group();
+        this.rightPaddleMesh = new THREE.Group();
+        this.scene.add(this.leftPaddleMesh);
+        this.scene.add(this.rightPaddleMesh);
+
+        // Create the ball mesh
+        this.ballMesh = this.createBall(10);
+        this.scene.add(this.ballMesh);
+    }
+
+    // Creates the table with a central rectangle and connecting lines
+    createTable(width: number, height: number) {
+        const group = new THREE.Group();
+
+        // Base plane
+        const geometry = new THREE.PlaneGeometry(width, height);
+        const material = new THREE.MeshStandardMaterial({ color: TABLE_BASE, side: THREE.DoubleSide });
+        const plane = new THREE.Mesh(geometry, material);
+        plane.rotation.x = -Math.PI / 2; // horizontal plane
+        group.add(plane);
+
+        // Smaller central rectangle to give 3D illusion
+        const centerWidth = width * 0.6;
+        const centerHeight = height * 0.6;
+        const centerGeo = new THREE.PlaneGeometry(centerWidth, centerHeight);
+        const centerMat = new THREE.MeshStandardMaterial({ color: TABLE_CENTER, side: THREE.DoubleSide });
+        const centerPlane = new THREE.Mesh(centerGeo, centerMat);
+        centerPlane.position.y = 0.1; // slightly above base
+        centerPlane.rotation.x = -Math.PI / 2;
+        group.add(centerPlane);
+
+        // Lines connecting outer rectangle to center rectangle
+        const lineMat = new THREE.LineBasicMaterial({ color: TABLE_LINES });
+        const points = [
+            new THREE.Vector3(-width/2, 0.11, -height/2),
+            new THREE.Vector3(-centerWidth/2, 0.11, -centerHeight/2),
+            new THREE.Vector3(width/2, 0.11, -height/2),
+            new THREE.Vector3(centerWidth/2, 0.11, -centerHeight/2),
+            new THREE.Vector3(-width/2, 0.11, height/2),
+            new THREE.Vector3(-centerWidth/2, 0.11, centerHeight/2),
+            new THREE.Vector3(width/2, 0.11, height/2),
+            new THREE.Vector3(centerWidth/2, 0.11, centerHeight/2),
+        ];
+
+        for (let i=0; i<points.length; i+=2){
+            const geom = new THREE.BufferGeometry().setFromPoints([points[i], points[i+1]]);
+            const line = new THREE.Line(geom, lineMat);
+            group.add(line);
+        }
+        return group;
+    }
+
+    // Updates a paddle's mesh
+    updatePaddleMesh(group: THREE.Group, paddle: { width: number; height: number }) {
+        group.clear(); // remove previous mesh
+
+        const depth = 5; // fixed paddle thickness
+
+        // Create paddle mesh
+        const gray = new THREE.Mesh(
+            new THREE.BoxGeometry(paddle.width, depth, paddle.height * 1.2),
+            new THREE.MeshStandardMaterial({
+                color: PADDLE_MAIN,
+                emissive: PADDLE_EMISSIVE,
+                emissiveIntensity: 0.6,
+                metalness: 0.5,
+                roughness: 0.3
+            })
+        );
+        gray.position.y = depth; // lift above the table
+        group.add(gray);
+    }
+
+    // Create ball mesh
+    createBall(radius: number) {
+        const geom = new THREE.SphereGeometry(radius, 32, 32);
+        const mat = new THREE.MeshStandardMaterial({
+            color: BALL_MAIN,
+            metalness: 0.2,
+            roughness: 0.4
+        });
+        const ball = new THREE.Mesh(geom, mat);
+        ball.castShadow = true; // ball casts shadow on table
+        return ball;
+    }
+
+    render(state: GameState) {
+        const { width, height } = state.table;
+        
+        // Update renderer size if canvas dimensions changed
+        if (this.renderer.domElement.width !== width || this.renderer.domElement.height !== height) {
+            this.renderer.setSize(width, height);
+            this.camera.aspect = width / height;
+            this.camera.updateProjectionMatrix();
+        }
+
+        // Recreate table every frame (could optimize by only updating on resize)
+        this.tableMesh.clear();
+        const newTable = this.createTable(width, height);
+        this.tableMesh.add(...newTable.children);
+
+        // Update paddle meshes and positions
+        this.updatePaddleMesh(this.leftPaddleMesh, state.leftPaddle);
+        this.updatePaddleMesh(this.rightPaddleMesh, state.rightPaddle);
+        this.leftPaddleMesh.position.set(state.leftPaddle.x - width / 2,
+            0, state.leftPaddle.y - height / 2 + state.leftPaddle.height / 2);
+        this.rightPaddleMesh.position.set(state.rightPaddle.x - width / 2 + 10,
+            0, state.rightPaddle.y - height / 2 + state.rightPaddle.height / 2);
+
+        // Update ball position
+        this.ballMesh.position.set(state.ball.x - width / 2, 5, state.ball.y - height / 2);
+
+        // Render the scene
+        this.renderer.render(this.scene, this.camera);
+    }
+}

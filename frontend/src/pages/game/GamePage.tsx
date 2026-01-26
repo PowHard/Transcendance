@@ -1,8 +1,11 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import LocalGame from "./LocalGame";
+import LocalGame3D from "./LocalGame3D";
+import GameStatsPanel from "./GameStatsPanel";
 import "../../css/game/gameButton.css";
-import "../../css/game/gamePage.css";
+import Pong2D from "../../assets/avatars/2DPong.png";
+import Pong3D from "../../assets/avatars/3DPong.png";
 
 type GameMode = "VsAI" | "VsGuest";
 
@@ -16,6 +19,8 @@ export default function GamePage() {
     const [rulesAccepted, setRulesAccepted] = useState(false);
 
     const mode = (location.state as { mode?: GameMode })?.mode;
+    const [gameView, setGameView] = useState<"2D" | "3D">("2D");
+    const [gameStarted, setGameStarted] = useState(false);
 
     if (!mode) {
         navigate("/game/menu");
@@ -111,20 +116,66 @@ export default function GamePage() {
                                 disabled={!rulesChecked}
                                 onClick={() => setRulesAccepted(true)}
                             >
-                                START MATCH
+                                CHOOSE YOUR DIMENSION
                             </button>
                         </div>
                     </div>
                 )}
 
                 {/* GAME */}
-                {rulesAccepted && (
+                {rulesAccepted && !gameStarted && (
+                    <div className="game-version-choice" style={{ marginTop: "2rem", textAlign: "center" }}>
+                        <h2>Choose a game version :</h2>
+
+                        {/* generated image visualizer */}
+                        <div style={{ margin: "1rem 0" }}>
+                            <img
+                                src={gameView === "3D" ? Pong3D : Pong2D} 
+                                alt={`Pong ${gameView}`} 
+                                style={{ width: "600px", height: "auto", borderRadius: "0.5rem", boxShadow: "0 0 10px rgba(0,0,0,0.5)" }}
+                            />
+                        </div>
+                        {/* 2D / 3D bouttons */}
+                        <div style={{ display: "inline-flex", gap: "1rem" }}>
+                            <button
+                                className={`game-btn ${gameView === "2D" ? "active" : ""}`}
+                                onClick={() => setGameView("2D")}
+                            >
+                                2D
+                            </button>
+
+                            <button
+                                className={`game-btn ${gameView === "3D" ? "active" : ""}`}
+                                onClick={() => setGameView("3D")}
+                            >
+                                3D
+                            </button>
+                        </div>
+
+                        {/* START MATCH */}
+                        <div style={{ marginTop: "2rem" }}>
+                            <button
+                                className="game-btn primary"
+                                onClick={() => setGameStarted(true)}
+                            >
+                                START MATCH
+                            </button>
+                        </div>
+                    </div>
+                )}
+                {rulesAccepted && gameStarted && gameView === "2D" && (
                     <LocalGame
                         mode={mode}
                         username={username}
                     />
                 )}
 
+                {rulesAccepted && gameStarted && gameView === "3D" && (
+                    <LocalGame3D
+                        mode={mode}
+                        username={username}
+                    />
+                )}
                 {/* FOOTER */}
                 <div className="game-footer">
                     <button
