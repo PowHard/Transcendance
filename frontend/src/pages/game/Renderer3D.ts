@@ -134,15 +134,9 @@ export class Renderer3D {
         return this.tableCache;
     }
 
-    // Updates a paddle's mesh
-    updatePaddleMesh(group: THREE.Group, paddle: { width: number; height: number }) {
-        group.clear(); // remove previous mesh
-
-        const depth = 5; // fixed paddle thickness
-
-        // Create paddle mesh
-        const gray = new THREE.Mesh(
-            new THREE.BoxGeometry(paddle.width, depth, paddle.height * 1.2),
+    private getPaddleMesh(paddle: { width: number; height: number }): THREE.Mesh {
+        return new THREE.Mesh(
+            new THREE.BoxGeometry(paddle.width, 5, paddle.height * 1.2),
             new THREE.MeshStandardMaterial({
                 color: PADDLE_MAIN,
                 emissive: PADDLE_EMISSIVE,
@@ -151,8 +145,6 @@ export class Renderer3D {
                 roughness: 0.3
             })
         );
-        gray.position.y = depth; // lift above the table
-        group.add(gray);
     }
 
     // Create ball mesh
@@ -184,9 +176,20 @@ export class Renderer3D {
             this.tableMesh.add(...table.children);
         }
 
-        // Update paddle meshes and positions
-        this.updatePaddleMesh(this.leftPaddleMesh, state.leftPaddle);
-        this.updatePaddleMesh(this.rightPaddleMesh, state.rightPaddle);
+        //get paddle meshs
+        if (!this.leftPaddleCache) {
+            this.leftPaddleCache = this.getPaddleMesh(state.leftPaddle);
+            this.leftPaddleCache.position.y = 5;
+            this.leftPaddleMesh.add(this.leftPaddleCache);
+        }
+
+        if (!this.rightPaddleCache) {
+            this.rightPaddleCache = this.getPaddleMesh(state.rightPaddle);
+            this.rightPaddleCache.position.y = 5;
+            this.rightPaddleMesh.add(this.rightPaddleCache);
+        }
+
+        // Update positions
         this.leftPaddleMesh.position.set(state.leftPaddle.x - width / 2,
             0, state.leftPaddle.y - height / 2 + state.leftPaddle.height / 2);
         this.rightPaddleMesh.position.set(state.rightPaddle.x - width / 2 + 10,
