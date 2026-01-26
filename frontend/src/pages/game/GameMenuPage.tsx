@@ -4,14 +4,24 @@ import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 import "../../css/game/gameMenu.css";
 
+type Dimension = "2D" | "3D";
 
 export default function GameMenuPage() {
     const navigate = useNavigate();
 
     const [hoveredMode, setHoveredMode] = useState<"VsAI" | "VsGuest" | null>(null);
+    const [selectedMode, setSelectedMode] = useState<"VsAI" | "VsGuest" | null>(null);
+
+    const [dimension, setDimension] = useState<Dimension | null>(null);
+
+    const [step, setStep] = useState<1 | 2>(1);
 
     const startGame = (mode: "VsAI" | "VsGuest") => {
-        navigate("/game/play", { state: { mode } });
+        if (!dimension)
+            return;
+        navigate("/game/play", {
+            state: { mode, dimension },
+        });
     };
 
     const goToProfile = () => {
@@ -29,73 +39,144 @@ export default function GameMenuPage() {
 
                 <div className="game-content">
                     <div className="game-mode-menu">
-                        <h2 className="menu-subtitle">Select Game Mode</h2>
 
-                        <div className="mode-cards">
-                            {/* VS AI */}
-                            <div
-                                className="mode-card"
-                                onMouseEnter={() => setHoveredMode("VsAI")}
-                                onMouseLeave={() => setHoveredMode(null)}
-                                onFocus={() => setHoveredMode("VsAI")}
-                                onBlur={() => setHoveredMode(null)}
-                                tabIndex={0}
-                                onClick={() => startGame("VsAI")}
-                                >
-                                <div className="mode-icon">🤖</div>
-                                    <h3>1 Player</h3>
-                                <p>VS AI</p>
-                            </div>
-
-                            {/* VS Guest */}
-                            <div
-                                className="mode-card"
-                                onMouseEnter={() => setHoveredMode("VsGuest")}
-                                onMouseLeave={() => setHoveredMode(null)}
-                                onFocus={() => setHoveredMode("VsGuest")}
-                                onBlur={() => setHoveredMode(null)}
-                                tabIndex={0}
-                                onClick={() => startGame("VsGuest")}
-                                >
-                                <div className="mode-icon">👥</div>
-                                    <h3>2 Players</h3>
-                                <p>VS Guest</p>
-                            </div>
-                        </div>
-
-                    {/* Hover description */}
-                    <div className="mode-description">
-                        {hoveredMode === "VsAI" && (
+                        {/* ================= STEP 1 ================= */}
+                        {step === 1 && (
                             <>
-                                <h4>AI Mode</h4>
-                                <p>
-                                    Play against an AI opponent.  
-                                    Ideal for practice and solo matches.
-                                </p>
+                                <h2 className="menu-subtitle">
+                                    <span className="step-number">1</span> Select Game Mode
+                                </h2>
+
+                                <div className="mode-cards">
+                                    {/* VS AI */}
+                                    <div
+                                        className={`mode-card ${
+                                            selectedMode === "VsAI" ? "selected" : ""
+                                        }`}
+                                        tabIndex={0}
+                                        onClick={() => setSelectedMode("VsAI")}
+                                    >
+                                        <div className="mode-icon">🤖</div>
+                                        <h3>1 Player</h3>
+                                        <p>VS AI</p>
+                                        <p>
+                                            Play against an AI opponent. Ideal for practice
+                                            and solo matches.
+                                        </p>
+                                    </div>
+
+                                    {/* VS Guest */}
+                                    <div
+                                        className={`mode-card ${
+                                            selectedMode === "VsGuest" ? "selected" : ""
+                                        }`}
+                                        tabIndex={0}
+                                        onClick={() => setSelectedMode("VsGuest")}
+                                    >
+                                        <div className="mode-icon">👥</div>
+                                        <h3>2 Players</h3>
+                                        <p>VS Guest</p>
+                                        <p>
+                                            Play with a friend on the same keyboard.
+                                            No account required for the second player.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* NEXT BUTTON */}
+                                <button
+                                    className="game-btn primary"
+                                    style={{ marginTop: "2rem" }}
+                                    disabled={!selectedMode}
+                                    onClick={() => setStep(2)}
+                                >
+                                    NEXT
+                                </button>
                             </>
                         )}
 
-                        {hoveredMode === "VsGuest" && (
+                        {/* ================= STEP 2 ================= */}
+                        {step === 2 && (
                             <>
-                                <h4>Local Multiplayer</h4>
-                                <p>
-                                    Play with a friend on the same keyboard.  
-                                    No account required for the second player.
-                                </p>
+                                <h2 className="menu-subtitle">
+                                    <span className="step-number">2</span> Select Game Dimension
+                                </h2>
+
+                                <div className="dimension-cards">
+                                    {/* 2D */}
+                                    <div
+                                        className={`dimension-card ${
+                                            dimension === "2D" ? "selected" : ""
+                                        }`}
+                                        onClick={() => setDimension("2D")}
+                                    >
+                                        <div className="dimension-icon">🟦</div>
+                                        <h3>2D Mode</h3>
+                                        <p>Classic Pong gameplay</p>
+                                    </div>
+
+                                    {/* 3D */}
+                                    <div
+                                        className={`dimension-card ${
+                                            dimension === "3D" ? "selected" : ""
+                                        }`}
+                                        onClick={() => setDimension("3D")}
+                                    >
+                                        <div className="dimension-icon">🧊</div>
+                                        <h3>3D Mode</h3>
+                                        <p>Depth & perspective gameplay</p>
+                                    </div>
+                                </div>
+
+                                {/* ACTION BUTTONS */}
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        justifyContent: "center",
+                                        gap: "1rem",
+                                        marginTop: "2rem",
+                                    }}
+                                >
+                                    <button
+                                        className="game-btn secondary"
+                                        onClick={() => setStep(1)}
+                                    >
+                                        ← BACK
+                                    </button>
+
+                                    <button
+                                        className="game-btn primary"
+                                        disabled={!dimension}
+                                        onClick={() =>
+                                            navigate("/game/play", {
+                                                state: {
+                                                    mode: selectedMode,
+                                                    dimension,
+                                                },
+                                            })
+                                        }
+                                    >
+                                        START MATCH
+                                    </button>
+                                </div>
                             </>
                         )}
-                    </div>
 
-                    <button
-                        className="game-btn secondary"
-                        onClick={goToStats}
-                    >
-                        📊 View Your Game Stats
-                    </button>
+                        {/* EXTRA ACTIONS */}
+                        <button
+                            className="game-btn secondary"
+                            onClick={goToStats}
+                            style={{ marginTop: "2rem" }}
+                        >
+                            📊 View Your Game Stats
+                        </button>
 
-                    <button className="game-btn secondary" onClick={goToProfile}>
-                        ← Back to Profile
-                    </button>
+                        <button
+                            className="game-btn secondary"
+                            onClick={goToProfile}
+                        >
+                            ← Back to Profile
+                        </button>
                     </div>
                 </div>
             </div>

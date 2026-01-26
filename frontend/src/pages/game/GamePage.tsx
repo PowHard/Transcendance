@@ -7,6 +7,7 @@ import Pong2D from "../../assets/avatars/2DPong.png";
 import Pong3D from "../../assets/avatars/3DPong.png";
 
 type GameMode = "VsAI" | "VsGuest";
+type Dimension = "2D" | "3D";
 
 export default function GamePage() {
     const [username, setUsername] = useState("Player 1");
@@ -17,11 +18,12 @@ export default function GamePage() {
     const [rulesChecked, setRulesChecked] = useState(false);
     const [rulesAccepted, setRulesAccepted] = useState(false);
 
-    const mode = (location.state as { mode?: GameMode })?.mode;
-    const [gameView, setGameView] = useState<"2D" | "3D">("2D");
-    const [gameStarted, setGameStarted] = useState(false);
+    const { mode, dimension } = location.state as {
+        mode?: GameMode;
+        dimension?: Dimension;
+    };
 
-    if (!mode) {
+    if (!mode || !dimension) {
         navigate("/game/menu");
         return null;
     }
@@ -63,8 +65,6 @@ export default function GamePage() {
         fetchMe();
     }, []);
 
-
-
     return (
         <div className="game-page">
             <div>
@@ -91,12 +91,41 @@ export default function GamePage() {
                 {!rulesAccepted && (
                     <div className="rules-overlay">
                         <div className="rules-card">
-                            <h2>Game Rules</h2>
+                            <h2>{dimension} Pong Rules ({mode})</h2>
 
                             <ul className="rules-list">
                                 <li>First player to reach 5 points wins.</li>
-                                <li>Use your assigned keys to move your paddle.</li>
-                                <li>If you leave the match before the match finishes, the score will NOT be saved.</li>
+
+                                {mode == "VsAI" && (
+                                    <>
+                                        <li>Use "W" and "S" key to move your paddle.</li>
+                                    </>
+                                )}
+
+                                {mode == "VsGuest" && (
+                                    <>
+                                        <li>{username} will use "W" and "S" key to move the paddle.</li>
+                                        <li>Guest player will use "🡡" and "🡣" key to move the paddle.</li>
+                                    </>
+                                )}
+
+                                {dimension === "2D" && (
+                                    <>
+                                        <li>Classic 2D top-down Pong gameplay.</li>
+                                        <li>Ball speed increases gradually.</li>
+                                    </>
+                                )}
+
+                                {dimension === "3D" && (
+                                    <>
+                                        <li>3D perspective affects ball depth.</li>
+                                        <li>Depth perception matters for defense.</li>
+                                    </>
+                                )}
+
+                                <li>
+                                    Leaving the match early will NOT save the score.
+                                </li>
                             </ul>
 
                             <label className="rules-checkbox">
@@ -115,72 +144,24 @@ export default function GamePage() {
                                 disabled={!rulesChecked}
                                 onClick={() => setRulesAccepted(true)}
                             >
-                                CHOOSE YOUR DIMENSION
+                                START MATCH
                             </button>
                         </div>
                     </div>
                 )}
 
                 {/* GAME */}
-                {rulesAccepted && !gameStarted && (
-                    <div className="game-version-choice" style={{ marginTop: "2rem", textAlign: "center" }}>
-                        <h2>Choose a game version :</h2>
-
-                        {/* generated image visualizer */}
-                        <div style={{ margin: "1rem 0" }}>
-                            <img
-                                src={gameView === "3D" ? Pong3D : Pong2D} 
-                                alt={`Pong ${gameView}`} 
-                                style={{ width: "600px", height: "auto", borderRadius: "0.5rem", boxShadow: "0 0 10px rgba(0,0,0,0.5)" }}
-                            />
-                        </div>
-                        {/* 2D / 3D bouttons */}
-                        <div style={{ display: "inline-flex", gap: "1rem" }}>
-                            <button
-                                className={`game-btn ${gameView === "2D" ? "active" : ""}`}
-                                onClick={() => setGameView("2D")}
-                            >
-                                2D
-                            </button>
-
-                            <button
-                                className={`game-btn ${gameView === "3D" ? "active" : ""}`}
-                                onClick={() => setGameView("3D")}
-                            >
-                                3D
-                            </button>
-                        </div>
-
-                        {/* START MATCH */}
-                        <div style={{ marginTop: "2rem" }}>
-                            <button
-                                className="game-btn primary"
-                                onClick={() => setGameStarted(true)}
-                            >
-                                START MATCH
-                            </button>
-                        </div>
-                    </div>
-                )}
-                {rulesAccepted && gameStarted && gameView === "2D" && (
-                    <LocalGame
-                        mode={mode}
-                        username={username}
-                    />
+                {rulesAccepted && dimension === "2D" && (
+                    <LocalGame mode={mode} username={username} />
                 )}
 
-                {rulesAccepted && gameStarted && gameView === "3D" && (
-                    <LocalGame3D
-                        mode={mode}
-                        username={username}
-                    />
+                {rulesAccepted && dimension === "3D" && (
+                    <LocalGame3D mode={mode} username={username} />
                 )}
+
                 {/* FOOTER */}
                 <div className="game-footer">
-                    <button
-                        className="game-btn"
-                        onClick={handleBackToMenu}
-                    >
+                    <button className="game-btn" onClick={handleBackToMenu}>
                         BACK TO GAME MENU
                     </button>
                 </div>
