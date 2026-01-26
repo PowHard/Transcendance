@@ -69,18 +69,18 @@
   background-size: 200% 100%;
   background-clip: text;       /* standard */
   text-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
-  animation: gradientMove 3s linear infinite, glowPulse 2s infinite;
+  /* animation: gradientMove 3s linear infinite, glowPulse 2s infinite; */
 }
 
 .logo span {
   display: inline-block;
-  animation: wave 1.2s infinite;
+  /* animation: wave 1.2s infinite; */
 }
 
-.logo span:nth-child(odd) { animation-delay: 0s; }
-.logo span:nth-child(even) { animation-delay: 0.2s; }
+/* .logo span:nth-child(odd) { animation-delay: 0s; }
+.logo span:nth-child(even) { animation-delay: 0.2s; } */
 
-@keyframes gradientMove {
+/* @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
 }
@@ -93,4 +93,4 @@
 @keyframes wave {
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(-8px); }
-}
+} */

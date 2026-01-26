@@ -36,10 +36,10 @@
   box-sizing: border-box; 
 }
 
-.preview-video:hover {
+/* .preview-video:hover {
   transform: scale(1.1) rotate(-1deg); 
   box-shadow: 0 0 30px #00ffea, 0 0 60px #ff00ff, 0 0 90px #ff0000;
-}
+} */
 
 @media (max-width: 1024px) {
   .preview-video {

@@ -15,10 +15,10 @@
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.add-friend:hover {
+/* .add-friend:hover {
   transform: translateY(-5px) perspective(400px) rotateX(0deg) scale(1.03);
   box-shadow: 0 10px 30px rgba(0, 255, 255, 0.8);
-}
+} */
 
 .friend-input {
   flex: 1;
@@ -43,10 +43,10 @@
   transition: all 0.2s;
 }
 
-.add-button:hover {
+/* .add-button:hover {
   transform: translateY(-2px) scale(1.05);
   box-shadow: 0 0 25px #ff0fff, 0 0 35px #0ff;
-}
+} */
 
 /* Friends List */
 .friends-list li {
@@ -62,10 +62,10 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.friends-list li:hover {
+/* .friends-list li:hover {
   transform: scale(1.05);
   box-shadow: 0 0 25px #0ff, 0 0 35px #ff00ff inset;
-}
+} */
 
 .status-dot {
   display: inline-block;
@@ -78,7 +78,7 @@
 .status-dot.online {
   background: radial-gradient(circle, #00ff00 0%, #00ffaa 70%);
   box-shadow: 0 0 10px #00ff00, 0 0 20px #00ffaa;
-  animation: pulse 2s infinite;
+  /* animation: pulse 2s infinite; */
 }
 
 .status-dot.offline {
@@ -103,12 +103,12 @@
 .avatar-track {
   display: flex;
   gap: 8px;
-  animation: scroll 15s linear infinite;
+  /* animation: scroll 15s linear infinite; */
 }
 
-.avatar-train-container:hover .avatar-track {
+/* .avatar-train-container:hover .avatar-track {
   animation-play-state: paused;
-}
+} */
 
 .avatar-thumb {
   width: 50px;
@@ -119,12 +119,12 @@
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.avatar-thumb:hover {
+/* .avatar-thumb:hover {
   transform: scale(1.2);
   box-shadow: 0 0 20px #0ff, 0 0 25px #ff00ff inset;
-}
+} */
 
-@keyframes scroll {
+/* @keyframes scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
+} */
