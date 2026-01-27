@@ -69,21 +69,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
       }
     }
 
-    // console.log({ email, password, repeatPassword, mode });
-    // alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
-
-    // onClose(); //close the modal
-
     try {
     const res = await fetch(`/api/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-
     const data = await res.json();
-    //console.log("Response from gateway:", data);
-
 	if (data.requires2FA && data.userId) {
 		setRequires2FA(true);
 		setTempUserId(data.userId);
@@ -136,7 +128,8 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 	}
 	catch (err) {
 		// console.error("2FA Error:", err)
-		alert("Verification error, try again");
+		showNotification("⚠ Something went wrong. Please try again.");
+
 	}
 };
 

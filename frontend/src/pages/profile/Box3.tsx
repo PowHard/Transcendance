@@ -38,6 +38,7 @@ const Box3: React.FC = () => {
       const data: Friend[] = await res.json();
       setFriends(data);
     } catch (err) {
+		
       console.error(err);
     }
   };

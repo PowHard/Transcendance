@@ -70,7 +70,7 @@ const FloatingBackground: React.FC = () => {
       <CreatorsSection />
       <ImageFortnite />
       <FooterLinks />
-      <div style={{ height: "800px" }} />
+      <div style={{ height: "150px" }} />
     </div>
   </div>
 );

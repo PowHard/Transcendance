@@ -142,7 +142,7 @@ export class UserProxyController {
         res.end();
       }
     } catch (err) {
-      console.error('[Proxy] Error:', err);
+    //   console.error('[Proxy] Error:', err);
       res.status(500).json({ message: 'Proxy error' });
     }
   }

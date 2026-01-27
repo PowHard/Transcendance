@@ -44,7 +44,6 @@ const Box1: React.FC = () => {
           // console.error("Failed to fetch user info");
           return;
         }
-        // console.log("Fetch status:", res.status);
         const data = await res.json();
         setUsername(data.username ?? "");
         setEmail(data.email ?? "");
@@ -59,16 +58,11 @@ const Box1: React.FC = () => {
         if (!avatarRes.ok) throw new Error("Failed to fetch avatar");
 
         const blob = await avatarRes.blob();
-        //console.log(blob.type, blob.size);
-
         const imageUrl = URL.createObjectURL(blob);
         setAvatar(imageUrl);
-
-        //console.log("Response data:", data);
-
       } catch (err) {
         // console.error("Error fetching user info:", err);
-        alert("⚠ Something went wrong while fetching user info.");
+    	showNotification(`⚠ ${err || "Something went wrong."}`);
       }
     };
 
@@ -96,21 +90,14 @@ const Box1: React.FC = () => {
       });
 
       const data = await res.json();
-      // console.log("Fetch status:", res.status);
-      // console.log("Response data:", data);
-
     if (!res.ok) {
       showNotification(`⚠ ${data.message || "Something went wrong."}`);
       //console.error('Failed to update username:', data.message);
       return;
     }
-
     // for the sign tick
     setSavedUsername(true);
     setTimeout(() => setSavedUsername(false), 1500);
-
-    // console.log('Updated user:', data);
-
     // update localStorage
     const stored = localStorage.getItem('user');
     const parsed = stored ? JSON.parse(stored) : {};
@@ -119,10 +106,9 @@ const Box1: React.FC = () => {
     catch (err)
     {
       // console.error(err);
-      alert("something went wrong in username sesssion.")
+    	showNotification(`⚠ ${err || "Something went wrong in username sesssion."}`);
     }
   };
-
 
   const saveEmail = async (email: string) => {
   const token = localStorage.getItem('token');
@@ -148,8 +134,6 @@ const Box1: React.FC = () => {
   setSavedEmail(true);
   setTimeout(() => setSavedEmail(false), 1500);
 
-  // console.log('Updated user:', data);
-
   //update localStorage
   const stored = localStorage.getItem('user');
   const parsed = stored ? JSON.parse(stored) : {};
@@ -157,8 +141,7 @@ const Box1: React.FC = () => {
 
    } catch (err) {
     // console.error(err);
-      alert("something went wrong in email sesssion.")
-
+        showNotification(`⚠ ${err || "Something went wrong."}`);
     }
 };
 
@@ -176,12 +159,10 @@ const Box1: React.FC = () => {
 			});
 			const data = await res.json(); // Convert JSON response
 			if (!res.ok) {
-				alert(data.message || "Failed to enable 2FA");
+				// alert(data.message || "Failed to enable 2FA");
 				return;
 			}
 			// setQrCode(data.QRCode); //URL qrCode
-			// console.log("2FA Enable response:", data);
-			
 			if (data.otpauthUrl) {
 				const qrCodeDataUrl = await QRCode.toDataUrl(data.otpauthUrl);
 				setQrCode(qrCodeDataUrl);
@@ -192,7 +173,7 @@ const Box1: React.FC = () => {
 		}
 		catch (err) {
 			// console.error("Error enabling 2FA:", err);
-			alert("Error enabling 2FA");
+        	showNotification(`⚠ ${err || "Something went wrong."}`);
 		}
 	}
 
@@ -223,7 +204,9 @@ const Box1: React.FC = () => {
 		}
 		catch (err) {
 			// console.error("Error verifying 2FA:", err);
-			alert("Verification error");
+			// alert("Verification error");
+        	showNotification(`⚠ ${err || "Something went wrong."}`);
+
 		}
 	}
 
@@ -269,18 +252,15 @@ const Box1: React.FC = () => {
     
     try {
     await uploadAvatar(file);
-    // console.log("Fetching updated avatar from /api/avatar/me");
     const avatarRes = await fetch("/api/avatar/me", { // refresh avatar
       headers: { Authorization: `Bearer ${token}` },
     });
-    // console.log("Avatar fetch status:", avatarRes.status);
     if (!avatarRes)
     {
       throw new Error("Failed to fetch /me");
     }
 
     const blob = await avatarRes.blob();
-    // console.log("Avatar blob type:", blob.type, "size:", blob.size);
     setAvatar(URL.createObjectURL(blob));
     } catch (err) {
         // console.error("Fetch profile error:", err);
