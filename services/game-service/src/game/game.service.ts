@@ -50,14 +50,14 @@ export class GameService {
   async getUserStats(userId: string | number) {
     const uid = String(userId);
 
-    console.log("GAME-SERVICE DATABASE_URL:", process.env.DATABASE_URL);
-    console.log("QUERYING USER STATS FOR:", uid);
+    // console.log("GAME-SERVICE DATABASE_URL:", process.env.DATABASE_URL);
+    // console.log("QUERYING USER STATS FOR:", uid);
 
     const stats = await this.prisma.userStats.findUnique({
       where: { userId: uid },
     });
 
-    console.log("RAW STATS RESULT:", stats);
+    // console.log("RAW STATS RESULT:", stats);
 
     return {
       games: stats?.games ?? 0,

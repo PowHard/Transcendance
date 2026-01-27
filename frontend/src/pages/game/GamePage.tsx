@@ -56,7 +56,9 @@ export default function GamePage() {
                     setUsername(data.username);
                 }
             } catch (err) {
-                console.error("Failed to fetch user", err);
+                if (import.meta.env.DEV) {
+                    console.error("Failed to fetch user", err);
+                }
             }
         };
 
