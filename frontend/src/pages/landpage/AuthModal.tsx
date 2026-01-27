@@ -15,7 +15,7 @@ const passwordRules = [
   { label: "At least 1 number", test: (p: string) => /\d/.test(p) },
   { label: "At least 1 letter", test: (p: string) => /[A-Za-z]/.test(p) },
   { label: "At least 1 uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
-  { label: "At least 1 special character", test: (p: string) => /[!@#$%^&*]/.test(p) },
+  { label: "At least 1 special character", test: (p: string) => /[!@?#$%^&*]/.test(p) },
 ];
 
 
@@ -82,7 +82,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     });
 
     const data = await res.json();
-    console.log("Response from gateway:", data);
+    //console.log("Response from gateway:", data);
 
 	if (data.requires2FA && data.userId) {
 		setRequires2FA(true);
@@ -107,7 +107,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     navigate("/profile");
     onClose();
   } catch (err) {
-    console.error("Error sending request:", err);
+    // console.error("Error sending request:", err);
     showNotification("⚠ Something went wrong. Please try again.");
   }
 
@@ -135,7 +135,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		onClose();
 	}
 	catch (err) {
-		console.error("2FA Error:", err)
+		// console.error("2FA Error:", err)
 		alert("Verification error, try again");
 	}
 };

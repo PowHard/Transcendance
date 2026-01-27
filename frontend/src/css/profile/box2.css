@@ -33,11 +33,11 @@
 }
 
 /* Extreme hover effect – pop out + glow */
-.game-card:hover {
+/* .game-card:hover {
   transform: translateY(-15px) scale(1.15) rotate(1deg);
   box-shadow: 0 0 25px rgba(255,255,255,0.5);
   background-color: rgba(255, 255, 255, 0.15);
-}
+} */
 
 /* Slight delay  */
 /* .game-card:nth-child(1) { animation-delay: 0s; }
@@ -195,3 +195,44 @@
               0 0 50px rgba(255, 77, 77, 0.5);
 } */
 
+@media (max-width: 768px) {
+
+  .box.box-gamezone {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .box-title {
+    font-size: 22px;
+  }
+
+  .games-container {
+    gap: 12px;
+  }
+
+  .game-card {
+    width: auto;
+    max-width: auto;
+  }
+
+  .game-card img {
+    width: auto;
+    height: auto;
+    max-height: auto;
+    object-fit: contain;
+  }
+
+  .game-card:hover {
+    transform: none;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .btn,
+  .btn-active,
+  .btn-disabled {
+    width: auto;
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+}

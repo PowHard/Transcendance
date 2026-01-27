@@ -107,3 +107,41 @@
     box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
   }
 } */
+
+@media (max-width: 768px) {
+
+  .image-container {
+    margin-top: 80px;
+    padding: 0 12px;
+  }
+
+  .images-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .animated-image {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+    padding: 6px;
+  }
+
+  .animated-image:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .animated-image::before,
+  .animated-image::after {
+    display: none;
+  }
+
+  .start-now-button {
+    margin-top: 40px;
+    width: 100%;
+    font-size: 18px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+}

@@ -57,3 +57,20 @@
   background-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 0 15px rgba(255,255,255,0.3);
 } */
+
+@media (max-width: 768px) {
+  .box {
+    flex: none;
+    width: 90%;
+  }
+}
+
+@media (max-width: 360px) {
+  .box {
+    font-size: 1.4rem;
+  }
+
+  .box p {
+    font-size: 0.95rem;
+  }
+}

@@ -5,7 +5,7 @@ export const logoutRedirect = () => {
   const location = useLocation();
   const prevLocation = useRef(location.pathname);
 
-  console.log(location.pathname);
+  // console.log(location.pathname);
 
   //when the user is in /profile and the user goes to /landpage, we logout the session
   useEffect(() => {

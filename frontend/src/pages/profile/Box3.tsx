@@ -122,9 +122,9 @@ const Box3: React.FC = () => {
               <img key={i} src={url} alt={`avatar-${i}`} className="avatar-thumb" />
             ))}
             {/* loop */}
-            {avatars.map((url, i) => (
+            {/* {avatars.map((url, i) => (
               <img key={`loop-${i}`} src={url} alt={`avatar-loop-${i}`} className="avatar-thumb" />
-            ))}
+            ))} */}
           </div>
       </div>
 

@@ -41,10 +41,10 @@ const Box1: React.FC = () => {
         });
 
         if (!res.ok) {
-          console.error("Failed to fetch user info");
+          // console.error("Failed to fetch user info");
           return;
         }
-        console.log("Fetch status:", res.status);
+        // console.log("Fetch status:", res.status);
         const data = await res.json();
         setUsername(data.username ?? "");
         setEmail(data.email ?? "");
@@ -67,7 +67,8 @@ const Box1: React.FC = () => {
         //console.log("Response data:", data);
 
       } catch (err) {
-        console.error("Error fetching user info:", err);
+        // console.error("Error fetching user info:", err);
+        alert("⚠ Something went wrong while fetching user info.");
       }
     };
 
@@ -95,8 +96,8 @@ const Box1: React.FC = () => {
       });
 
       const data = await res.json();
-      console.log("Fetch status:", res.status);
-      console.log("Response data:", data);
+      // console.log("Fetch status:", res.status);
+      // console.log("Response data:", data);
 
     if (!res.ok) {
       showNotification(`⚠ ${data.message || "Something went wrong."}`);
@@ -108,7 +109,7 @@ const Box1: React.FC = () => {
     setSavedUsername(true);
     setTimeout(() => setSavedUsername(false), 1500);
 
-    console.log('Updated user:', data);
+    // console.log('Updated user:', data);
 
     // update localStorage
     const stored = localStorage.getItem('user');
@@ -117,7 +118,8 @@ const Box1: React.FC = () => {
     }
     catch (err)
     {
-      console.error(err);
+      // console.error(err);
+      alert("something went wrong in username sesssion.")
     }
   };
 
@@ -146,7 +148,7 @@ const Box1: React.FC = () => {
   setSavedEmail(true);
   setTimeout(() => setSavedEmail(false), 1500);
 
-  console.log('Updated user:', data);
+  // console.log('Updated user:', data);
 
   //update localStorage
   const stored = localStorage.getItem('user');
@@ -154,7 +156,9 @@ const Box1: React.FC = () => {
   localStorage.setItem('user', JSON.stringify({ ...parsed, email: data.email }));
 
    } catch (err) {
-    console.error(err);
+    // console.error(err);
+      alert("something went wrong in email sesssion.")
+
     }
 };
 
@@ -176,7 +180,7 @@ const Box1: React.FC = () => {
 				return;
 			}
 			// setQrCode(data.QRCode); //URL qrCode
-			console.log("2FA Enable response:", data);
+			// console.log("2FA Enable response:", data);
 			
 			if (data.otpauthUrl) {
 				const qrCodeDataUrl = await QRCode.toDataUrl(data.otpauthUrl);
@@ -187,7 +191,7 @@ const Box1: React.FC = () => {
 			setShowQrSetup(true); // trigger display qrCode in JSX
 		}
 		catch (err) {
-			console.error("Error enabling 2FA:", err);
+			// console.error("Error enabling 2FA:", err);
 			alert("Error enabling 2FA");
 		}
 	}
@@ -218,7 +222,7 @@ const Box1: React.FC = () => {
 			alert("2FA activated successfully!");
 		}
 		catch (err) {
-			console.error("Error verifying 2FA:", err);
+			// console.error("Error verifying 2FA:", err);
 			alert("Verification error");
 		}
 	}
@@ -246,7 +250,7 @@ const Box1: React.FC = () => {
 			alert("2FA disabled successfully");
 		}
 		catch (err) {
-			console.error("Error disabling 2FA:", err);
+			// console.error("Error disabling 2FA:", err);
 			alert("Error disabling 2FA");
 		}
 	};
@@ -265,21 +269,22 @@ const Box1: React.FC = () => {
     
     try {
     await uploadAvatar(file);
-    console.log("Fetching updated avatar from /api/avatar/me");
+    // console.log("Fetching updated avatar from /api/avatar/me");
     const avatarRes = await fetch("/api/avatar/me", { // refresh avatar
       headers: { Authorization: `Bearer ${token}` },
     });
-    console.log("Avatar fetch status:", avatarRes.status);
+    // console.log("Avatar fetch status:", avatarRes.status);
     if (!avatarRes)
     {
       throw new Error("Failed to fetch /me");
     }
 
     const blob = await avatarRes.blob();
-    console.log("Avatar blob type:", blob.type, "size:", blob.size);
+    // console.log("Avatar blob type:", blob.type, "size:", blob.size);
     setAvatar(URL.createObjectURL(blob));
     } catch (err) {
-        console.error("Fetch profile error:", err);
+        // console.error("Fetch profile error:", err);
+        alert("Fetch profile error");
     }
 
   };
@@ -304,7 +309,7 @@ const Box1: React.FC = () => {
       alert("Error: " + (data.message || "Cannot delete account."));
     }
   } catch (err) {
-    console.error(err);
+    // console.error(err);
     alert("Please try again.");
   }
 };
