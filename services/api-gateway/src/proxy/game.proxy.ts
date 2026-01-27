@@ -6,7 +6,7 @@ import { HttpService } from '../common/http.service';
 export class GameProxyController {
   constructor(private readonly http: HttpService) {}
 
-  @All('*')
+  @All('*path')
   async proxy(@Req() req: Request, @Res() res: Response) {
     const baseUrl = process.env.GAME_SERVICE_URL!;
     const upstream = await this.http.forward(req, baseUrl);
