@@ -92,6 +92,7 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
+    profiles: ["monitoring"]
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
     volumes:
@@ -105,8 +106,14 @@ services:
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
+    profiles: ["monitoring"]
     env_file:
       - .env
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:3000/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
     volumes:
       - grafana_data:/var/lib/grafana
       - ./services/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -119,6 +126,7 @@ services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
+    profiles: ["monitoring"]
     ports:
       - "8082:8080"
     volumes:
@@ -132,6 +140,7 @@ services:
   node_exporter:
     image: prom/node-exporter:latest
     container_name: node_exporter
+    profiles: ["monitoring"]
     ports:
      - "19100:9100"
     networks:
