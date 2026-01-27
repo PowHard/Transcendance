@@ -13,17 +13,17 @@
 
 .wave-h1 span {
   display: inline-block;
-  animation: wave 1.2s infinite;
+  /* animation: wave 1.2s infinite; */
 }
 
-.wave-h1 span:nth-child(odd) { animation-delay: 0s; }
-.wave-h1 span:nth-child(even) { animation-delay: 0.2s; }
+/* .wave-h1 span:nth-child(odd) { animation-delay: 0s; }
+.wave-h1 span:nth-child(even) { animation-delay: 0.2s; } */
 
 /* Wave keyframes */
-@keyframes wave {
+/* @keyframes wave {
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(-8px); }
-}
+} */
 
 /* for the message in the box  */
 .text-box {
@@ -41,10 +41,10 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.text-box:hover {
+/* .text-box:hover {
   transform: scale(1.05) rotate(-1deg);
   box-shadow: 0 0 30px #4c6ef5, 0 0 60px #a5d8ff;
-}
+} */
 
 .text-box h2,
 .text-box p {
@@ -70,14 +70,14 @@
 
 .wave-h1 span {
   display: inline-block;
-  animation: wave 1.2s infinite;
+  /* animation: wave 1.2s infinite; */
 }
 
-.wave-h1 span:nth-child(odd) { animation-delay: 0s; }
-.wave-h1 span:nth-child(even) { animation-delay: 0.2s; }
+/* .wave-h1 span:nth-child(odd) { animation-delay: 0s; }
+.wave-h1 span:nth-child(even) { animation-delay: 0.2s; } */
 
-@keyframes wave {
+/* @keyframes wave {
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(-8px); }
-}
+} */
 
