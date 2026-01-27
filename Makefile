@@ -24,6 +24,16 @@ down:
 
 re: down up
 
+monitoring:
+	@echo "$(BLUE)📊 Starting monitoring stack (Prometheus / Grafana)...$(RESET)"
+	@$(DOCKER_COMPOSE) -p $(PROJECT) --profile monitoring up -d
+	@echo "$(GREEN)✅ Monitoring is running.$(RESET)"
+
+monitoring-down:
+	@echo "$(BLUE)🛑 Stopping monitoring stack...$(RESET)"
+	@$(DOCKER_COMPOSE) -p $(PROJECT) --profile monitoring down
+	@echo "$(GREEN)✅ Monitoring stopped.$(RESET)"
+
 logs:
 	@echo "$(BLUE)📜 Showing logs for $(NAME)...$(RESET)"
 	@$(DOCKER_COMPOSE) -p $(PROJECT) -f $(COMPOSE_FILE) logs -f --tail=100
@@ -114,6 +124,7 @@ help:
 	@echo " $(GREEN)make reset-game$(RESET)     - Reset game-service container + reinstall deps"
 
 .PHONY: all up down re logs ps clean fclean build restart \
+	monitoring monitoring-down \
 	prisma-user-generate prisma-game-generate prisma-generate \
 	migrate-user migrate-game migrate db-init \
 	reset-user reset-game help
