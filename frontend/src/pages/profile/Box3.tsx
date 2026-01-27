@@ -38,6 +38,7 @@ const Box3: React.FC = () => {
       const data: Friend[] = await res.json();
       setFriends(data);
     } catch (err) {
+		
       console.error(err);
     }
   };
@@ -122,9 +123,9 @@ const Box3: React.FC = () => {
               <img key={i} src={url} alt={`avatar-${i}`} className="avatar-thumb" />
             ))}
             {/* loop */}
-            {avatars.map((url, i) => (
+            {/* {avatars.map((url, i) => (
               <img key={`loop-${i}`} src={url} alt={`avatar-loop-${i}`} className="avatar-thumb" />
-            ))}
+            ))} */}
           </div>
       </div>
 

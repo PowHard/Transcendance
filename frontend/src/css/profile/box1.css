@@ -47,9 +47,9 @@
   transition: opacity 0.25s ease;
 }
 
-.avatar-wrapper:hover .avatar-overlay {
+/* .avatar-wrapper:hover .avatar-overlay {
   opacity: 1;
-}
+} */
 
 .avatar-overlay input {
   display: none;
@@ -85,10 +85,10 @@
   cursor: pointer;
   transition: opacity 0.2s;
 }
-
+/* 
 .field button:hover {
   opacity: 0.9;
-}
+} */
 
 /* STATUS */
 .status {
@@ -217,10 +217,10 @@
   box-shadow: 0 0 5px #ff4c4c;
 }
 
-.btn-delete:hover {
+/* .btn-delete:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 8px #ff4c4c, 0 0 16px #ff1a1a, inset 0 0 6px rgba(255, 76, 76, 0.4);
-}
+} */
 
 /* error messages*/
 .notification-toast {
@@ -236,16 +236,16 @@
   font-weight: 500;
   font-size: 1.5rem; 
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  animation: fadeInOut 5s forwards;
+  /* animation: fadeInOut 5s forwards; */
 }
 
 .notification-toast.error {
   background-color: #dc3545;
 }
 
-@keyframes fadeInOut {
+/* @keyframes fadeInOut {
   0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
   10% { opacity: 1; transform: translateX(-50%) translateY(0); }
   90% { opacity: 1; transform: translateX(-50%) translateY(0); }
   100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-}
+} */

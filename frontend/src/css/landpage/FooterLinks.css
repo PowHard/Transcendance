@@ -12,9 +12,9 @@
   transition: color 0.3s;
 }
 
-.footer-link:hover {
+/* .footer-link:hover {
   color: rgb(76, 110, 245); 
-}
+} */
 
 .separator {
   margin: 0 8px;

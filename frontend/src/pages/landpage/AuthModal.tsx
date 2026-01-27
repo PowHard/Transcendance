@@ -15,7 +15,7 @@ const passwordRules = [
   { label: "At least 1 number", test: (p: string) => /\d/.test(p) },
   { label: "At least 1 letter", test: (p: string) => /[A-Za-z]/.test(p) },
   { label: "At least 1 uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
-  { label: "At least 1 special character", test: (p: string) => /[!@#$%^&*]/.test(p) },
+  { label: "At least 1 special character", test: (p: string) => /[!@?#$%^&*]/.test(p) },
 ];
 
 
@@ -69,21 +69,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
       }
     }
 
-    // console.log({ email, password, repeatPassword, mode });
-    // alert(`${mode === "signup" ? "signup" : "login"} submitted!`);
-
-    // onClose(); //close the modal
-
     try {
     const res = await fetch(`/api/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-
     const data = await res.json();
-    console.log("Response from gateway:", data);
-
 	if (data.requires2FA && data.userId) {
 		setRequires2FA(true);
 		setTempUserId(data.userId);
@@ -107,7 +99,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     navigate("/profile");
     onClose();
   } catch (err) {
-    console.error("Error sending request:", err);
+    // console.error("Error sending request:", err);
     showNotification("⚠ Something went wrong. Please try again.");
   }
 
@@ -135,8 +127,9 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		onClose();
 	}
 	catch (err) {
-		console.error("2FA Error:", err)
-		alert("Verification error, try again");
+		// console.error("2FA Error:", err)
+		showNotification("⚠ Something went wrong. Please try again.");
+
 	}
 };
 

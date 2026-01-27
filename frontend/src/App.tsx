@@ -11,7 +11,7 @@ import ProtectedRoute from "./pages/game/ProtectedRoute";
 import { logoutRedirect } from "./pages/profile/hooks/logoutRedirect";
 
 const AppRoutes: React.FC = () => {
-  logoutRedirect();
+logoutRedirect();
   return (
     <Routes>
         <Route path="/" element={<Home />} /> 

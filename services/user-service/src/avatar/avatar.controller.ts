@@ -21,17 +21,12 @@ export class AvatarController {
       where: { id: userId },
       select: { avatar: true },
     });
-
     // fallback to default avatar
     const avatarPath = user?.avatar && existsSync(user.avatar)
         ? user.avatar
         : 'uploads/default.jpg';
-
-    console.log('Fetching avatar:', avatarPath);
+		
     res.setHeader('Content-Type', 'image/jpeg');
-    console.log('Full path:', join(process.cwd(), avatarPath));
-
-
     return res.sendFile(join(process.cwd(), avatarPath));
   }
 
@@ -54,21 +49,15 @@ export class AvatarController {
     }),
   )
   async uploadAvatar(@UploadedFile() file: Express.Multer.File, @Req() req: any, @Res() res: Response) {
-    console.log("Fetching avatar for user:", req.user?.id);
     if (!req.user) throw new UnauthorizedException();
     if (!file) return res.status(400).json({ message: 'No file uploaded' });
 
     const avatarPath = 'uploads/' + file.filename;
-    console.log("Avatar path:", avatarPath, "Full path:", join(process.cwd(), avatarPath));
 
     await this.prisma.user.update({
       where: { id: req.user.id },
       data: { avatar: avatarPath },
     });
-    console.log("File uploaded:", file.originalname, "Saved as:", file.filename);
-
-
-    console.log('Avatar uploaded:', avatarPath);
     return res.json({ avatar: avatarPath });
   }
 }

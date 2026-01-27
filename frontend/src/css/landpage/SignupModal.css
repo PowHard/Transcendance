@@ -42,7 +42,7 @@
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  animation: fadeIn 0.3s ease forwards;
+  /* animation: fadeIn 0.3s ease forwards; */
 }
 
 .modal-content {
@@ -55,7 +55,7 @@
   box-shadow: 0 0 40px rgba(76,110,245,0.7);
   position: relative;
   text-align: center;
-  animation: floatModal 0.6s ease-in-out infinite alternate;
+  /* animation: floatModal 0.6s ease-in-out infinite alternate; */
 }
 
 .close-button {
@@ -125,10 +125,10 @@
   box-shadow: 0 0 15px #4c6ef5, 0 0 30px #a5d8ff;
 }
 
-@keyframes fadeIn {
+/* @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
+} */
 
 /* @keyframes floatModal {
   0% { transform: translateY(0px); }
@@ -148,10 +148,10 @@
   box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.auth-button:hover {
+/* .auth-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 15px #4c6ef5, 0 0 30px #a5d8ff;
-}
+} */
 
 /* error messages*/
 .notification-toast {
@@ -166,19 +166,19 @@
   z-index: 10000;
   font-weight: bold;
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  animation: fadeInOut 5s forwards;
+  /* animation: fadeInOut 5s forwards; */
 }
 
 .notification-toast.error {
   background-color: #dc3545;
 }
 
-@keyframes fadeInOut {
+/* @keyframes fadeInOut {
   0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
   10% { opacity: 1; transform: translateX(-50%) translateY(0); }
   90% { opacity: 1; transform: translateX(-50%) translateY(0); }
   100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-}
+} */
 
 
 /* password */
@@ -199,4 +199,70 @@
   border: 1px solid #ccc;
   background-color: #4d4d4d;
   border-radius: 4px;
+}
+
+
+@media (max-width: 768px) {
+
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 16px;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-content form {
+    gap: 6px;
+  }
+
+  .modal-content label {
+    margin: 10px 0 4px;
+    font-size: 13px;
+  }
+
+  .modal-content input,
+  .modal-content input[type="email"],
+  .modal-content input[type="password"] {
+    height: 50px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  .password-field {
+    gap: 8px;
+  }
+
+  .password-field .toggle-password {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .submit-button,
+  .auth-button {
+    height: 52px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .close-button {
+    font-size: 24px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .submit-button:hover,
+  .close-button:hover,
+  .auth-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .notification-toast {
+    width: calc(100% - 32px);
+    text-align: center;
+    font-size: 14px;
+  }
 }
