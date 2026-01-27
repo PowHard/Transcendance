@@ -52,6 +52,8 @@
   width: 100%;
   max-width: 900px;
 
+  margin: 0 auto 8px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
