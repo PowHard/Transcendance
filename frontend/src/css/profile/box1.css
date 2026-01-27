@@ -163,6 +163,7 @@
   padding: 6px 12px;
   border: none;
   cursor: pointer;
+  font-size: 2rem;
 }
 
 .btn-disable {
@@ -171,6 +172,8 @@
   padding: 6px 12x;
   border: none;
   cursor: pointer;
+  font-size: 2rem;
+
 }
 
 .btn-verify {
