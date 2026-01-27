@@ -9,11 +9,13 @@
 }
 
 .game-stats-panel {
-  width: 70%;
-  padding: 32px 36px;
+  width: 100%;
+  max-width: min(1100px, 92vw);
+
+  padding: 48px 36px;
 
   background: var(--bg-panel);
-  border-radius: 20px;
+  border-radius: 28px;
 
   box-shadow: var(--shadow-soft);
   color: var(--text-primary);
@@ -224,4 +226,8 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.game-page--stats {
+  align-items: center;
 }

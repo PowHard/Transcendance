@@ -35,7 +35,6 @@
   }
 }
 
-
 .side-score {
   display: flex;
   align-items: center;
@@ -165,3 +164,28 @@
   margin-top: 16px;
   align-items: center;
 }
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+img,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+
