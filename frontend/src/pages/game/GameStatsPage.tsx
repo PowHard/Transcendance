@@ -164,7 +164,7 @@ export default function GameStatsPage() {
                         className="game-btn"
                         onClick={() => navigate(-1)}
                     >
-                        BACK TO MENU
+                        RETURN
                     </button>
                 </div>
             </div>

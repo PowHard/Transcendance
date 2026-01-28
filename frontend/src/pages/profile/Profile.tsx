@@ -37,6 +37,10 @@ const Profile: React.FC = () => {
     window.location.href = "/";
   };
 
+    const handleGameStat = async () => {
+      navigate("/game/stats")
+  };
+
     return (
     <div id="profile">
       <ProfileBackground />
@@ -45,6 +49,9 @@ const Profile: React.FC = () => {
           {/* Logout button */}
           <button className="logout-button logout-top-right" onClick={handleLogout}>
             Log Out
+          </button>
+          <button className="logout-button logout-top-bottom" onClick={handleGameStat}>
+            Game Stat
           </button>
             <div className="boxes-container">
               <Box1 setIsOnline={setIsOnline} />
