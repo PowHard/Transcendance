@@ -15,11 +15,6 @@ import { LoginDto, SignupDto } from './auth.dto';
  *              Uses Prisma for database operations and bcrypt for password hashing.
  */
 
-function addRandomSuffix(username: string): string {
-  const random = Math.floor(10000 + Math.random() * 90000); // 5 digits
-  return `${username}${random}`;
-}
-
 @Injectable()
 export class AuthService {
   constructor(
@@ -28,18 +23,24 @@ export class AuthService {
   ) {}
 
   async signup(dto: SignupDto) {
-    const existing = await this.prisma.user.findUnique({
+    const emailExists = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
-    if (existing) throw new ConflictException('Email already in use');
+    if (emailExists)
+      throw new ConflictException('Email already in use');
+
+    const usernameExists = await this.prisma.user.findUnique({
+      where: { username: dto.username },
+    });
+    if (usernameExists)
+      throw new ConflictException('Username already in use');
 
     const passwordHash = await bcrypt.hash(dto.password, 10);
 
-    const baseUsername = dto.email.split('@')[0];
     const user = await this.prisma.user.create({
       data: {
         email: dto.email,
-        username: addRandomSuffix(baseUsername), //AUTO username
+        username: dto.username,
         passwordHash,
         isOnline: true,
       },

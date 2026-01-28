@@ -25,6 +25,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   const [repeatPassword, setRepeatPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [passwordValid, setPasswordValid] = useState(false);
+  const [username, setUsername] = useState("");
   const navigate = useNavigate();
   //password tools
   const [showPassword, setShowPassword] = useState(false);
@@ -55,6 +56,15 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
   }
 
   if (mode === "signup") {
+      if (!username.trim()) {
+        showNotification("⚠ Username is required.");
+        return;
+      }
+
+      if (username.length < 3) {
+        showNotification("⚠ Username must be at least 3 characters.");
+        return;
+      }
       if (!passwordValid) {
         showNotification("⚠ Password does not meet all requirements.");
         return;
@@ -70,34 +80,38 @@ const AuthModal: React.FC<AuthModalProps> = ({ mode, onClose }) => {
     }
 
     try {
-    const res = await fetch(`/api/auth/${mode}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-    const data = await res.json();
-	if (data.requires2FA && data.userId) {
-		setRequires2FA(true);
-		setTempUserId(data.userId);
-		return; // display TOTP screen
-	}
+        const res = await fetch(`/api/auth/${mode}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          mode === "signup"
+            ? { email, password, username }
+            : { email, password }
+        ),
+      });
+        const data = await res.json();
+      if (data.requires2FA && data.userId) {
+        setRequires2FA(true);
+        setTempUserId(data.userId);
+        return; // display TOTP screen
+      }
 
-    if (!res.ok) {
-      showNotification(`⚠ ${data.message || "Something went wrong"}`);
-      return;
-    }
+      if (!res.ok) {
+        showNotification(`⚠ ${data.message || "Something went wrong"}`);
+        return;
+      }
 
-    if (data.statusCode && data.statusCode >= 400) {
-      // error → stay in the page
-      showNotification(`⚠ ${data.message || "Something went wrong"}`);
-      return; // stop redirect
-    }
+      if (data.statusCode && data.statusCode >= 400) {
+        // error → stay in the page
+        showNotification(`⚠ ${data.message || "Something went wrong"}`);
+        return; // stop redirect
+      }
 
-    // if good → redirect in profile
-    localStorage.setItem("user", JSON.stringify(data));
-    localStorage.setItem("token", data.access_token);
-    navigate("/profile");
-    onClose();
+      // if good → redirect in profile
+      localStorage.setItem("user", JSON.stringify(data));
+      localStorage.setItem("token", data.access_token);
+      navigate("/profile");
+      onClose();
   } catch (err) {
     // console.error("Error sending request:", err);
     showNotification("⚠ Something went wrong. Please try again.");
@@ -177,7 +191,7 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
 		) : (
 		<>
         <h2>{mode === "signup" ? "Sign Up" : "Login"}</h2>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <label htmlFor="email">Email</label>
           <input
             type="email"
@@ -189,6 +203,24 @@ const handleTotpSubmit = async (e: React.FormEvent) => {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
+
+          {mode === "signup" && (
+              <>
+                <label htmlFor="username">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="Username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  minLength={3}
+                  maxLength={20}
+                  required
+                />
+              </>
+            )}
+
           <label htmlFor="password">Password</label>
           <div className="password-field">
           <input

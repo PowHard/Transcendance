@@ -1,9 +1,14 @@
-import { IsEmail, IsString, MinLength,  Matches } from 'class-validator';
+import { IsEmail, IsString, MinLength, MaxLength, Matches } from 'class-validator';
 
 // Validates the request body for POST /auth/signup endpoint.
 export class SignupDto {
   @IsEmail()
   email: string;
+
+  @IsString()
+  @MinLength(3)
+  @MaxLength(20)
+  username: string;
 
   @IsString()
   @MinLength(6)
