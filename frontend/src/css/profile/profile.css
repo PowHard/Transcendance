@@ -67,3 +67,12 @@
   transform: none;
   z-index: 2;
 }
+
+.logout-top-bottom {
+  position: fixed; 
+  top: 75px;
+  right: 20px;
+  left: auto; 
+  transform: none;
+  z-index: 2;
+}
