@@ -14,6 +14,12 @@ import { LoginDto, SignupDto } from './auth.dto';
  * @description Handles user registration, login, and JWT token generation.
  *              Uses Prisma for database operations and bcrypt for password hashing.
  */
+
+function addRandomSuffix(username: string): string {
+  const random = Math.floor(10000 + Math.random() * 90000); // 5 digits
+  return `${username}${random}`;
+}
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -29,10 +35,11 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.password, 10);
 
+    const baseUsername = dto.email.split('@')[0];
     const user = await this.prisma.user.create({
       data: {
         email: dto.email,
-        username: dto.email.split('@')[0], //AUTO username
+        username: addRandomSuffix(baseUsername), //AUTO username
         passwordHash,
         isOnline: true,
       },
@@ -54,9 +61,9 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
-    if (user.isOnline) {
-      throw new BadRequestException('User already logged in from another session');
-    }
+    // if (user.isOnline) {
+    //   throw new BadRequestException('User already logged in from another session');
+    // }
     const ok = await bcrypt.compare(dto.password, user.passwordHash);
     if (!ok) {
       throw new UnauthorizedException('Invalid credentials');
