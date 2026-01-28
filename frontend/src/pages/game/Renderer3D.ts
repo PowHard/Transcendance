@@ -35,6 +35,7 @@ export class Renderer3D {
     ballMesh: THREE.Mesh;
     tableMesh: THREE.Group;
 
+    //consts
     private tableCache?: THREE.Group;
     private leftPaddleCache?: THREE.Mesh;
     private rightPaddleCache?: THREE.Mesh;
@@ -43,6 +44,15 @@ export class Renderer3D {
     private paddlesConstZ: number;
     private halfHeight: number;
     private halfWidth: number;
+    private CAMERA_START = new THREE.Vector3(0, 260, 0);
+    private CAMERA_END = new THREE.Vector3(-260, 360, 260);
+    private cameraCountdownStarted = false;
+
+    //camera
+    private cameraAnimProgress = 0; // 0 → 1
+    private cameraAnimating = false;
+    private ANIM_DURATION = 0;
+    private FRAME_TIME = 0;
 
     constructor(container: HTMLCanvasElement) {
         //base init
@@ -51,6 +61,8 @@ export class Renderer3D {
         this.paddlesConstZ = 0;
         this.halfHeight = 0;
         this.halfWidth = 0;
+        this.ANIM_DURATION = 3;
+        this.FRAME_TIME = 60 * this.ANIM_DURATION;
 
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
@@ -98,6 +110,31 @@ export class Renderer3D {
         this.scene.add(this.ballMesh);
     }
 
+    startCameraCountdownAnimation() {
+        this.cameraAnimProgress = 0;
+        this.cameraAnimating = true;
+    }
+
+    cameraAnimation() {
+        // Camera animation during 3s countdown
+        if (this.cameraAnimating) {
+            // deltaTime approximatif (si ton render est appelé ~60fps)
+            this.cameraAnimProgress += 1 / this.FRAME_TIME;
+
+            const t = Math.min(this.cameraAnimProgress, 1);
+            const smoothT = t * t * (3 - 2 * t);
+            // interpolation de la position
+            this.camera.position.y = THREE.MathUtils.lerp(this.CAMERA_START.y, this.CAMERA_END.y, smoothT);
+            this.camera.position.z = THREE.MathUtils.lerp(this.CAMERA_START.z, this.CAMERA_END.z, smoothT);
+
+            // la caméra regarde toujours le centre
+            this.camera.lookAt(0, 0, 0);
+
+            if (smoothT >= 1) {
+                this.cameraAnimating = false;
+            }
+        }
+    }
     // Creates the table with a central rectangle and connecting lines
     createTable(width: number, height: number) {
         const group = new THREE.Group();
@@ -185,6 +222,17 @@ export class Renderer3D {
             this.halfHeight = height / 2;
         }
 
+        if (state.phase === "IDLE" && this.cameraCountdownStarted) {
+            this.cameraCountdownStarted = false;
+            this.cameraAnimating = false;
+            this.camera.position.set(0, 260, 0);
+            this.camera.lookAt(0, 0, 0);
+        }
+        else if (state.phase === "COUNTDOWN" && !this.cameraCountdownStarted) {
+            this.startCameraCountdownAnimation();
+            this.cameraCountdownStarted = true;
+        }
+        this.cameraAnimation();
         // Recreate table every frame (could optimize by only updating on resize)
         if (this.tableMesh.children.length === 0) {
             const table = this.getTable(width, height);
