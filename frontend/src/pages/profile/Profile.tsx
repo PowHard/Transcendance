@@ -16,7 +16,8 @@ const Profile: React.FC = () => {
   
   useEffect(() => {
       if (!localStorage.getItem("user")) {
-        navigate("/");
+        // navigate("/");
+        window.location.href = "/";
       }
     }, [navigate]);
 
@@ -32,7 +33,8 @@ const Profile: React.FC = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     setIsOnline(false);
-    navigate("/");
+    // navigate("/");
+    window.location.href = "/";
   };
 
     return (

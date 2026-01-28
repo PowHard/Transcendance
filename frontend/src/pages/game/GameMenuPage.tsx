@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../../css/game/gameButton.css";
 import "../../css/game/gamePage.css";
 import "../../css/game/gameMenu.css";
@@ -11,23 +11,24 @@ type Dimension = "2D" | "3D";
 export default function GameMenuPage() {
     const navigate = useNavigate();
 
-    const [hoveredMode, setHoveredMode] = useState<"VsAI" | "VsGuest" | null>(null);
     const [selectedMode, setSelectedMode] = useState<"VsAI" | "VsGuest" | null>(null);
 
     const [dimension, setDimension] = useState<Dimension | null>(null);
 
     const [step, setStep] = useState<1 | 2>(1);
 
-    const startGame = (mode: "VsAI" | "VsGuest") => {
-        if (!dimension)
-            return;
-        navigate("/game/play", {
-            state: { mode, dimension },
-        });
-    };
+    useEffect(() => {
+        const alreadyReloaded = sessionStorage.getItem("menuReloaded");
+
+        if (!alreadyReloaded) {
+            sessionStorage.setItem("menuReloaded", "true");
+            window.location.reload();
+        }
+    }, []);
 
     const goToProfile = () => {
-        navigate("/profile");
+        // navigate("/profile");
+        window.location.href = "/profile";
     };
 
     const goToStats = () => {
