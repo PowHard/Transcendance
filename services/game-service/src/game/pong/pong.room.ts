@@ -59,7 +59,10 @@ export class PongRoom {
 
             tickCount++;
             if (tickCount % PongRoom.EMIT_EVERY_N_TICK === 0) {
-                io.to(roomId).emit("game_state", this.engine.state);
+                io.to(roomId).emit("game_state", {
+                    ...this.engine.state,
+                    countdown: Math.ceil(this.engine.state.countdown),
+                });                         
             }
 
             if (this.engine.state.phase === "FINISHED" && !this.resultSaved) {
