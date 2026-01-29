@@ -49,6 +49,9 @@ export class Renderer3D {
     private cameraAnimating = false;
     private ANIM_DURATION = 0;
     private FRAME_TIME = 0;
+    private activate_camera = false;
+    private cameraAngle = 0;
+    private cameraInput = { leftA: false, rightD: false, leftArrow: false, rightArrow: false };
 
     constructor(container: HTMLCanvasElement) {
         //base init
@@ -57,8 +60,10 @@ export class Renderer3D {
         this.paddlesConstZ = 0;
         this.halfHeight = 0;
         this.halfWidth = 0;
-        this.ANIM_DURATION = 3;
+        this.ANIM_DURATION = 1;
         this.FRAME_TIME = 60 * this.ANIM_DURATION;
+        window.addEventListener("keydown", this.onCameraKeyDown);
+        window.addEventListener("keyup", this.onCameraKeyUp);
 
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
@@ -104,6 +109,67 @@ export class Renderer3D {
         this.scene.add(this.ballMesh);
     }
 
+    //camera movement
+    private onCameraKeyDown = (e: KeyboardEvent) => {
+        switch (e.key) {
+        case "a":
+            this.cameraInput.leftA = true;
+            break;
+        case "d":
+            this.cameraInput.rightD = true;
+            break;
+        case "ArrowLeft":
+            this.cameraInput.leftArrow = true;
+            break;
+        case "ArrowRight":
+            this.cameraInput.rightArrow = true;
+            break;
+    }
+    };
+
+    private onCameraKeyUp = (e: KeyboardEvent) => {
+        switch (e.key) {
+        case "a":
+            this.cameraInput.leftA = false;
+            break;
+        case "d":
+            this.cameraInput.rightD = false;
+            break;
+        case "ArrowLeft":
+            this.cameraInput.leftArrow = false;
+            break;
+        case "ArrowRight":
+            this.cameraInput.rightArrow = false;
+            break;
+    }
+    };
+
+    updateCameraRotation(state: GameState) {
+        if (state.phase !== "RUNNING") return;
+
+        const rotationSpeed = 0.02;
+        const radius = 260;     // distance autour du plateau
+        const height = 360;     // hauteur fixe de la caméra
+
+        // Contrôle manuel gauche/droite
+        const wantsLeft = this.cameraInput.leftA || this.cameraInput.leftArrow;
+        const wantsRight = this.cameraInput.rightD || this.cameraInput.rightArrow;
+        if (wantsLeft === wantsRight) return;
+        if (wantsLeft) {
+            this.cameraAngle -= rotationSpeed;
+        } else {
+            this.cameraAngle += rotationSpeed;
+        }
+
+        // Orbite horizontale autour du centre
+        this.camera.position.x = Math.sin(this.cameraAngle) * radius;
+        this.camera.position.z = Math.cos(this.cameraAngle) * radius;
+        this.camera.position.y = height;
+
+        // Toujours regarder le centre du plateau
+        this.camera.lookAt(0, 0, 0);
+    }
+
     startCameraCountdownAnimation() {
         this.cameraAnimProgress = 0;
         this.cameraAnimating = true;
@@ -134,7 +200,7 @@ export class Renderer3D {
         const group = new THREE.Group();
 
         // Base plane blanc
-        const geometry = new THREE.PlaneGeometry(width * 1.05, height);
+        const geometry = new THREE.PlaneGeometry(width * 1.025, height);
         const material = new THREE.MeshStandardMaterial({ color: WHITE, side: THREE.DoubleSide });
         const plane = new THREE.Mesh(geometry, material);
         plane.rotation.x = -Math.PI / 2;
@@ -262,7 +328,6 @@ export class Renderer3D {
         }
 
         if (state.phase === "IDLE" && this.cameraCountdownStarted) {
-            this.cameraCountdownStarted = false;
             this.cameraAnimating = false;
             this.camera.position.set(0, 260, 0);
             this.camera.lookAt(0, 0, 0);
@@ -272,6 +337,10 @@ export class Renderer3D {
             this.cameraCountdownStarted = true;
         }
         this.cameraAnimation();
+        if (state.phase === "RUNNING" && !this.activate_camera)
+            this.activate_camera = true;
+        if (this.activate_camera)
+            this.updateCameraRotation(state);
         // Recreate table every frame (could optimize by only updating on resize)
         if (this.tableMesh.children.length === 0) {
             const table = this.getTable(width, height);
