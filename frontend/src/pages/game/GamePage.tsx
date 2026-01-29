@@ -118,6 +118,7 @@ export default function GamePage() {
 
                                 {dimension === "3D" && (
                                     <>
+                                        <li>You can change the camera angle with "A" and "D" key.</li>
                                         <li>3D perspective affects ball depth.</li>
                                         <li>Depth perception matters for defense.</li>
                                     </>
