@@ -27,8 +27,8 @@ export default function GameMenuPage() {
     }, []);
 
     const goToProfile = () => {
-        // navigate("/profile");
-        window.location.href = "/profile";
+        navigate("/profile");
+        // window.location.href = "/profile";
     };
 
     const goToStats = () => {
