@@ -1,7 +1,7 @@
 NAME            := ft_transcendence
 PROJECT         := $(NAME)
 COMPOSE_FILE    := docker-compose.yml
-DOCKER_COMPOSE  := docker-compose
+DOCKER_COMPOSE  := docker compose
 
 GREEN   := \033[1;32m
 BLUE    := \033[1;34m
