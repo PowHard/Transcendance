@@ -1,5 +1,6 @@
 import * as THREE from "three"; 
 import type { GameState } from "./types";
+import wood_texture from "../../assets/avatars/wood_texture.jpg";
 
 // =======================
 // 🎨 ARCADE SPACE PALETTE
@@ -9,9 +10,8 @@ import type { GameState } from "./types";
 const BACKGROUND      = 0x050814; // deep night blue
 
 // Table colors
-const TABLE_BASE      = 0x0b1026; // dark blue
-const TABLE_CENTER    = 0x3b1c5a; // space purple
-const TABLE_LINES     = 0x7fdfff; // light cyan/purple
+const BLACK           = 0x000000; // black
+const WHITE           = 0xffffff; // white
 
 // Paddles colors
 const PADDLE_MAIN     = 0x00e5ff; // neon cyan
@@ -19,10 +19,6 @@ const PADDLE_EMISSIVE = 0x006677; // cyan glow
 
 // Ball colors
 const BALL_MAIN       = 0xfff27a; // light yellow
-
-// Lights
-const NEON_LIGHT      = 0x6f2cff; // neon purple
-const AMBIENT_LIGHT   = 0x1a1f3a; // very soft blue/purple
 
 export class Renderer3D {
     scene: THREE.Scene;
@@ -35,6 +31,7 @@ export class Renderer3D {
     ballMesh: THREE.Mesh;
     tableMesh: THREE.Group;
 
+    //consts
     private tableCache?: THREE.Group;
     private leftPaddleCache?: THREE.Mesh;
     private rightPaddleCache?: THREE.Mesh;
@@ -43,6 +40,18 @@ export class Renderer3D {
     private paddlesConstZ: number;
     private halfHeight: number;
     private halfWidth: number;
+    private CAMERA_START = new THREE.Vector3(0, 260, 0);
+    private CAMERA_END = new THREE.Vector3(-260, 360, 260);
+    private cameraCountdownStarted = false;
+
+    //camera
+    private cameraAnimProgress = 0; // 0 → 1
+    private cameraAnimating = false;
+    private ANIM_DURATION = 0;
+    private FRAME_TIME = 0;
+    private activate_camera = false;
+    private cameraAngle = 0;
+    private cameraInput = { leftA: false, rightD: false, leftArrow: false, rightArrow: false };
 
     constructor(container: HTMLCanvasElement) {
         //base init
@@ -51,6 +60,10 @@ export class Renderer3D {
         this.paddlesConstZ = 0;
         this.halfHeight = 0;
         this.halfWidth = 0;
+        this.ANIM_DURATION = 1;
+        this.FRAME_TIME = 60 * this.ANIM_DURATION;
+        window.addEventListener("keydown", this.onCameraKeyDown);
+        window.addEventListener("keyup", this.onCameraKeyUp);
 
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(BACKGROUND);
@@ -69,19 +82,17 @@ export class Renderer3D {
         this.renderer = new THREE.WebGLRenderer({ canvas: container, antialias: true });
 
         // Neon directional light
-        const light = new THREE.DirectionalLight(NEON_LIGHT, 1);
+        const light = new THREE.DirectionalLight(WHITE, 1);
         light.position.set(0, 50, 50);
         this.scene.add(light);
+        const ambient = new THREE.AmbientLight(WHITE, 0.8); // blanc plus intense
+        this.scene.add(ambient);
 
         // Ball highlight light (for extra glow)
-        const ballLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        const ballLight = new THREE.DirectionalLight(WHITE, 0.6);
         ballLight.position.set(0, 80, 0);
         ballLight.castShadow = true;
         this.scene.add(ballLight);
-
-        // Ambient light for soft illumination
-        const ambient = new THREE.AmbientLight(AMBIENT_LIGHT, 0.5);
-        this.scene.add(ambient);
 
         // Initialize table group (empty for now)
         this.tableMesh = new THREE.Group();
@@ -98,45 +109,176 @@ export class Renderer3D {
         this.scene.add(this.ballMesh);
     }
 
+    //camera movement
+    private onCameraKeyDown = (e: KeyboardEvent) => {
+        switch (e.key) {
+        case "a":
+            this.cameraInput.leftA = true;
+            break;
+        case "d":
+            this.cameraInput.rightD = true;
+            break;
+        case "ArrowLeft":
+            this.cameraInput.leftArrow = true;
+            break;
+        case "ArrowRight":
+            this.cameraInput.rightArrow = true;
+            break;
+    }
+    };
+
+    private onCameraKeyUp = (e: KeyboardEvent) => {
+        switch (e.key) {
+        case "a":
+            this.cameraInput.leftA = false;
+            break;
+        case "d":
+            this.cameraInput.rightD = false;
+            break;
+        case "ArrowLeft":
+            this.cameraInput.leftArrow = false;
+            break;
+        case "ArrowRight":
+            this.cameraInput.rightArrow = false;
+            break;
+    }
+    };
+
+    updateCameraRotation(state: GameState) {
+        if (state.phase !== "RUNNING") return;
+
+        const rotationSpeed = 0.02;
+        const radius = 260;     // distance autour du plateau
+        const height = 360;     // hauteur fixe de la caméra
+
+        // Contrôle manuel gauche/droite
+        const wantsLeft = this.cameraInput.leftA || this.cameraInput.leftArrow;
+        const wantsRight = this.cameraInput.rightD || this.cameraInput.rightArrow;
+        if (wantsLeft === wantsRight) return;
+        if (wantsLeft) {
+            this.cameraAngle -= rotationSpeed;
+        } else {
+            this.cameraAngle += rotationSpeed;
+        }
+
+        // Orbite horizontale autour du centre
+        this.camera.position.x = Math.sin(this.cameraAngle) * radius;
+        this.camera.position.z = Math.cos(this.cameraAngle) * radius;
+        this.camera.position.y = height;
+
+        // Toujours regarder le centre du plateau
+        this.camera.lookAt(0, 0, 0);
+    }
+
+    startCameraCountdownAnimation() {
+        this.cameraAnimProgress = 0;
+        this.cameraAnimating = true;
+    }
+
+    cameraAnimation() {
+        // Camera animation during 3s countdown
+        if (this.cameraAnimating) {
+            // deltaTime approximatif (si ton render est appelé ~60fps)
+            this.cameraAnimProgress += 1 / this.FRAME_TIME;
+
+            const t = Math.min(this.cameraAnimProgress, 1);
+            const smoothT = t * t * (3 - 2 * t);
+            // interpolation de la position
+            this.camera.position.y = THREE.MathUtils.lerp(this.CAMERA_START.y, this.CAMERA_END.y, smoothT);
+            this.camera.position.z = THREE.MathUtils.lerp(this.CAMERA_START.z, this.CAMERA_END.z, smoothT);
+
+            // la caméra regarde toujours le centre
+            this.camera.lookAt(0, 0, 0);
+
+            if (smoothT >= 1) {
+                this.cameraAnimating = false;
+            }
+        }
+    }
     // Creates the table with a central rectangle and connecting lines
     createTable(width: number, height: number) {
         const group = new THREE.Group();
 
-        // Base plane
-        const geometry = new THREE.PlaneGeometry(width, height);
-        const material = new THREE.MeshStandardMaterial({ color: TABLE_BASE, side: THREE.DoubleSide });
+        // Base plane blanc
+        const geometry = new THREE.PlaneGeometry(width * 1.025, height);
+        const material = new THREE.MeshStandardMaterial({ color: WHITE, side: THREE.DoubleSide });
         const plane = new THREE.Mesh(geometry, material);
-        plane.rotation.x = -Math.PI / 2; // horizontal plane
+        plane.rotation.x = -Math.PI / 2;
         group.add(plane);
 
-        // Smaller central rectangle to give 3D illusion
-        const centerWidth = width * 0.6;
-        const centerHeight = height * 0.6;
-        const centerGeo = new THREE.PlaneGeometry(centerWidth, centerHeight);
-        const centerMat = new THREE.MeshStandardMaterial({ color: TABLE_CENTER, side: THREE.DoubleSide });
-        const centerPlane = new THREE.Mesh(centerGeo, centerMat);
-        centerPlane.position.y = 0.1; // slightly above base
-        centerPlane.rotation.x = -Math.PI / 2;
-        group.add(centerPlane);
-
-        // Lines connecting outer rectangle to center rectangle
-        const lineMat = new THREE.LineBasicMaterial({ color: TABLE_LINES });
+        // Ligne pointillée noire au milieu
         const points = [
-            new THREE.Vector3(-width/2, 0.11, -height/2),
-            new THREE.Vector3(-centerWidth/2, 0.11, -centerHeight/2),
-            new THREE.Vector3(width/2, 0.11, -height/2),
-            new THREE.Vector3(centerWidth/2, 0.11, -centerHeight/2),
-            new THREE.Vector3(-width/2, 0.11, height/2),
-            new THREE.Vector3(-centerWidth/2, 0.11, centerHeight/2),
-            new THREE.Vector3(width/2, 0.11, height/2),
-            new THREE.Vector3(centerWidth/2, 0.11, centerHeight/2),
+            new THREE.Vector3(0, 0.5, -height / 2), // bas
+            new THREE.Vector3(0, 0.5, height / 2)   // haut
         ];
+        const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+        const lineMaterial = new THREE.LineDashedMaterial({
+            color: BLACK,
+            dashSize: 5,
+            gapSize: 5,
+            linewidth: 2
+        });
+        const line = new THREE.Line(lineGeometry, lineMaterial);
+        line.computeLineDistances();
+        group.add(line);
 
-        for (let i=0; i<points.length; i+=2){
-            const geom = new THREE.BufferGeometry().setFromPoints([points[i], points[i+1]]);
-            const line = new THREE.Line(geom, lineMat);
-            group.add(line);
-        }
+        // Bordures volumineuses
+        const borderHeight = 20;
+        const borderThickness = 15;
+        // Loader de textures
+        const textureLoader = new THREE.TextureLoader();
+        const woodTexture = textureLoader.load(wood_texture);
+
+        // Répétition pour que le bois soit proportionné
+        woodTexture.wrapS = THREE.RepeatWrapping;
+        woodTexture.wrapT = THREE.RepeatWrapping;
+
+        // Ajuste la répétition selon la taille de tes bordures
+        woodTexture.repeat.set(2, 1); // 2 fois horizontalement, 1 verticalement
+
+        // Matériau avec texture bois
+        const borderMaterial = new THREE.MeshStandardMaterial({ map: woodTexture });
+
+        // Bord gauche
+        const leftBorderGeom = new THREE.BoxGeometry(borderThickness, borderHeight, height + borderThickness * 2);
+        const leftBorder = new THREE.Mesh(leftBorderGeom, borderMaterial);
+        leftBorder.position.set(-width / 2 - borderThickness / 2, borderHeight / 2, 0);
+        group.add(leftBorder);
+
+        // Bord haut
+        const topBorderGeom = new THREE.BoxGeometry(width, borderHeight, borderThickness);
+        const topBorder = new THREE.Mesh(topBorderGeom, borderMaterial);
+        topBorder.position.set(0, borderHeight / 2, -height / 2 - borderThickness / 2);
+        group.add(topBorder);
+
+        // Dupliquer et miroir pour bord droit et bas
+        const rightBorder = leftBorder.clone();
+        rightBorder.position.x *= -1; // miroir horizontal
+        group.add(rightBorder);
+
+        const bottomBorder = topBorder.clone();
+        bottomBorder.position.z *= -1; // miroir vertical
+        group.add(bottomBorder);
+
+        // Bordures "zones de but" (noires)
+        const goalHeight = borderHeight / 2;       // moitié basse
+        const goalMaterial = new THREE.MeshStandardMaterial({ color: BLACK });
+
+        // Bord gauche - zone de but
+        const leftGoalGeom = new THREE.BoxGeometry(borderThickness, goalHeight, height);
+        const leftGoal = new THREE.Mesh(leftGoalGeom, goalMaterial);
+        leftGoal.position.set(
+            -width / 2 - borderThickness / 2 + 1,      // même X que la bordure
+            goalHeight / 2,                         // centré sur la moitié basse
+            0                                      // centré Z
+        );
+        group.add(leftGoal);
+
+        // Bord droit - zone de but
+        const rightGoal = leftGoal.clone();
+        rightGoal.position.x *= -1;               // miroir horizontal
+        group.add(rightGoal);
+
         return group;
     }
 
@@ -148,7 +290,7 @@ export class Renderer3D {
 
     private getPaddleMesh(paddle: { width: number; height: number }): THREE.Mesh {
         return new THREE.Mesh(
-            new THREE.BoxGeometry(paddle.width, 5, paddle.height * 1.2),
+            new THREE.BoxGeometry(paddle.width, 10, paddle.height * 1.1),
             new THREE.MeshStandardMaterial({
                 color: PADDLE_MAIN,
                 emissive: PADDLE_EMISSIVE,
@@ -185,6 +327,20 @@ export class Renderer3D {
             this.halfHeight = height / 2;
         }
 
+        if (state.phase === "IDLE" && this.cameraCountdownStarted) {
+            this.cameraAnimating = false;
+            this.camera.position.set(0, 260, 0);
+            this.camera.lookAt(0, 0, 0);
+        }
+        else if (state.phase === "COUNTDOWN" && !this.cameraCountdownStarted) {
+            this.startCameraCountdownAnimation();
+            this.cameraCountdownStarted = true;
+        }
+        this.cameraAnimation();
+        if (state.phase === "RUNNING" && !this.activate_camera)
+            this.activate_camera = true;
+        if (this.activate_camera)
+            this.updateCameraRotation(state);
         // Recreate table every frame (could optimize by only updating on resize)
         if (this.tableMesh.children.length === 0) {
             const table = this.getTable(width, height);
