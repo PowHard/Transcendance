@@ -15,7 +15,7 @@ services:
   api-gateway:
     build: ./services/api-gateway
     container_name: api-gateway
-    command: sh -lc "yarn install && yarn start:dev"
+    command: sh -lc "yarn start"
     working_dir: /app
     env_file:
       - .env
@@ -32,15 +32,17 @@ services:
   user-service:
     build: ./services/user-service
     container_name: user-service
-    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
+    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start"
     working_dir: /app
     env_file:
       - .env
     environment:
       DATABASE_URL: ${USER_DATABASE_URL}
     depends_on:
-      - postgres
-      - vault
+      postgres:
+          condition: service_healthy
+      vault:
+          condition: service_healthy
     volumes:
       - ./services/user-service:/app
       - /app/node_modules
@@ -50,15 +52,17 @@ services:
   game-service:
     build: ./services/game-service
     container_name: game-service
-    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start:dev"
+    command: sh -lc "yarn prisma:generate && yarn prisma migrate deploy && yarn start"
     working_dir: /app
     env_file:
       - .env
     environment:
       DATABASE_URL: ${GAME_DATABASE_URL}
     depends_on:
-      - postgres
-      - vault
+      postgres:
+          condition: service_healthy
+      vault:
+          condition: service_healthy
     volumes:
       - ./services/game-service:/app
       - /app/node_modules
@@ -80,8 +84,8 @@ services:
     image: nginx:1.27-alpine
     container_name: nginx
     ports:
-      - "80:80"
-      - "443:443"
+      - "8080:80"
+      - "8443:443"
     volumes:
       - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
       - tls_certs:/etc/nginx/certs:ro
@@ -98,6 +102,7 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
+    profiles: ["monitoring"]
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
     volumes:
@@ -113,8 +118,14 @@ services:
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
+    profiles: ["monitoring"]
     env_file:
       - .env
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:3000/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
     volumes:
       - grafana_data:/var/lib/grafana
       - ./services/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -128,8 +139,9 @@ services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
+    profiles: ["monitoring"]
     ports:
-      - "8080:8080"
+      - "8082:8080"
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:rw
@@ -143,8 +155,9 @@ services:
   node_exporter:
     image: prom/node-exporter:latest
     container_name: node_exporter
+    profiles: ["monitoring"]
     ports:
-     - "9100:9100"
+     - "19100:9100"
     networks:
      - app
     depends_on:
@@ -161,6 +174,11 @@ services:
       - app
     depends_on:
       - vault
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
 
 
   vault:
@@ -182,6 +200,7 @@ services:
     timeout: 3s
     retries: 10 # number of retries before return unhealthy
     start_period: 10s
+
 
 volumes:
   pgdata:

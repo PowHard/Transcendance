@@ -1,9 +1,3 @@
-/**
- * @brief Terms of Service page component for ft_transcendence
- * @description Displays the complete terms of service outlining user obligations,
- *              prohibited conduct, intellectual property, and legal disclaimers.
- */
-
 import "../../css/legal/Legal.css";
 
 /**
@@ -17,7 +11,7 @@ export default function TermsOfService() {
 	  {/** @brief Content card with glassmorphism effect */}
 	  <div className="legal-content">
 		<h1>Terms of Service</h1>
-		<p className="last-updated">Last updated: December 2025</p>
+		<p className="last-updated">Last updated: january 2026</p>
 
 		<section>
 		  <h2>1. Acceptance of Terms</h2>
@@ -37,11 +31,9 @@ export default function TermsOfService() {
 			ft_transcendence is a web-based gaming platform that provides:
 		  </p>
 		  <ul>
-			<li>Online multiplayer games</li> {/*TEMP*/}
 			<li>User profiles and customization</li>
-			<li>Real-time chat and messaging between users</li> {/*TEMP*/}
-			<li>Game statistics, leaderboards, and match history</li>
-			<li>Social features including friend lists and user interactions</li> {/*TEMP*/}
+			<li>Game statistics, and match history</li>
+			<li>Friend lists</li>
 		  </ul>
 		</section>
 
@@ -73,10 +65,34 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>4. User Conduct</h2>
+		  <h2>4. Two-Factor Authentication</h2>
+		  <p>
+			We offer optional two-factor authentication (2FA) to enhance your account security.
+			When using 2FA:
+		  </p>
+		  <ul>
+			<li>You are responsible for maintaining access to your authenticator app</li>
+			<li>We cannot recover your account if you lose access to your 2FA device</li>
+			<li>You can disable 2FA at any time while logged into your account</li>
+		  </ul>
+		</section>
+
+		<section>
+		  <h2>5. Session Restrictions</h2>
+		  <p>To ensure account security and fair gameplay:</p>
+		  <ul>
+			<li>Only one active session per account is allowed at a time</li>
+			<li>Logging in from a new device will prevent access from previous sessions</li>
+			<li>You must properly log out when finished using the Service</li>
+			<li>Sessions are managed using secure tokens stored in your browser</li>
+		  </ul>
+		</section>
+
+		<section>
+		  <h2>6. User Conduct</h2>
 		  <p>When using our Service, you agree NOT to:</p>
 
-		  <h3>4.1 General Prohibitions</h3>
+		  <h3>6.1 General Prohibitions</h3>
 		  <ul>
 			<li>Violate any applicable laws or regulations</li>
 			<li>Infringe upon the rights of others</li>
@@ -84,38 +100,60 @@ export default function TermsOfService() {
 			<li>Transmit any malware, viruses, or harmful code</li>
 		  </ul>
 
-		  <h3>4.2 Gaming Conduct</h3>
+		  <h3>6.2 Gaming Conduct</h3>
 		  <ul>
 			<li>Use cheats, exploits, automation software, bots, or hacks</li>
-			<li>Manipulate game outcomes or rankings fraudulently</li>
+			<li>Manipulate game outcomes</li>
 			<li>Intentionally disconnect or abandon games to avoid losses</li>
 			<li>Exploit bugs or glitches instead of reporting them</li>
-			<li>Engage in match-fixing or collusion with other players</li>
+			<li>Engage in match-fixing</li>
 		  </ul>
 
-		  <h3>4.3 Social Conduct</h3>
+		</section>
+
+		<section>
+		  <h2>7. Game Rules</h2>
+
+		  <h3>7.1 Pong Game</h3>
+		  <p>The Service provides a Pong game with the following rules:</p>
 		  <ul>
-			<li>Harass, bully, threaten, or intimidate other users</li>
-			<li>Send spam, unsolicited messages, or advertisements</li>
-			<li>Use offensive, discriminatory, or hateful language</li>
-			<li>Share inappropriate, explicit, or illegal content</li>
-			<li>Impersonate other users or staff members</li>
-			<li>Share personal information of others without consent</li>
+			<li>Games are played to a score of 5 points</li>
+			<li>Available game modes: Player vs AI, Player vs Guest</li>
+			<li>Match results are automatically recorded upon completion</li>
+			<li>Disconnecting during a game may result in a loss being recorded</li>
+		  </ul>
+
+		  <h3>7.2 Statistics and History</h3>
+		  <p>
+			Your game statistics (wins, losses, win rate) and match history are tracked
+			and displayed on your profile. These statistics reflect your actual gameplay
+			performance.
+		  </p>
+		</section>
+
+		<section>
+		  <h2>8. Real-Time Gameplay</h2>
+		  <p>Our games use real-time WebSocket technology. By playing, you acknowledge:</p>
+		  <ul>
+			<li>A stable internet connection is required for optimal gameplay</li>
+			<li>Network latency may affect game performance</li>
+			<li>Disconnections during gameplay may result in game loss</li>
+			<li>Game data is transmitted in real-time but not stored after the session ends</li>
 		  </ul>
 		</section>
 
 		<section>
-		  <h2>5. User Content</h2>
+		  <h2>9. User Content</h2>
 
-		  <h3>5.1 Your Content</h3>
+		  <h3>9.1 Your Content</h3>
 		  <p>
 			You retain ownership of content you submit, post, or display on the Service
-			(such as profile information, avatars, and chat messages). By submitting content,
+			(such as profile information and avatars). By submitting content,
 			you grant us a non-exclusive, worldwide, royalty-free license to use, display,
 			and distribute such content within the Service.
 		  </p>
 
-		  <h3>5.2 Content Standards</h3>
+		  <h3>9.2 Content Standards</h3>
 		  <p>Your content must not:</p>
 		  <ul>
 			<li>Be illegal, harmful, threatening, abusive, or harassing</li>
@@ -124,15 +162,36 @@ export default function TermsOfService() {
 			<li>Contain software viruses or any harmful code</li>
 		  </ul>
 
-		  <h3>5.3 Content Removal</h3>
+		  <h3>9.3 Content Removal</h3>
 		  <p>
 			We reserve the right to remove any content that violates these Terms or that we
 			find objectionable, without prior notice.
 		  </p>
+
+		  <h3>9.4 Avatar Guidelines</h3>
+		  <p>When uploading a profile avatar:</p>
+		  <ul>
+			<li>Accepted formats: JPG, JPEG, and PNG only</li>
+			<li>Images must not contain offensive, explicit, or illegal content</li>
+			<li>Images must not impersonate other users or public figures</li>
+			<li>We reserve the right to remove inappropriate avatars without notice</li>
+			<li>A default avatar will be used if you do not upload one</li>
+		  </ul>
 		</section>
 
 		<section>
-		  <h2>6. Intellectual Property</h2>
+		  <h2>10. Friend System</h2>
+		  <p>The Service allows you to connect with other users through our friend system:</p>
+		  <ul>
+			<li>You can add friends using their username</li>
+			<li>Your online status is visible to your friends</li>
+			<li>You can remove friends at any time from your friend list</li>
+			<li>Adding a friend makes your username visible to them</li>
+		  </ul>
+		</section>
+
+		<section>
+		  <h2>11. Intellectual Property</h2>
 		  <p>
 			The Service and its original content (excluding user content), features, and
 			functionality are owned by the ft_transcendence team and are protected by
@@ -144,40 +203,39 @@ export default function TermsOfService() {
 		  </p>
 		</section>
 
-		{/** @brief Section 7: Reference to privacy policy and GDPR rights */}
 		<section>
-		  <h2>7. Privacy and Data Protection</h2>
+		  <h2>12. Privacy and Data Protection</h2>
 		  <p>
 			Your use of the Service is also governed by our Privacy Policy. Please review
 			our <a href="/privacy-policy">Privacy Policy</a> to understand our data practices.
 		  </p>
 		  <p>
 			Under the General Data Protection Regulation (GDPR), you have specific rights
-			regarding your personal data, including the right to access, rectify, delete,
-			and port your data. You also have the right to lodge a complaint with the CNIL
+			regarding your personal data, including the right to rectify and delete your data.
+			You also have the right to lodge a complaint with the CNIL
 			(Commission Nationale de l'Informatique et des Libertés) if you believe your
 			rights have been violated.
 		  </p>
 		</section>
 
 		<section>
-		  <h2>8. Disclaimers</h2>
+		  <h2>13. Disclaimers</h2>
 
-		  <h3>8.1 Service Availability</h3>
+		  <h3>13.1 Service Availability</h3>
 		  <p>
 			The Service is provided "as is" and "as available" without warranties of any kind.
 			We do not guarantee that the Service will be uninterrupted, secure, or error-free.
 		  </p>
 
-		  <h3>8.2 Game Results</h3>
+		  <h3>13.2 Game Results</h3>
 		  <p>
-			We are not responsible for game outcomes, rankings, or statistics. Technical issues
+			We are not responsible for game outcomes, or statistics. Technical issues
 			may occasionally affect game results.
 		  </p>
 		</section>
 
 		<section>
-		  <h2>9. Limitation of Liability</h2>
+		  <h2>14. Limitation of Liability</h2>
 		  <p>
 			To the maximum extent permitted by law, the ft_transcendence team shall not be
 			liable for any indirect, incidental, special, consequential, or punitive damages,
@@ -193,7 +251,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>10. Indemnification</h2>
+		  <h2>15. Indemnification</h2>
 		  <p>
 			You agree to defend, indemnify, and hold harmless the ft_transcendence team from
 			any claims, damages, losses, or expenses arising from your use of the Service or
@@ -202,7 +260,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>11. Modifications to Service</h2>
+		  <h2>16. Modifications to Service</h2>
 		  <p>
 			We reserve the right to modify, suspend, or discontinue the Service (or any part
 			thereof) at any time, with or without notice. We shall not be liable to you or
@@ -211,7 +269,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>12. Changes to Terms</h2>
+		  <h2>17. Changes to Terms</h2>
 		  <p>
 			We reserve the right to modify these Terms at any time. We will notify users of
 			any material changes by posting the new Terms on this page and updating the
@@ -224,7 +282,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>13. Governing Law</h2>
+		  <h2>18. Governing Law</h2>
 		  <p>
 			These Terms shall be governed by and construed in accordance with the laws of
 			France, without regard to its conflict of law provisions.
@@ -232,7 +290,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>14. Severability</h2>
+		  <h2>19. Severability</h2>
 		  <p>
 			If any provision of these Terms is found to be unenforceable or invalid, that
 			provision shall be limited or eliminated to the minimum extent necessary, and
@@ -241,7 +299,7 @@ export default function TermsOfService() {
 		</section>
 
 		<section>
-		  <h2>15. Contact Us</h2>
+		  <h2>20. Contact Us</h2>
 		  <p>
 			If you have any questions about these Terms of Service, please contact us at:
 		  </p>
@@ -253,8 +311,19 @@ export default function TermsOfService() {
 		</section>
 
 		{/** @brief Navigation link to return to homepage */}
-		<div className="back-link">
+		{/* <div className="back-link">
 		  <a href="/">Back to Home</a>
+		</div> */}
+		<div className="back-link">
+		  <a
+		    href="#"
+		    onClick={(e) => {
+		      e.preventDefault();
+		      window.close();
+		    }}
+		  >
+		    Back to Home
+		  </a>
 		</div>
 	  </div>
 	</div>

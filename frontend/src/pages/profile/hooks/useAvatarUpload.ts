@@ -12,7 +12,6 @@ export function useAvatarUpload(url: string) {
 
     setLoading(true);
     try {
-      console.log("Uploading avatar file:", file.name, file.size, file.type);
       const res = await fetch(url, {
         method: 'PUT', 
         headers: {
@@ -20,12 +19,11 @@ export function useAvatarUpload(url: string) {
         },
         body: formData,
       });
-      console.log("Upload response status:", res.status);
       if (!res.ok) throw new Error('Upload failed');
       setLoading(false);
     } catch (err) {
       setLoading(false);
-      console.error(err);
+    //   console.error(err);
       throw err;
     }
   };

@@ -35,7 +35,6 @@
   }
 }
 
-
 .side-score {
   display: flex;
   align-items: center;
@@ -110,7 +109,7 @@
   inset: 0;
 
   background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
 
   display: flex;
   justify-content: center;
@@ -165,3 +164,28 @@
   margin-top: 16px;
   align-items: center;
 }
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+img,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../../css/landpage/ImageFortnite.css";
-import DiscordImage from "../../assets/avatars/fortnite.png";
-import DiscordImage2 from "../../assets/avatars/fortnite.avif";
+import DiscordImage from "../../assets/avatars/landpage1.png";
+import DiscordImage2 from "../../assets/avatars/landpage2.png";
 
 import AuthModal from "./AuthModal";
 

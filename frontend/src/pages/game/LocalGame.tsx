@@ -3,6 +3,7 @@ import "../../css/game/game.css";
 import "../../css/game/gameButton.css";
 import { InputController } from "./InputController";
 import { Renderer } from "./Renderer";
+import { Renderer3D } from "./Renderer3D";
 import { getSocket } from "./socket";
 import type { GameState } from "./types";
 
@@ -11,11 +12,12 @@ type GameMode = "VsAI" | "VsGuest";
 type Props = {
     mode: GameMode;
     username: string;
+    dimension?: 2 | 3;
 };
 
-export default function LocalGame({ mode, username }: Props) {
+export default function LocalGame({ mode, username, dimension = 2}: Props) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const rendererRef = useRef<Renderer | null>(null);
+    const rendererRef = useRef<Renderer | Renderer3D | null>(null);
 
     // we keep state ONLY for rendering/UI
     const stateRef = useRef<GameState | null>(null);
@@ -26,7 +28,12 @@ export default function LocalGame({ mode, username }: Props) {
     useEffect(() => {
         const socket = getSocket();
         const canvas = canvasRef.current!;
-        const renderer = new Renderer(canvas);
+        let renderer;
+        if (dimension === 2) {
+            renderer = new Renderer(canvas);
+        } else {
+            renderer = new Renderer3D(canvas);
+        }
         rendererRef.current = renderer;
 
         const leftInput = new InputController({ up: "w", down: "s" });
@@ -42,9 +49,11 @@ export default function LocalGame({ mode, username }: Props) {
         socket.on("game_state", (state: GameState) => {
             stateRef.current = state;
 
-            // resize canvas once
-            canvas.width = state.table.width;
-            canvas.height = state.table.height;
+            if (dimension === 2) {
+                // resize canvas once
+                canvas.width = state.table.width;
+                canvas.height = state.table.height;
+            }
 
             renderer.render(state);
             forceRender(v => v + 1);

@@ -2,7 +2,7 @@ import { Module } from "@nestjs/common";
 import { GameController } from "./game.controller";
 import { GameService } from "./game.service";
 import { PrismaService } from "../../prisma/prisma.service";
-import { PongGateway } from "./pong/pong.gatewat";
+import { PongGateway } from "./pong/pong.gateway";
 
 @Module({
     controllers: [GameController],

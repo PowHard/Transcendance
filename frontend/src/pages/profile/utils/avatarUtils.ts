@@ -18,7 +18,7 @@ export const uploadAvatar = async (file: File, token: string): Promise<string> =
 
     return data.avatarUrl; // return URL
   } catch (err) {
-    console.error("Error uploading avatar:", err);
+    // console.error("Error uploading avatar:", err);
     return "/uploads/avatars/default.png"; // fallback
   }
 };

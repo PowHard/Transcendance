@@ -18,6 +18,7 @@ const Box1: React.FC = () => {
 	const [savedUsername, setSavedUsername] = useState(false);
 	const [savedEmail, setSavedEmail] = useState(false);
 	const [isOnlineLocal, setIsOnlineLocal] = useState(true);
+  const [notification, setNotification] = useState<string | null>(null);
 	// 2FA States
 	const [twoFAEnabled, setTwoFAEnabled] = useState(false);
 	const [qrCode, setQrCode] = useState<string | null>(null); //Stock qrCode receive by the back
@@ -40,10 +41,9 @@ const Box1: React.FC = () => {
         });
 
         if (!res.ok) {
-          console.error("Failed to fetch user info");
+          // console.error("Failed to fetch user info");
           return;
         }
-        console.log("Fetch status:", res.status);
         const data = await res.json();
         setUsername(data.username ?? "");
         setEmail(data.email ?? "");
@@ -58,20 +58,21 @@ const Box1: React.FC = () => {
         if (!avatarRes.ok) throw new Error("Failed to fetch avatar");
 
         const blob = await avatarRes.blob();
-        //console.log(blob.type, blob.size);
-
         const imageUrl = URL.createObjectURL(blob);
         setAvatar(imageUrl);
-
-        //console.log("Response data:", data);
-
       } catch (err) {
-        console.error("Error fetching user info:", err);
+        // console.error("Error fetching user info:", err);
+    	showNotification(`⚠ ${err || "Something went wrong."}`);
       }
     };
 
     fetchMe();
   }, []);
+
+  const showNotification = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 5000); // 5 sec
+  };
 
   // --- Save username/email to backend ---
   const saveUsername = async (username: string) => {
@@ -89,20 +90,14 @@ const Box1: React.FC = () => {
       });
 
       const data = await res.json();
-      console.log("Fetch status:", res.status);
-      console.log("Response data:", data);
-
     if (!res.ok) {
-      console.error('Failed to update username:', data.message);
+      showNotification(`⚠ ${data.message || "Something went wrong."}`);
+      //console.error('Failed to update username:', data.message);
       return;
     }
-
     // for the sign tick
     setSavedUsername(true);
     setTimeout(() => setSavedUsername(false), 1500);
-
-    console.log('Updated user:', data);
-
     // update localStorage
     const stored = localStorage.getItem('user');
     const parsed = stored ? JSON.parse(stored) : {};
@@ -110,10 +105,10 @@ const Box1: React.FC = () => {
     }
     catch (err)
     {
-      console.error(err);
+      // console.error(err);
+    	showNotification(`⚠ ${err || "Something went wrong in username sesssion."}`);
     }
   };
-
 
   const saveEmail = async (email: string) => {
   const token = localStorage.getItem('token');
@@ -131,14 +126,13 @@ const Box1: React.FC = () => {
   
   const data = await res.json();
   if (!res.ok) {
-    console.error('Failed to update email:', data.message);
+    showNotification(`⚠ ${data.message || "Something went wrong."}`);
+    //console.error('Failed to update email:', data.message);
     return;
   }
   // for the sign
   setSavedEmail(true);
   setTimeout(() => setSavedEmail(false), 1500);
-
-  console.log('Updated user:', data);
 
   //update localStorage
   const stored = localStorage.getItem('user');
@@ -146,7 +140,8 @@ const Box1: React.FC = () => {
   localStorage.setItem('user', JSON.stringify({ ...parsed, email: data.email }));
 
    } catch (err) {
-    console.error(err);
+    // console.error(err);
+        showNotification(`⚠ ${err || "Something went wrong."}`);
     }
 };
 
@@ -164,12 +159,10 @@ const Box1: React.FC = () => {
 			});
 			const data = await res.json(); // Convert JSON response
 			if (!res.ok) {
-				alert(data.message || "Failed to enable 2FA");
+				// alert(data.message || "Failed to enable 2FA");
 				return;
 			}
 			// setQrCode(data.QRCode); //URL qrCode
-			console.log("2FA Enable response:", data);
-			
 			if (data.otpauthUrl) {
 				const qrCodeDataUrl = await QRCode.toDataUrl(data.otpauthUrl);
 				setQrCode(qrCodeDataUrl);
@@ -179,8 +172,8 @@ const Box1: React.FC = () => {
 			setShowQrSetup(true); // trigger display qrCode in JSX
 		}
 		catch (err) {
-			console.error("Error enabling 2FA:", err);
-			alert("Error enabling 2FA");
+			// console.error("Error enabling 2FA:", err);
+        	showNotification(`⚠ ${err || "Something went wrong."}`);
 		}
 	}
 
@@ -210,8 +203,10 @@ const Box1: React.FC = () => {
 			alert("2FA activated successfully!");
 		}
 		catch (err) {
-			console.error("Error verifying 2FA:", err);
-			alert("Verification error");
+			// console.error("Error verifying 2FA:", err);
+			// alert("Verification error");
+        	showNotification(`⚠ ${err || "Something went wrong."}`);
+
 		}
 	}
 
@@ -238,7 +233,7 @@ const Box1: React.FC = () => {
 			alert("2FA disabled successfully");
 		}
 		catch (err) {
-			console.error("Error disabling 2FA:", err);
+			// console.error("Error disabling 2FA:", err);
 			alert("Error disabling 2FA");
 		}
 	};
@@ -257,21 +252,19 @@ const Box1: React.FC = () => {
     
     try {
     await uploadAvatar(file);
-    console.log("Fetching updated avatar from /api/avatar/me");
     const avatarRes = await fetch("/api/avatar/me", { // refresh avatar
       headers: { Authorization: `Bearer ${token}` },
     });
-    console.log("Avatar fetch status:", avatarRes.status);
     if (!avatarRes)
     {
       throw new Error("Failed to fetch /me");
     }
 
     const blob = await avatarRes.blob();
-    console.log("Avatar blob type:", blob.type, "size:", blob.size);
     setAvatar(URL.createObjectURL(blob));
     } catch (err) {
-        console.error("Fetch profile error:", err);
+        // console.error("Fetch profile error:", err);
+        alert("Fetch profile error");
     }
 
   };
@@ -296,7 +289,7 @@ const Box1: React.FC = () => {
       alert("Error: " + (data.message || "Cannot delete account."));
     }
   } catch (err) {
-    console.error(err);
+    // console.error(err);
     alert("Please try again.");
   }
 };
@@ -315,6 +308,11 @@ const Box1: React.FC = () => {
           />
         </label>
       </div>
+
+      {/* Toast notification */}
+      {notification && (
+       <div className="notification-toast">{notification}</div>
+      )}
 
       {/* Username (optional, editable) */}
       <div className="field">
@@ -342,6 +340,16 @@ const Box1: React.FC = () => {
 
       {/* Status */}
       <div className="status">
+        <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
+        {isOnlineLocal ? "Online" : "Offline"}
+      </div>
+      {/* Delete Account */}
+      <div className="field delete-account mt-4">
+          <button className="btn-delete" onClick={handleDeleteAccount}>
+            Delete Account
+          </button>
+      </div>
+      {/* 2FA */}
 		<div className="twofa-section">
 		  <h3>Two-Factor Authentication</h3>
 		  
@@ -404,15 +412,6 @@ const Box1: React.FC = () => {
     </div>
   )}
 </div>
-        <span className={`dot ${isOnlineLocal ? "online" : "offline"}`} />
-        {isOnlineLocal ? "Online" : "Offline"}
-      </div>
-      {/* Delete Account */}
-      <div className="field delete-account mt-4">
-          <button className="btn-delete" onClick={handleDeleteAccount}>
-            Delete Account
-          </button>
-      </div>
     </div>
   );
 };

@@ -14,6 +14,7 @@ import { LoginDto, SignupDto } from './auth.dto';
  * @description Handles user registration, login, and JWT token generation.
  *              Uses Prisma for database operations and bcrypt for password hashing.
  */
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -22,17 +23,24 @@ export class AuthService {
   ) {}
 
   async signup(dto: SignupDto) {
-    const existing = await this.prisma.user.findUnique({
+    const emailExists = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
-    if (existing) throw new ConflictException('Email already in use');
+    if (emailExists)
+      throw new ConflictException('Email already in use');
+
+    const usernameExists = await this.prisma.user.findUnique({
+      where: { username: dto.username },
+    });
+    if (usernameExists)
+      throw new ConflictException('Username already in use');
 
     const passwordHash = await bcrypt.hash(dto.password, 10);
 
     const user = await this.prisma.user.create({
       data: {
         email: dto.email,
-        username: dto.email.split('@')[0], //AUTO username
+        username: dto.username,
         passwordHash,
         isOnline: true,
       },
@@ -54,9 +62,9 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
-    if (user.isOnline) {
-      throw new BadRequestException('User already logged in from another session');
-    }
+    // if (user.isOnline) {
+    //   throw new BadRequestException('User already logged in from another session');
+    // }
     const ok = await bcrypt.compare(dto.password, user.passwordHash);
     if (!ok) {
       throw new UnauthorizedException('Invalid credentials');

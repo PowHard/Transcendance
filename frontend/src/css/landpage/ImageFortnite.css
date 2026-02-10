@@ -22,25 +22,25 @@
   background: rgba(76, 110, 245, 0.05);
   padding: 8px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: floatRotate 4s ease-in-out infinite;
+  /* animation: floatRotate 4s ease-in-out infinite; */
   position: relative;
   cursor: pointer;
 }
 
 /* Hover effect */
-.animated-image:hover {
+/* .animated-image:hover {
   transform: translateY(-12px) rotate(-3deg) scale(1.05);
   box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5;
-}
+} */
 
 /* Floating + slight rotation */
-@keyframes floatRotate {
+/* @keyframes floatRotate {
   0% { transform: translateY(0px) rotate(0deg); }
   25% { transform: translateY(-6px) rotate(-1deg); }
   50% { transform: translateY(-10px) rotate(1deg); }
   75% { transform: translateY(-6px) rotate(-1deg); }
   100% { transform: translateY(0px) rotate(0deg); }
-}
+} */
 
 /* Neon particles around image */
 .animated-image::before,
@@ -56,21 +56,21 @@
   transform: translate(-50%, -50%);
   opacity: 0.8;
   pointer-events: none;
-  animation: neonParticle 2s infinite ease-in-out;
+  /* animation: neonParticle 2s infinite ease-in-out; */
 }
 
-.animated-image::after {
+/* .animated-image::after {
   animation-delay: 1s;
-}
+} */
 
 /* Particle movement animation */
-@keyframes neonParticle {
+/* @keyframes neonParticle {
   0% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; }
   25% { transform: translate(-50%, -50%) scale(0.8) translateX(-15px) translateY(-10px); opacity: 0.6; }
   50% { transform: translate(-50%, -50%) scale(1.2) translateX(10px) translateY(-15px); opacity: 0.8; }
   75% { transform: translate(-50%, -50%) scale(0.9) translateX(15px) translateY(10px); opacity: 0.7; }
-  100% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; }
-}
+  100% { transform: translate(-50%, -50%) scale(1) translateX(0) translateY(0); opacity: 0.8; } 
+}*/
 
 /* start now buttom  */
 .start-now-button {
@@ -85,18 +85,18 @@
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
-  animation: pulseButton 2s infinite alternate;
+  /* animation: pulseButton 2s infinite alternate; */
 }
 
 /* Hover effect */
-.start-now-button:hover {
+/* .start-now-button:hover {
   transform: scale(1.1) translateY(-3px);
   box-shadow: 0 0 20px #4c6ef5, 0 0 40px #a5d8ff, 0 0 60px #4c6ef5;
   background: linear-gradient(90deg, #a5d8ff, #4c6ef5);
-}
+} */
 
 /* Pulsing neon animation */
-@keyframes pulseButton {
+/* @keyframes pulseButton {
   0% {
     box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
   }
@@ -105,5 +105,43 @@
   }
   100% {
     box-shadow: 0 0 10px #4c6ef5, 0 0 20px #a5d8ff;
+  }
+} */
+
+@media (max-width: 768px) {
+
+  .image-container {
+    margin-top: 80px;
+    padding: 0 12px;
+  }
+
+  .images-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .animated-image {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+    padding: 6px;
+  }
+
+  .animated-image:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .animated-image::before,
+  .animated-image::after {
+    display: none;
+  }
+
+  .start-now-button {
+    margin-top: 40px;
+    width: 100%;
+    font-size: 18px;
+    padding: 16px;
+    border-radius: 14px;
   }
 }

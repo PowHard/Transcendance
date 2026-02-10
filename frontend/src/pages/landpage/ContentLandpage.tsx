@@ -6,11 +6,22 @@ import "../../css/landpage/textboxWelcome.css";
 const ContentLandpage: React.FC = () => {
   return (
       <div className="text-box">
-        <p>Transcendence is a modern, real-time Pong game built as a full web application.</p>
-        <p>Challenge friends in fast-paced matches, climb the leaderboards, and join tournaments.</p>
-        <p>Built with cutting-edge web technologies, it combines multiplayer gameplay, networking, and secure design.</p>
-        <p>Experience arcade-style fun with floating avatars, dynamic backgrounds, and interactive gameplay.</p>
-  </div>
+      <p>
+        Welcome to transcendence, a modern, full-stack web platform built around a real-time 1v1 multiplayer Pong experience.
+      </p>
+
+      <p>
+        Play, compete in real time, and explore a platform designed with performance, security, and collaboration in mind.
+      </p>
+
+      <p>
+        Developed as part of the 42 curriculum, this project combines a responsive frontend, a backend API, and a structured database architecture.
+      </p>
+
+      <p>
+        Create your profile, authenticate securely, and dive into an arcade-style experience that blends classic gameplay with modern web technologies.
+      </p>
+    </div>
   );
 };
 

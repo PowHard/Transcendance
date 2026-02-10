@@ -16,7 +16,8 @@ const Profile: React.FC = () => {
   
   useEffect(() => {
       if (!localStorage.getItem("user")) {
-        navigate("/");
+        // navigate("/");
+        window.location.href = "/";
       }
     }, [navigate]);
 
@@ -32,7 +33,12 @@ const Profile: React.FC = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     setIsOnline(false);
-    navigate("/");
+    // navigate("/");
+    window.location.href = "/";
+  };
+
+    const handleGameStat = async () => {
+      navigate("/game/stats")
   };
 
     return (
@@ -43,6 +49,9 @@ const Profile: React.FC = () => {
           {/* Logout button */}
           <button className="logout-button logout-top-right" onClick={handleLogout}>
             Log Out
+          </button>
+          <button className="logout-button logout-top-bottom" onClick={handleGameStat}>
+            Game Stat
           </button>
             <div className="boxes-container">
               <Box1 setIsOnline={setIsOnline} />

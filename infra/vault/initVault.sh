@@ -2,20 +2,21 @@
 
 vault server -config=config.hcl & # & is back ground
 
-sleep 5
+until vault status 2>/dev/null; [ $? -eq 0 ] || [ $? -eq 2 ]; do sleep 1; done
+
 
 # Security barrier creation
-if ! vault operator init -format=json > /vault/data/init.json; then
-	echo "Vault key initialisation"
+if vault status 2>&1 | grep -q "Sealed.*true"; then
+	echo "Vault already initialized, skipping init"
+elif ! vault operator init -format=json > /vault/data/init.json; then
+    echo "Init failed"; exit 1
 fi
+
 
 if  [ ! -f /vault/data/init.json ]; then
     echo "Error: init.json not found"
     exit 1
 fi
-
-UNSEAL_KEY1=$(jq -r '.unseal_keys_b64[0]' /vault/data/init.json)
-echo "Key1: $UNSEAL_KEY1"
 
 # research key to Unseal vault
 UNSEAL_KEY1=$(jq -r '.unseal_keys_b64[0]' /vault/data/init.json)

@@ -31,7 +31,7 @@
   border-radius: 10px;
 
 
-  animation: floatExtreme 6s ease-in-out infinite;
+  /* animation: floatExtreme 6s ease-in-out infinite; */
   transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
 }
 
@@ -39,21 +39,38 @@
   font-size: clamp(1rem, 2.5vw, 1.5rem);
 }
 
-@keyframes floatExtreme {
+/* @keyframes floatExtreme {
   0%   { transform: translateY(0px) rotate(0deg); }
   25%  { transform: translateY(-10px) rotate(1deg); }
   50%  { transform: translateY(-5px) rotate(-1deg); }
   75%  { transform: translateY(8px) rotate(2deg); }
   100% { transform: translateY(0px) rotate(0deg); }
-}
+} */
 
-.box:nth-child(1) { animation-delay: 0s; }
+/* .box:nth-child(1) { animation-delay: 0s; }
 .box:nth-child(2) { animation-delay: 0.5s; }
-.box:nth-child(3) { animation-delay: 1s; }
+.box:nth-child(3) { animation-delay: 1s; } */
 
 /* Hover effect – pop out + glow */
-.box:hover {
+/* .box:hover {
   transform: translateY(-12px) scale(1.1) rotate(0deg);
   background-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 0 15px rgba(255,255,255,0.3);
+} */
+
+@media (max-width: 768px) {
+  .box {
+    flex: none;
+    width: 90%;
+  }
+}
+
+@media (max-width: 360px) {
+  .box {
+    font-size: 1.4rem;
+  }
+
+  .box p {
+    font-size: 0.95rem;
+  }
 }

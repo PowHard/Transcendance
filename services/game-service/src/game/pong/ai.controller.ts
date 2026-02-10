@@ -14,9 +14,14 @@ export class AIController
 	private reactionCooldown = 0; // cooldown before recalculating target
 	private targetY: number = 0;   // vertical position the paddle tries to reach
 	private fatigue = 0;           // fatigue level affecting precision
-	private initialDistanceToBall: number | null = null; // anticipation bias
+	private distanceToBall: number | null = null; // anticipation bias
 	private isFirstReturn = false; // true for first return after scoring
 	private lastBallVX = 0;        // tracks ball horizontal direction between frames
+	private cornerMargin: number = 0;
+	private	paddleCenterMin: number = 0;
+	private	paddleCenterMax: number = 0;
+	private	PlayerMarginSide: number = 0;
+	private	AiMarginSide: number = 0;
 	
 	/**
 	 * Computes AI paddle movement for the current frame.
@@ -31,7 +36,7 @@ export class AIController
 		{
 			this.fatigue = 0;
 			this.reactionCooldown = 0;
-			this.initialDistanceToBall = null;
+			this.distanceToBall = null;
 			this.targetY = state.table.height / 2;
 			return { up: false, down: false };
 		}
@@ -41,13 +46,16 @@ export class AIController
 		// -----------------------------
 		// Ball detection zone
 		// -----------------------------
-		const PlayerMarginSide = state.table.width / 2 - state.table.width / 15;	// player side - 1/15
-		const AiMarginSide  = state.table.width - state.table.width / 5;			// AI side - 1/5
-		if (!(PlayerMarginSide < ball.x && ball.x <= AiMarginSide))
+		if (!this.PlayerMarginSide)
+		{
+			this.PlayerMarginSide = state.table.width / 2 - state.table.width / 15;	// player side - 1/15
+			this.AiMarginSide = state.table.width - state.table.width / 5;			// AI side - 1/5
+		}
+		if (!(this.PlayerMarginSide < ball.x && ball.x <= this.AiMarginSide))
 		{
 			// Ball far away: reset anticipation
 			if (ball.vx < 0)
-				this.initialDistanceToBall = null;
+				this.distanceToBall = null;
 			return { up: false, down: false };
 		}
 
@@ -59,13 +67,13 @@ export class AIController
 			// New point starts
 			this.isFirstReturn = true;
 			this.fatigue = 0;
-			this.initialDistanceToBall = null;
+			this.distanceToBall = null;
 		}
 		else if (this.isFirstReturn && ball.vx < 0)
 		{
 			// Ball going away: end first return
 			this.isFirstReturn = false;
-			this.initialDistanceToBall = null;
+			this.distanceToBall = null;
 		}
 		this.lastBallVX = state.ball.vx;
 
@@ -100,26 +108,28 @@ export class AIController
 			else
 			{
 				// Predict where the ball will intersect paddle X
-				const timeToPaddle = (paddle.x - ball.x) / ball.vx;
-				let predictedY = ball.y + ball.vy * timeToPaddle;
+				const timeToPaddle = ball.y + ball.vy * ((paddle.x - ball.x) / ball.vx);
+				let predictedY = timeToPaddle;
 				// Wall bounce correction
 				const h = state.table.height;
 				while (predictedY < 0 || predictedY > h)
 					predictedY = predictedY < 0 ? -predictedY : h * 2 - predictedY;
 				// Apply safety offset based on initial distance
-				if (this.initialDistanceToBall === null)
-					this.initialDistanceToBall = (ball.y + ball.vy * timeToPaddle) - paddleCenter;
-				const distanceToBall = this.initialDistanceToBall!;
-				predictedY += -Math.sign(distanceToBall) * Math.min(Math.abs(distanceToBall) * 0.5, paddle.height * 0.5);
+				if (this.distanceToBall === null)
+					this.distanceToBall = (timeToPaddle) - paddleCenter;
+				predictedY += -Math.sign(this.distanceToBall) * Math.min(Math.abs(this.distanceToBall) * 0.5, paddle.height * 0.5);
 
 				// Corner handling
-				const cornerMargin = paddle.height * 0.75;
-				const paddleCenterMin = paddle.height / 4;
-				const paddleCenterMax = state.table.height - paddle.height / 4;
-				if (predictedY <= cornerMargin)
-					this.targetY = paddleCenterMin;
-				else if (predictedY >= state.table.height - cornerMargin)
-					this.targetY = paddleCenterMax;
+				if (!this.cornerMargin)
+				{
+					this.cornerMargin = paddle.height * 0.75;
+					this.paddleCenterMin = paddle.height / 4;
+					this.paddleCenterMax = state.table.height - this.paddleCenterMin;
+				}
+				if (predictedY <= this.cornerMargin)
+					this.targetY = this.paddleCenterMin;
+				else if (predictedY >= state.table.height - this.cornerMargin)
+					this.targetY = this.paddleCenterMax;
 				else
 					this.targetY = predictedY + (Math.random() * 2 - 1) * errorMargin;
 			}

@@ -24,17 +24,17 @@
     0 0 40px #ff00ff;
 
   /* neon flicker animation */
-  animation: neon-flicker 1.5s infinite alternate;
+  /* animation: neon-flicker 1.5s infinite alternate; */
 }
 
-@keyframes neon-flicker {
+/* @keyframes neon-flicker {
   0% { text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
   20% { text-shadow: 0 0 3px #00f0ff, 0 0 6px #00f0ff, 0 0 12px #ff00ff, 0 0 24px #ff00ff; }
   40% { text-shadow: 0 0 7px #00f0ff, 0 0 14px #00f0ff, 0 0 28px #ff00ff, 0 0 56px #ff00ff; }
   60% { text-shadow: 0 0 4px #00f0ff, 0 0 8px #00f0ff, 0 0 16px #ff00ff, 0 0 32px #ff00ff; }
   80% { text-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff, 0 0 24px #ff00ff, 0 0 48px #ff00ff; }
   100% { text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
-}
+} */
 
 .logout-button {
   padding: 10px 20px;
@@ -53,15 +53,24 @@
   transition: all 0.25s ease;
 }
 
-.logout-button:hover {
+/* .logout-button:hover {
   color: #ff00ff;
   border-color: #ff00ff;
   box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
-}
+} */
 
 .logout-top-right {
   position: fixed; 
   top: 20px;
+  right: 20px;
+  left: auto; 
+  transform: none;
+  z-index: 2;
+}
+
+.logout-top-bottom {
+  position: fixed; 
+  top: 75px;
   right: 20px;
   left: auto; 
   transform: none;

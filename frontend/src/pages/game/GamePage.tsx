@@ -1,11 +1,11 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import LocalGame from "./LocalGame";
-import GameStatsPanel from "./GameStatsPanel";
+import LocalGame3D from "./LocalGame3D";
 import "../../css/game/gameButton.css";
-import "../../css/game/gamePage.css";
 
 type GameMode = "VsAI" | "VsGuest";
+type Dimension = "2D" | "3D";
 
 export default function GamePage() {
     const [username, setUsername] = useState("Player 1");
@@ -16,11 +16,12 @@ export default function GamePage() {
     const [rulesChecked, setRulesChecked] = useState(false);
     const [rulesAccepted, setRulesAccepted] = useState(false);
 
-    const [showStats, setShowStats] = useState(false);
+    const { mode, dimension } = location.state as {
+        mode?: GameMode;
+        dimension?: Dimension;
+    };
 
-    const mode = (location.state as { mode?: GameMode })?.mode;
-
-    if (!mode) {
+    if (!mode || !dimension) {
         navigate("/game/menu");
         return null;
     }
@@ -55,14 +56,14 @@ export default function GamePage() {
                     setUsername(data.username);
                 }
             } catch (err) {
-                console.error("Failed to fetch user", err);
+                if (import.meta.env.DEV) {
+                    console.error("Failed to fetch user", err);
+                }
             }
         };
 
         fetchMe();
     }, []);
-
-
 
     return (
         <div className="game-page">
@@ -90,12 +91,42 @@ export default function GamePage() {
                 {!rulesAccepted && (
                     <div className="rules-overlay">
                         <div className="rules-card">
-                            <h2>Game Rules</h2>
+                            <h2>{dimension} Pong Rules ({mode})</h2>
 
                             <ul className="rules-list">
                                 <li>First player to reach 5 points wins.</li>
-                                <li>Use your assigned keys to move your paddle.</li>
-                                <li>If you leave the match before the match finishes, the score will NOT be saved.</li>
+
+                                {mode == "VsAI" && (
+                                    <>
+                                        <li>Use "W" and "S" key to move your paddle.</li>
+                                    </>
+                                )}
+
+                                {mode == "VsGuest" && (
+                                    <>
+                                        <li>{username} will use "W" and "S" key to move the paddle.</li>
+                                        <li>Guest player will use "🡡" and "🡣" key to move the paddle.</li>
+                                    </>
+                                )}
+
+                                {dimension === "2D" && (
+                                    <>
+                                        <li>Classic 2D top-down Pong gameplay.</li>
+                                        <li>Ball speed increases gradually.</li>
+                                    </>
+                                )}
+
+                                {dimension === "3D" && (
+                                    <>
+                                        <li>You can change the camera angle with "A" and "D" key.</li>
+                                        <li>3D perspective affects ball depth.</li>
+                                        <li>Depth perception matters for defense.</li>
+                                    </>
+                                )}
+
+                                <li>
+                                    Leaving the match early will NOT save the score.
+                                </li>
                             </ul>
 
                             <label className="rules-checkbox">
@@ -121,34 +152,20 @@ export default function GamePage() {
                 )}
 
                 {/* GAME */}
-                {rulesAccepted && (
-                    <LocalGame
-                        mode={mode}
-                        username={username}
-                    />
+                {rulesAccepted && dimension === "2D" && (
+                    <LocalGame mode={mode} username={username} />
+                )}
+
+                {rulesAccepted && dimension === "3D" && (
+                    <LocalGame3D mode={mode} username={username} />
                 )}
 
                 {/* FOOTER */}
                 <div className="game-footer">
-                    <button
-                        className="game-btn"
-                        onClick={handleBackToMenu}
-                    >
+                    <button className="game-btn" onClick={handleBackToMenu}>
                         BACK TO GAME MENU
                     </button>
-                    <button
-                        className="game-btn secondary"
-                        onClick={() => setShowStats(v => !v)}
-                    >
-                        {showStats ? "HIDE GAME STATS" : "SEE GAME STATS"}
-                    </button>
                 </div>
-                {/* STATS PANEL */}
-                {showStats && (
-                    <div className="stats-wrapper">
-                        <GameStatsPanel username={username} />
-                    </div>
-                )}
             </div>
         </div>
     );
