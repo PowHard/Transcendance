@@ -47,11 +47,15 @@ clean: down
 	@$(DOCKER_COMPOSE) -p $(PROJECT) -f $(COMPOSE_FILE) down -v --remove-orphans
 	@echo "$(GREEN)✅ Project volumes removed.$(RESET)"
 
-# SAFE cleaning + local images
+# SAFE cleaning + local images + rm volume and container
 fclean: clean
 	@echo "$(RED)🧼 Removing $(NAME) local images...$(RESET)"
 	@$(DOCKER_COMPOSE) -p $(PROJECT) -f $(COMPOSE_FILE) down --rmi local --remove-orphans || true
 	@echo "$(GREEN)✅ Local images removed.$(RESET)"
+	@docker compose down -v && docker rm -f $$(docker ps -aq) 2>/dev/null; docker volume rm $$(docker volume ls -q) 2>/dev/null; docker network prune -f
+	@echo "$(GREEN)✅ All container are removed successfully.$(RESET)"
+
+
 
 # Only rebuild
 build:

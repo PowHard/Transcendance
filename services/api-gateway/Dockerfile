@@ -1,8 +1,13 @@
 FROM node:20-slim
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y --no-install-recommends curl jq && rm -rf /var/lib/apt/lists/*
+
 COPY package.json yarn.lock ./
 RUN yarn install
 
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 COPY . .
-CMD ["yarn", "start:dev"]
+ENTRYPOINT ["/entrypoint.sh"]

@@ -2,20 +2,19 @@
 
 vault server -config=config.hcl & # & is back ground
 
-until vault status 2>/dev/null; [ $? -eq 0 ] || [ $? -eq 2 ]; do sleep 1; done
+while true; do
+    vault status > /dev/null 2>&1
+    st=$?
+    [ "$st" -eq 0 ] || [ "$st" -eq 2 ] && break
+    sleep 1
+done
 
 
 # Security barrier creation
-if vault status 2>&1 | grep -q "Sealed.*true"; then
-	echo "Vault already initialized, skipping init"
+if [ -f /vault/data/init.json ]; then
+    echo "Vault already initialized, skipping init"
 elif ! vault operator init -format=json > /vault/data/init.json; then
     echo "Init failed"; exit 1
-fi
-
-
-if  [ ! -f /vault/data/init.json ]; then
-    echo "Error: init.json not found"
-    exit 1
 fi
 
 # research key to Unseal vault
@@ -63,10 +62,40 @@ vault write auth/approle/role/api-gateway \
 	token_max_ttl=4h 
 
 #Get SecretId (can be regenerated)
-vault write -f auth/approle/role/user-service/secret-id
-vault write -f auth/approle/role/game-service/secret-id
-vault write -f auth/approle/role/grafana/secret-id
-vault write -f auth/approle/role/api-gateway/secret-id
+# vault write -f auth/approle/role/user-service/secret-id
+# vault write -f auth/approle/role/game-service/secret-id
+# vault write -f auth/approle/role/grafana/secret-id
+# vault write -f auth/approle/role/api-gateway/secret-id
+
+mkdir -p /vault/data/credentials
+
+ROLE_ID=$(vault read -format=json auth/approle/role/user-service/role-id \
+  | jq -r '.data.role_id')
+SECRET_ID=$(vault write -format=json -f auth/approle/role/user-service/secret-id \
+  | jq -r '.data.secret_id')
+echo "$ROLE_ID"  > /vault/data/credentials/user-service-role-id
+echo "$SECRET_ID" > /vault/data/credentials/user-service-secret-id
+
+ROLE_ID=$(vault read -format=json auth/approle/role/game-service/role-id \
+  | jq -r '.data.role_id')
+SECRET_ID=$(vault write -format=json -f auth/approle/role/game-service/secret-id \
+  | jq -r '.data.secret_id')
+echo "$ROLE_ID"  > /vault/data/credentials/game-service-role-id
+echo "$SECRET_ID" > /vault/data/credentials/game-service-secret-id
+
+ROLE_ID=$(vault read -format=json auth/approle/role/api-gateway/role-id \
+  | jq -r '.data.role_id')
+SECRET_ID=$(vault write -format=json -f auth/approle/role/api-gateway/secret-id \
+  | jq -r '.data.secret_id')
+echo "$ROLE_ID"  > /vault/data/credentials/api-gateway-role-id
+echo "$SECRET_ID" > /vault/data/credentials/api-gateway-secret-id
+
+ROLE_ID=$(vault read -format=json auth/approle/role/grafana/role-id \
+  | jq -r '.data.role_id')
+SECRET_ID=$(vault write -format=json -f auth/approle/role/grafana/secret-id \
+  | jq -r '.data.secret_id')
+echo "$ROLE_ID"  > /vault/data/credentials/grafana-role-id
+echo "$SECRET_ID" > /vault/data/credentials/grafana-secret-id
 
 echo "Vault is ready"
 

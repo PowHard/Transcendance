@@ -96,7 +96,7 @@ This command will:
 🔹 Make the application accessible securely at:
 
 ```bash
-https://localhost
+https://localhost:8443/
 ```
 
 You can now open your browser and access the web app.
