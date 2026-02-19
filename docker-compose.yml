@@ -84,22 +84,7 @@ services:
       - vault
 
   nginx:
-    image: nginx:1.27-alpine
-    container_name: nginx
-    ports:
-      - "8080:80"
-      - "8443:443"
-    volumes:
-      - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
-      - tls_certs:/etc/nginx/certs:ro
-    depends_on:
-      - certs
-      - frontend
-      - api-gateway
-      - game-service
-      - vault
-    networks:
-      - app
+    
 
 
   prometheus:
@@ -203,6 +188,24 @@ services:
     timeout: 3s
     retries: 10 # number of retries before return unhealthy
     start_period: 10s
+
+   ModSecurity:
+    build: infra/ModSecurity
+    container_name: ModSecurity
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
+      - tls_certs:/etc/nginx/certs:ro
+    depends_on:
+      - certs
+      - frontend
+      - api-gateway
+      - game-service
+      - vault
+    networks:
+      - app
 
 
 volumes:
