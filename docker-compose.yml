@@ -83,10 +83,6 @@ services:
     depends_on:
       - vault
 
-  nginx:
-    
-
-
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
@@ -189,23 +185,32 @@ services:
     retries: 10 # number of retries before return unhealthy
     start_period: 10s
 
-   ModSecurity:
-    build: infra/ModSecurity
-    container_name: ModSecurity
-    ports:
-      - "8080:80"
-      - "8443:443"
-    volumes:
-      - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
-      - tls_certs:/etc/nginx/certs:ro
-    depends_on:
-      - certs
-      - frontend
-      - api-gateway
-      - game-service
-      - vault
-    networks:
-      - app
+  modsecurity:
+   build: infra/waf
+   container_name: ModSecurity
+   environment:
+    - MODSEC_RULE_ENGINE=On # Mod strict
+    - PARANOIA=1          # LVL of parania CRS (1-4)
+    - ANOMALY_INBOUND=5     # threshold Anomaly incomming request
+    - ANOMALY_OUTBOUND=4    # threshold Anomaly outgoing request
+   ports:
+     - "8080:80"
+     - "8443:443"
+   volumes:
+     - tls_certs:/etc/nginx/certs:ro
+   depends_on:
+     certs:
+      condition: service_completed_successfully
+     frontend:
+      condition: service_started
+     api-gateway:
+      condition: service_started
+     game-service:
+      condition: service_started
+     vault:
+      condition: service_healthy
+   networks:
+     - app
 
 
 volumes:

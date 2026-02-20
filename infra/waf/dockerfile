@@ -1,19 +1,6 @@
 FROM owasp/modsecurity-crs:nginx-alpine
 
-# Créer infra/waf/modsecurity.conf
-# Fichier de configuration principal ModSecurity : activer le moteur (SecRuleEngine On), définir le niveau de log, les limites de corps de requête.
+USER root
+RUN rm /etc/nginx/templates/conf.d/default.conf.template
+COPY default.conf /etc/nginx/conf.d/default.conf
 
-# Étape 3 — Créer infra/waf/crs-setup.conf
-# Paramétrer l'OWASP CRS : niveau de paranoïa (1-4), seuils d'anomalie inbound/outbound, exclusions si nécessaire.
-
-# Étape 4 — Créer infra/waf/nginx.conf
-# Configurer nginx du conteneur WAF : TLS (si option A), proxy_pass vers nginx interne ou services, inclure les directives ModSecurity.
-
-# Étape 5 — Injecter les fichiers dans le Dockerfile
-# COPY des fichiers de conf vers /etc/nginx/conf.d/ et /etc/modsecurity.d/.
-
-# Étape 6 — Adapter le docker-compose
-# Brancher le WAF dans la chaîne : soit rediriger les ports publics sur le WAF, soit faire passer nginx par le WAF.
-
-# Étape 7 — Tester en mode DetectionOnly d'abord
-# SecRuleEngine DetectionOnly → vérifier les logs avant de passer en On.
