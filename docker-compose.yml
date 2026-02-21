@@ -198,6 +198,12 @@ services:
      - "8443:443"
    volumes:
      - tls_certs:/etc/nginx/certs:ro
+   healthcheck:
+     test: ["CMD", "curl", "-fsk", "https://localhost/"]
+     interval: 10s
+     timeout: 5s
+     retries: 3
+     start_period: 10s
    depends_on:
      certs:
       condition: service_completed_successfully
