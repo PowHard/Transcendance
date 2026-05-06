@@ -1,11 +1,8 @@
 ![transcendence](transcendence.png)
 
-
-*This project has been created as part of the 42 curriculum by estepere, kgiannou, locagnio, ryada, and tboulogn.*
-
 # ft_transcendence
 
-## 📋 Table of Contents
+## Table of Contents
 - [Description](#description)
 - [Overview](#overview)
 - [Instructions](#instructions)
@@ -21,7 +18,7 @@
 
 ---
 
-# 🚀 Description <a id="description"></a>
+# Description <a id="description"></a>
 
 **ft_transcendence** is a full-stack web application developed as part of the 42 curriculum.
 The project consists of building a modern and secure web platform centered around a
@@ -35,7 +32,7 @@ a strong focus on security, maintain_attachability, and clean architecture.
 
 ---
 
-## 👀 Overview <a id="overview"></a>
+## Overview <a id="overview"></a>
 
 The goal of this project is to build a complete web application as a team, focusing on
 architecture, collaboration, and modern web technologies.
@@ -47,7 +44,7 @@ communication, and adaptability throughout the development process.
 
 ---
 
-# 🛠️ Instructions <a id="instructions"></a>
+# Instructions <a id="instructions"></a>
 
 ## Compilation
 
@@ -82,12 +79,12 @@ Create a `.env` file at the root of the repository using the provided example:
 cp .env.example .env
 ```
 
-## ▶️ Execution
+## Execution
 
 Once your environment is set up and `.env` is configured, you can run the entire
 application using the provided `Makefile`.
 
-### 🚀 Start the Application
+### Start the Application
 
 ```bash
 make
@@ -105,7 +102,7 @@ https://localhost:8443/
 You can now open your browser and access the web app.
 All frontend and backend services are running over HTTPS, and the browser console.
 
-### 🛑 Stop & Clean Up
+### Stop & Clean Up
 
 When you are done testing or developing, stop all services and remove containers
 with:
@@ -120,7 +117,7 @@ This command will:
 
 ---
 
-# 🧑‍🤝‍🧑 Team Information <a id="team-information"></a>
+# Team Information <a id="team-information"></a>
 
 | Member | Role(s) | Responsibilities |
 |--------|---------|-----------------|
@@ -132,7 +129,7 @@ This command will:
 
 ---
 
-# 📋 Project Management <a id="project-management"></a>
+# Project Management <a id="project-management"></a>
 
 - **Task Distribution:**  
   The team organized work by roles and responsibilities. Each member had clear ownership of features or modules, e.g., DevOps setup, game logic, frontend design, AI/graphics, security & documentation.
@@ -149,7 +146,7 @@ This command will:
   - Discord for daily communication, quick questions, and pair programming  
   - GitHub discussions for code review comments and feature proposals
 
-# 🛠️ Technical Stack <a id="technical-stack"></a>
+# Technical Stack <a id="technical-stack"></a>
 
 - **Frontend:**  
   - **React** (with modern SPA architecture) for a responsive and interactive user interface.  
@@ -180,13 +177,13 @@ This command will:
   - PostgreSQL was chosen for robust relational data handling, crucial for user and game data integrity.  
   - React + NestJS offers a modern, maintainable, and scalable full-stack architecture.
 
-# 🗄️ Database Schema <a id="database-schema"></a>
+# Database Schema <a id="database-schema"></a>
 
 This diagram shows the tables, relationships, and key fields for the Transcendence project.
 
 ![Database Schema](dbdiagram.png)
 
-# ✨ Features <a id="features"></a>
+# Features <a id="features"></a>
 
 | Feature                           | Team Member |
 |----------------------------------|-------------|
@@ -196,7 +193,7 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
 | Authentication / Security / Legal Pages | estepere |
 | User Services / UI             | kgiannou    |
 
-# 🧩 Modules <a id="modules"></a>
+# Modules <a id="modules"></a>
 
 | Module | Points | Description / Justification | Team Member(s) |
 |--------|--------|-----------------------------|----------------|
@@ -215,7 +212,7 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
 | 13. Backend as microservices | Major (2) | The backend was designed using a microservices architecture, where each service has a single and well-defined responsability. Core features such as user-service, game-service, frontend are handled by indeendent services that communicate through well-defines APIs and Websocket connections. This sepration allows services to evolve independently, improve code maintainability, and reduces coupling between different parts of the system. Using NestJS, each microservice follows a consisten architectural pattern while remaining isolated in terms of business logic and deployment. This design improves scalability, as individual services can be scaled or monitored independently. It also prevent a failure in one service from impacting the whole system. Combined with containerization and monitoring, this microservice-based bakcend provides a robust foundation for the application. | tboulogn
 | 14.  Modules of choice | 	Minor (1) |We implemented a JWT (JSON Web Token)–based authentication system to secure communication across backend services, including the user-service and the game-service. JWTs are issued after successful user authentication and are sent with each request as a bearer token. Backend routes and services are protected using JWT guards, ensuring that only authenticated users can access sensitive operations such as game state handling, match result submission, and user-specific data retrieval.By using JWTs, the backend remains stateless and consistent across services, allowing authentication to be shared reliably between the user-related logic and the game-related logic. This approach improves security, scalability, and separation of concerns within the backend architecture.| ryada
 
-# 👤 Individual Contributions <a id="individual-contributions"></a>
+# Individual Contributions <a id="individual-contributions"></a>
 
 - **tboulogn – DevOps / Architect**  
   - Designed the full Docker architecture and set up all required packages.   
@@ -243,7 +240,7 @@ This diagram shows the tables, relationships, and key fields for the Transcenden
   - Implemented user-service code to improve client experience.
   - Challenge: Ensuring responsive design across devices; solved using Tailwind CSS and media queries.
 
-# 📚 Resources <a id="resources"></a>
+# Resources <a id="resources"></a>
 
 ### Documentation
 - [React Documentation](https://reactjs.org/docs/getting-started.html)
@@ -268,6 +265,6 @@ AI tools were used for:
 
 All AI-generated content was **reviewed, adapted, and integrated manually**.
 
-# 🧑‍💻 Authors <a id="authors"></a>
+# Authors <a id="authors"></a>
 
 Created by [@tboulogn](https://github.com/tboulogn), [@Sung_Jinw00](https://github.com/Sung-Jinw00), [@kgiannou](https://github.com/k-giannou), [@Dangomushi](https://github.com/reiyada) & [@PowHard](https://github.com/PowHard).
