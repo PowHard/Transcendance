@@ -1,3 +1,6 @@
+![transcendence](transcendence.png)
+
+
 *This project has been created as part of the 42 curriculum by estepere, kgiannou, locagnio, ryada, and tboulogn.*
 
 # ft_transcendence
